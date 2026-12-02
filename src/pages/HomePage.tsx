@@ -1,0 +1,78 @@
+import { Link } from 'react-router-dom';
+import { ProgressBar } from '@/components/common/ProgressBar';
+import { useLevel } from '@/hooks/useLevel';
+import { useStats } from '@/hooks/useStats';
+
+export function HomePage() {
+  const { dueCount, todayCount, dailyGoal, streak, learnedCount, totalCount } = useStats();
+  const { unlockedLevel, maxLevel, mastered, required } = useLevel();
+  const goalReached = todayCount >= dailyGoal;
+
+  return (
+    <>
+      <h1>오늘의 영어</h1>
+
+      <section className="panel" aria-labelledby="goal-title">
+        <h2 id="goal-title">오늘 목표</h2>
+        <p className="stat-number">
+          {todayCount} <small>/ {dailyGoal}개</small>
+        </p>
+        <ProgressBar value={todayCount} max={dailyGoal} label="오늘 목표 진행률" />
+        <p className="muted">
+          {goalReached ? '✔ 오늘 목표를 달성했어요!' : `${dailyGoal - todayCount}개만 더 하면 돼요.`}
+        </p>
+      </section>
+
+      <div className="stat-grid">
+        <section className="panel center" aria-labelledby="due-title">
+          <h2 id="due-title">오늘 복습할 카드</h2>
+          <p className="stat-number">
+            {dueCount}
+            <small>개</small>
+          </p>
+        </section>
+        <section className="panel center" aria-labelledby="streak-title">
+          <h2 id="streak-title">연속 학습</h2>
+          <p className="stat-number">
+            <span aria-hidden="true">🔥</span> {streak}
+            <small>일</small>
+          </p>
+        </section>
+      </div>
+
+      <section className="panel" aria-labelledby="level-title">
+        <h2 id="level-title">현재 레벨</h2>
+        <p className="stat-number">
+          레벨 {unlockedLevel}
+          <small>/ {maxLevel}</small>
+        </p>
+        {unlockedLevel < maxLevel ? (
+          <>
+            <ProgressBar value={mastered} max={required} label="다음 레벨까지" />
+            <p className="muted">
+              카드 {Math.max(0, required - mastered)}장을 더 익히면 다음 레벨이 열려요.
+              (익힌 카드 {mastered} / {required})
+            </p>
+          </>
+        ) : (
+          <p className="muted">모든 레벨이 열려 있어요.</p>
+        )}
+      </section>
+
+      <section className="panel" aria-labelledby="total-title">
+        <h2 id="total-title">전체 진도</h2>
+        <p className="muted">
+          {totalCount}장 중 {learnedCount}장을 배웠어요.
+        </p>
+        <ProgressBar value={learnedCount} max={totalCount} label="전체 진도" />
+      </section>
+
+      <Link to="/study" className="btn btn-primary btn-block">
+        {dueCount > 0 ? `복습 ${dueCount}개 시작하기` : '학습 시작하기'}
+      </Link>
+      <Link to="/quiz" className="btn btn-block">
+        퀴즈 풀기
+      </Link>
+    </>
+  );
+}
