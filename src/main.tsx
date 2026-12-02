@@ -2,7 +2,10 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { AppDataProvider } from './context/AppDataContext';
+import { registerServiceWorker } from './lib/registerServiceWorker';
 import './styles/global.css';
+
+registerServiceWorker();
 
 const container = document.getElementById('root');
 if (!container) {
