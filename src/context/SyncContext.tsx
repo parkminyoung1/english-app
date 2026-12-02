@@ -16,6 +16,8 @@ export type SyncStatus = (typeof SYNC_STATUS)[keyof typeof SYNC_STATUS];
 interface SyncData {
   /** Supabase 연결 정보가 설정돼 있는지 */
   configured: boolean;
+  /** 로그인 여부 확인이 끝났는지 (끝나기 전에는 email이 null이어도 로그인 전이라고 단정할 수 없다) */
+  authReady: boolean;
   /** 로그인한 계정의 이메일. 로그인하지 않았으면 null */
   email: string | null;
   status: SyncStatus;
@@ -44,6 +46,7 @@ interface SyncProviderProps {
 export function SyncProvider({ children }: SyncProviderProps) {
   const { ready, progress, daily, exportSnapshot, importSnapshot } = useAppData();
   const [user, setUser] = useState<SignedInUser | null>(null);
+  const [authReady, setAuthReady] = useState(supabase === null);
   const [status, setStatus] = useState<SyncStatus>(SYNC_STATUS.IDLE);
   const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null);
 
@@ -61,7 +64,12 @@ export function SyncProvider({ children }: SyncProviderProps) {
     const toUser = (source: { id: string; email?: string } | undefined): SignedInUser | null =>
       source ? { id: source.id, email: source.email ?? null } : null;
 
-    void supabase.auth.getSession().then(({ data }) => setUser(toUser(data.session?.user)));
+    void supabase.auth
+      .getSession()
+      .then(({ data }) => setUser(toUser(data.session?.user)))
+      // 확인에 실패해도 로그인 전 상태로 계속 쓸 수 있게 한다
+      .catch(() => undefined)
+      .finally(() => setAuthReady(true));
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(toUser(session?.user));
     });
@@ -136,6 +144,7 @@ export function SyncProvider({ children }: SyncProviderProps) {
   const value = useMemo<SyncData>(
     () => ({
       configured: supabase !== null,
+      authReady,
       email: user?.email ?? null,
       status,
       lastSyncedAt,
@@ -143,7 +152,7 @@ export function SyncProvider({ children }: SyncProviderProps) {
       signOut,
       syncNow,
     }),
-    [user, status, lastSyncedAt, signIn, signOut, syncNow],
+    [authReady, user, status, lastSyncedAt, signIn, signOut, syncNow],
   );
 
   return <SyncContext.Provider value={value}>{children}</SyncContext.Provider>;

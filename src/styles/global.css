@@ -578,3 +578,23 @@ input[type='number'] {
 .today-list li + li {
   border-top: 1px solid var(--line);
 }
+
+/* 홈 화면 로그인 안내 */
+.login-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+.login-notice p {
+  flex: 1;
+  margin: 0;
+}
+
+.login-notice .btn {
+  flex-shrink: 0;
+}

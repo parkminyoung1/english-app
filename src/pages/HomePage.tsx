@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ProgressBar } from '@/components/common/ProgressBar';
+import { LoginNotice } from '@/components/home/LoginNotice';
 import { StudyCalendar } from '@/components/home/StudyCalendar';
 import { useLevel } from '@/hooks/useLevel';
 import { useStats } from '@/hooks/useStats';
@@ -13,6 +14,7 @@ export function HomePage() {
   return (
     <>
       <h1>오늘의 영어</h1>
+      <LoginNotice />
 
       <section className="panel" aria-labelledby="goal-title">
         <h2 id="goal-title">오늘 목표</h2>
