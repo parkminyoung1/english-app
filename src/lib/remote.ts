@@ -17,6 +17,8 @@ interface ProgressRow {
   ease_factor: number;
   due_date: string;
   last_reviewed: string;
+  mastered: boolean;
+  updated_at: string;
 }
 
 interface DailyRow {
@@ -24,7 +26,8 @@ interface DailyRow {
   count: number;
 }
 
-const PROGRESS_COLUMNS = 'card_id,repetitions,interval_days,ease_factor,due_date,last_reviewed';
+const PROGRESS_COLUMNS =
+  'card_id,repetitions,interval_days,ease_factor,due_date,last_reviewed,mastered,updated_at';
 const DAILY_COLUMNS = 'study_date,count';
 
 function toProgress(row: ProgressRow): CardProgress {
@@ -35,6 +38,8 @@ function toProgress(row: ProgressRow): CardProgress {
     easeFactor: row.ease_factor,
     dueDate: row.due_date,
     lastReviewed: row.last_reviewed,
+    mastered: row.mastered,
+    updatedAt: row.updated_at,
   };
 }
 
@@ -96,7 +101,9 @@ export async function pushRemote(
       ease_factor: item.easeFactor,
       due_date: item.dueDate,
       last_reviewed: item.lastReviewed,
-      updated_at: updatedAt,
+      mastered: item.mastered,
+      // 답한 시각을 그대로 올려야 다른 기기에서 어느 쪽이 최신인지 가릴 수 있다
+      updated_at: item.updatedAt,
     }));
     const { error } = await client
       .from(TABLE.PROGRESS)

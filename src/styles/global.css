@@ -783,3 +783,10 @@ input[type='text'] {
   font-size: 3rem;
   animation: pop 0.45s ease-out;
 }
+
+/* 익힌 카드 확인 */
+.check-sizes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}

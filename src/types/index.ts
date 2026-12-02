@@ -49,6 +49,10 @@ export interface CardProgress {
   /** 다음 복습일 (YYYY-MM-DD) */
   dueDate: string;
   lastReviewed: string;
+  /** '알아요'로 답해서 익힌 카드인지. '헷갈려요'·'몰라요'로 답하거나 확인 게임에서 틀리면 빠진다. */
+  mastered: boolean;
+  /** 마지막으로 답한 시각(ISO). 기기 사이에서 어느 쪽이 최신인지 가릴 때 쓴다. */
+  updatedAt: string;
 }
 
 /** 하루 학습량 */

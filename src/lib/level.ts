@@ -1,7 +1,5 @@
 import type { Card, CardProgress } from '@/types';
 
-/** 복습 간격이 이 날수 이상이면 '익힌 카드'로 본다 */
-export const MASTERED_INTERVAL_DAYS = 6;
 /** 현재 레벨 카드의 이 비율을 익히면 다음 레벨이 열린다 */
 export const UNLOCK_RATIO = 0.8;
 
@@ -18,7 +16,7 @@ export interface LevelStatus {
 }
 
 export function isMastered(progress: CardProgress | undefined): boolean {
-  return progress !== undefined && progress.intervalDays >= MASTERED_INTERVAL_DAYS;
+  return progress?.mastered === true;
 }
 
 function countMastered(cards: Card[], progress: Record<string, CardProgress>): number {

@@ -2,6 +2,7 @@ import { openDB } from 'idb';
 import type { DBSchema, IDBPDatabase } from 'idb';
 import { DEFAULT_SETTINGS } from '@/types';
 import type { CardProgress, DailyRecord, Settings } from '@/types';
+import { normalizeProgress } from './progress';
 
 const DB_NAME = 'english-app';
 const DB_VERSION = 1;
@@ -39,7 +40,12 @@ export async function loadSnapshot(): Promise<Snapshot> {
     db.getAll('daily'),
     db.get('settings', SETTINGS_KEY),
   ]);
-  return { progress, daily, settings: { ...DEFAULT_SETTINGS, ...settings } };
+  return {
+    // 예전 버전이 저장한 진도에는 익힌 카드 표시와 답한 시각이 없다
+    progress: progress.map(normalizeProgress),
+    daily,
+    settings: { ...DEFAULT_SETTINGS, ...settings },
+  };
 }
 
 /** 복습 결과 저장. countDate를 주면 그날 학습량도 같은 트랜잭션에서 1 올린다. */

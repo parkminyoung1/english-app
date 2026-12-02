@@ -13,6 +13,10 @@ interface QuizRoundProps<Q> {
   exitLabel?: string;
   /** 틀린 문제 없이 끝났을 때 (다시 풀어서 모두 맞힌 경우도 포함) */
   onAllCorrect?: () => void;
+  /** 문제 하나를 풀 때마다 */
+  onAnswer?: (question: Q, correct: boolean) => void;
+  /** 결과 화면에 덧붙일 안내 */
+  resultNote?: ReactNode;
 }
 
 /** 이 횟수 이상 연속으로 맞히면 연속 정답을 알려 준다 */
@@ -25,6 +29,8 @@ export function QuizRound<Q>({
   onExit,
   exitLabel = '퀴즈 고르기로',
   onAllCorrect,
+  onAnswer,
+  resultNote,
 }: QuizRoundProps<Q>) {
   const play = useSound();
   // 틀린 문제만 다시 풀 때는 active가 틀린 문제 목록으로 바뀐다
@@ -36,6 +42,7 @@ export function QuizRound<Q>({
   const score = active.length - wrong.length;
 
   const handleDone = (correct: boolean) => {
+    onAnswer?.(active[index], correct);
     const nextWrong = correct ? wrong : [...wrong, active[index]];
     setWrong(nextWrong);
     setCombo(correct ? combo + 1 : 0);
@@ -65,6 +72,7 @@ export function QuizRound<Q>({
         <h2>
           {active.length}문제 중 {score}문제 정답
         </h2>
+        {resultNote && <p className="muted">{resultNote}</p>}
         {perfect ? (
           <>
             <p className="result-correct">✔ 모두 맞혔어요!</p>

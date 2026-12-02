@@ -1,6 +1,8 @@
 import { DEFAULT_SETTINGS } from '@/types';
-import type { CardProgress, DailyRecord, Settings } from '@/types';
+import type { DailyRecord, Settings } from '@/types';
 import type { Snapshot } from './db';
+import { normalizeProgress } from './progress';
+import type { StoredProgress } from './progress';
 
 const APP_ID = 'english-app';
 const BACKUP_VERSION = 1;
@@ -21,7 +23,7 @@ function isCount(value: unknown): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0;
 }
 
-function isCardProgress(value: unknown): value is CardProgress {
+function isCardProgress(value: unknown): value is StoredProgress {
   return (
     isRecord(value) &&
     typeof value.cardId === 'string' &&
@@ -30,7 +32,11 @@ function isCardProgress(value: unknown): value is CardProgress {
     typeof value.easeFactor === 'number' &&
     Number.isFinite(value.easeFactor) &&
     isDateString(value.dueDate) &&
-    isDateString(value.lastReviewed)
+    isDateString(value.lastReviewed) &&
+    // 익힌 카드 표시와 답한 시각은 예전 백업에 없다
+    (value.mastered === undefined || typeof value.mastered === 'boolean') &&
+    (value.updatedAt === undefined ||
+      (typeof value.updatedAt === 'string' && !Number.isNaN(Date.parse(value.updatedAt))))
   );
 }
 
@@ -90,7 +96,11 @@ export function parseBackup(text: string): Snapshot {
   if (!isSettings(settings)) {
     throw new Error('설정 값이 올바르지 않습니다.');
   }
-  return { progress, daily, settings: { ...DEFAULT_SETTINGS, ...settings } };
+  return {
+    progress: progress.map(normalizeProgress),
+    daily,
+    settings: { ...DEFAULT_SETTINGS, ...settings },
+  };
 }
 
 /** 브라우저에서 JSON 파일로 내려받기 */

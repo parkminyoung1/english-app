@@ -41,18 +41,29 @@ function nextInterval(prev: CardProgress | undefined, grade: Grade, ease: number
  * SM-2 한 번 복습 처리.
  * - 몰라요: 처음부터 다시, 오늘 다시 나옴
  * - 헷갈려요: 간격을 조금만 늘림
- * - 알아요: 1일 → 6일 → 이후 (간격 × 용이도)
+ * - 알아요: 1일 → 6일 → 이후 (간격 × 용이도). 익힌 카드가 된다.
+ * 익힌 카드 표시는 '알아요'로 답했을 때만 켜진다.
  */
 export function review(
   cardId: string,
   prev: CardProgress | undefined,
   grade: Grade,
   today: string,
+  now: string = new Date().toISOString(),
 ): CardProgress {
   const easeFactor = nextEase(prev?.easeFactor ?? INITIAL_EASE, QUALITY[grade]);
 
   if (grade === GRADE.AGAIN) {
-    return { cardId, repetitions: 0, intervalDays: 0, easeFactor, dueDate: today, lastReviewed: today };
+    return {
+      cardId,
+      repetitions: 0,
+      intervalDays: 0,
+      easeFactor,
+      dueDate: today,
+      lastReviewed: today,
+      mastered: false,
+      updatedAt: now,
+    };
   }
 
   const intervalDays = nextInterval(prev, grade, easeFactor);
@@ -63,6 +74,8 @@ export function review(
     easeFactor,
     dueDate: addDays(today, intervalDays),
     lastReviewed: today,
+    mastered: grade === GRADE.GOOD,
+    updatedAt: now,
   };
 }
 

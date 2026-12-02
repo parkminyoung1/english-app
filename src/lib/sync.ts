@@ -16,24 +16,23 @@ export interface MergeResult {
   localChanged: boolean;
 }
 
-/** a가 b보다 나중 상태인지: 마지막 복습일이 늦은 쪽, 같은 날이면 복습 횟수가 많은 쪽 */
+/** 답한 시각. 서버와 기기의 표기(Z, +00:00)가 달라도 비교되도록 숫자로 바꾼다 */
+function answeredAt(item: CardProgress): number {
+  return Date.parse(item.updatedAt);
+}
+
+/** a가 b보다 나중에 답한 상태인지 */
 function isNewer(a: CardProgress, b: CardProgress): boolean {
-  if (a.lastReviewed !== b.lastReviewed) return a.lastReviewed > b.lastReviewed;
-  return a.repetitions > b.repetitions;
+  return answeredAt(a) > answeredAt(b);
 }
 
 function isSameProgress(a: CardProgress, b: CardProgress): boolean {
-  return (
-    a.lastReviewed === b.lastReviewed &&
-    a.repetitions === b.repetitions &&
-    a.dueDate === b.dueDate &&
-    a.intervalDays === b.intervalDays
-  );
+  return answeredAt(a) === answeredAt(b);
 }
 
 /**
  * 기기와 서버의 진도를 합친다.
- * - 카드: 더 나중에 복습한 쪽을 따른다.
+ * - 카드: 더 나중에 답한 쪽을 따른다.
  * - 날짜별 학습량: 큰 쪽을 따른다 (같은 날 두 기기에서 공부해도 더하지 않는다).
  */
 export function mergeSnapshots(local: Snapshot, remote: RemoteData): MergeResult {

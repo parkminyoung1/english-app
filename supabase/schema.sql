@@ -14,6 +14,10 @@ create table if not exists public.card_progress (
   primary key (user_id, card_id)
 );
 
+-- 익힌 카드 표시 ('알아요'로 답한 카드). 테이블을 먼저 만든 프로젝트에도 칸을 추가한다.
+alter table public.card_progress
+  add column if not exists mastered boolean not null default false;
+
 -- 날짜별 학습량 (연속 학습·달력용)
 create table if not exists public.daily_record (
   user_id    uuid        not null default auth.uid() references auth.users (id) on delete cascade,

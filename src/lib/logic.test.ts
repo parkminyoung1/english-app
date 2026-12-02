@@ -4,9 +4,11 @@ import { DEFAULT_SETTINGS } from '@/types';
 import type { Card, CardProgress } from '@/types';
 import { isMeaningMatch, suggestGrade } from './answer';
 import { parseBackup, serializeBackup } from './backup';
+import { buildCheckQuestions } from './checkup';
 import { DAY_STATE, addDays, bestStreak, buildCalendar, calcStreak } from './date';
 import { getLevelStatus } from './level';
 import { buildMissionQuestions, buildMissions } from './mission';
+import { normalizeProgress } from './progress';
 import { buildChoiceQuestion, buildOrderQuestion, isOrderCorrect } from './quiz';
 import { GRADE, review } from './sm2';
 import { mergeSnapshots, replaceWithRemote } from './sync';
@@ -180,11 +182,28 @@ describe('레벨', () => {
     expect(opened.cards).toHaveLength(320);
   });
 
-  it('한 번만 맞힌 카드(간격 1일)는 익힌 것으로 치지 않는다', () => {
+  it('알아요로 한 번만 답해도 익힌 카드가 된다', () => {
     const progress = Object.fromEntries(
       level1.map((card) => [card.id, review(card.id, undefined, GRADE.GOOD, TODAY)]),
     );
-    expect(getLevelStatus(ALL_CARDS, progress, false).unlockedLevel).toBe(1);
+    expect(getLevelStatus(ALL_CARDS, progress, false).unlockedLevel).toBe(2);
+  });
+
+  it('헷갈려요나 몰라요로 답한 카드는 익힌 카드가 아니다', () => {
+    for (const grade of [GRADE.HARD, GRADE.AGAIN]) {
+      const progress = Object.fromEntries(
+        level1.map((card) => [card.id, review(card.id, undefined, grade, TODAY)]),
+      );
+      expect(getLevelStatus(ALL_CARDS, progress, false)).toMatchObject({ unlockedLevel: 1, mastered: 0 });
+    }
+  });
+
+  it('익힌 카드를 틀리면 익힌 카드에서 빠진다', () => {
+    const [first] = level1;
+    const known = review(first.id, undefined, GRADE.GOOD, TODAY);
+    expect(known.mastered).toBe(true);
+    expect(review(first.id, known, GRADE.AGAIN, TODAY).mastered).toBe(false);
+    expect(review(first.id, known, GRADE.HARD, TODAY).mastered).toBe(false);
   });
 
   it('설정에서 미리 열 수 있다', () => {
@@ -259,13 +278,15 @@ describe('백업', () => {
 
 describe('동기화', () => {
   const settings = { ...DEFAULT_SETTINGS };
-  const card = (cardId: string, lastReviewed: string, repetitions = 1): CardProgress => ({
+  const card = (cardId: string, lastReviewed: string, time = '09:00:00'): CardProgress => ({
     cardId,
-    repetitions,
+    repetitions: 1,
     intervalDays: 1,
     easeFactor: 2.5,
     dueDate: addDays(lastReviewed, 1),
     lastReviewed,
+    mastered: true,
+    updatedAt: `${lastReviewed}T${time}.000Z`,
   });
 
   it('카드마다 더 나중에 복습한 쪽을 따른다', () => {
@@ -289,10 +310,27 @@ describe('동기화', () => {
     expect(result.localChanged).toBe(true);
   });
 
-  it('같은 날 복습했으면 복습 횟수가 많은 쪽을 따른다', () => {
-    const local = { progress: [card('a', TODAY, 1)], daily: [], settings };
-    const result = mergeSnapshots(local, { progress: [card('a', TODAY, 3)], daily: [] });
-    expect(result.merged.progress[0].repetitions).toBe(3);
+  it('같은 날이면 더 늦게 답한 쪽을 따른다', () => {
+    // 기기에서 아침에 알아요로 답했고, 다른 기기에서 저녁에 틀려서 익힌 카드에서 빠졌다
+    const remoteLater = { ...card('a', TODAY, '20:00:00'), mastered: false, repetitions: 0 };
+    const local = { progress: [card('a', TODAY, '08:00:00')], daily: [], settings };
+    const result = mergeSnapshots(local, { progress: [remoteLater], daily: [] });
+    expect(result.merged.progress[0].mastered).toBe(false);
+    expect(result.toPush.progress).toHaveLength(0);
+
+    // 반대로 기기가 더 늦으면 기기 것을 올린다
+    const pushed = mergeSnapshots({ progress: [remoteLater], daily: [], settings }, {
+      progress: [card('a', TODAY, '08:00:00')],
+      daily: [],
+    });
+    expect(pushed.toPush.progress).toHaveLength(1);
+  });
+
+  it('서버가 돌려주는 시각 표기(+00:00)가 달라도 같은 시각으로 본다', () => {
+    const local = { progress: [card('a', TODAY)], daily: [], settings };
+    const remote = { ...card('a', TODAY), updatedAt: `${TODAY}T09:00:00+00:00` };
+    const result = mergeSnapshots(local, { progress: [remote], daily: [] });
+    expect(result.localChanged).toBe(false);
     expect(result.toPush.progress).toHaveLength(0);
   });
 
@@ -416,5 +454,59 @@ describe('상황 미션', () => {
     const { settings } = parseBackup(JSON.stringify(old));
     expect(settings.soundEnabled).toBe(true);
     expect(settings.completedMissions).toEqual([]);
+  });
+});
+
+describe('익힌 카드 확인', () => {
+  const words = ALL_CARDS.filter((card) => card.kind === 'word' && card.level === 1);
+  const sentences = ALL_CARDS.filter((card) => card.kind === 'sentence' && card.level === 1);
+
+  it('익힌 카드에서 고른 수만큼 뽑고, 모자라면 있는 만큼만 낸다', () => {
+    const mastered = [...words.slice(0, 15), ...sentences.slice(0, 15)];
+    expect(buildCheckQuestions(mastered, words, 10)).toHaveLength(10);
+    expect(buildCheckQuestions(mastered, words, 20)).toHaveLength(20);
+    expect(buildCheckQuestions(mastered.slice(0, 3), words, 10)).toHaveLength(3);
+    expect(buildCheckQuestions([], words, 10)).toEqual([]);
+  });
+
+  it('단어는 뜻 고르기, 문장은 순서 맞추기로 내고 익힌 카드만 문제로 나온다', () => {
+    const mastered = [...words.slice(0, 5), ...sentences.slice(0, 5)];
+    const ids = new Set(mastered.map((card) => card.id));
+    for (const item of buildCheckQuestions(mastered, words, 10)) {
+      expect(ids.has(item.question.target.id)).toBe(true);
+      expect(item.kind).toBe(item.question.target.kind === 'word' ? 'choice' : 'order');
+    }
+  });
+});
+
+describe('예전 진도 보정', () => {
+  const legacy = {
+    cardId: 'wt-01',
+    repetitions: 2,
+    easeFactor: 2.6,
+    dueDate: '2026-12-08',
+    lastReviewed: TODAY,
+  };
+
+  it('익힌 카드 표시가 없으면 예전 기준(복습 간격 6일 이상)으로 채운다', () => {
+    expect(normalizeProgress({ ...legacy, intervalDays: 6 }).mastered).toBe(true);
+    expect(normalizeProgress({ ...legacy, intervalDays: 1 }).mastered).toBe(false);
+    expect(normalizeProgress({ ...legacy, intervalDays: 6 }).updatedAt).toBe(`${TODAY}T00:00:00.000Z`);
+  });
+
+  it('이미 값이 있으면 그대로 둔다', () => {
+    const current = review('wt-01', undefined, GRADE.GOOD, TODAY, `${TODAY}T10:00:00.000Z`);
+    expect(normalizeProgress(current)).toEqual(current);
+  });
+
+  it('예전 백업도 읽을 수 있다', () => {
+    const old = JSON.stringify({
+      app: 'english-app',
+      version: 1,
+      progress: [{ ...legacy, intervalDays: 6 }],
+      daily: [],
+      settings: { dailyGoal: 10, speechRate: 0.8 },
+    });
+    expect(parseBackup(old).progress[0]).toMatchObject({ mastered: true });
   });
 });
