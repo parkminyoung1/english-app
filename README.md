@@ -1,32 +1,80 @@
-# React + TypeScript + Vite
+# 오늘의 영어
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+영어를 처음 시작하는 사람을 위한 학습 웹앱입니다. 여행과 비즈니스에서 바로 쓰는 쉬운 단어와 문장(CEFR A1~A2)을 플래시카드와 퀴즈로 익힙니다.
 
-Currently, two official plugins are available:
+설치 없이 브라우저에서 동작하고, 진도는 기기 안에만 저장됩니다.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 기능
 
-## React Compiler
+- **플래시카드** — 단어 모드와 문장 모드. 카드를 넘겨 뜻과 예문을 확인합니다.
+- **발음 듣기** — 브라우저의 음성 합성(en-US)으로 읽어 주며, 속도를 조절할 수 있습니다.
+- **간격 반복(SM-2)** — `모름 / 애매 / 앎`으로 답하면 다음 복습 날짜를 자동으로 정합니다.
+- **퀴즈 3종** — 뜻 고르기(4지선다), 듣고 고르기, 문장 단어 순서 맞추기.
+- **홈 화면** — 오늘 복습할 카드 수, 일일 목표(기본 10개), 연속 학습 일수.
+- **레벨** — 현재 레벨 카드의 80%를 익히면 다음 레벨이 열립니다. 설정에서 바로 열 수도 있습니다.
+- **백업** — 진도를 JSON 파일로 내보내고 가져올 수 있습니다.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 학습 콘텐츠
 
-## Expanding the Oxlint configuration
+| 레벨 | 단어 | 문장 |
+|---|---|---|
+| 1 | 여행 50 · 비즈니스 50 | 여행 30 · 비즈니스 30 |
+| 2 | 여행 50 · 비즈니스 50 | 여행 30 · 비즈니스 30 |
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+문장은 상황별로 묶여 있습니다.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+- **여행**: 공항, 호텔, 식당, 길 묻기, 쇼핑
+- **비즈니스**: 자기소개, 이메일, 회의, 전화, 일정 조율
+
+콘텐츠는 `src/data/`의 JSON 파일에 있어서, 파일만 고치면 단어와 문장을 바꾸거나 추가할 수 있습니다.
+
+## 실행 방법
+
+Node.js 22 이상이 필요합니다.
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+브라우저에서 `http://localhost:5173`을 엽니다.
+
+같은 Wi-Fi의 핸드폰에서 접속하려면 아래처럼 실행하고, 터미널에 표시되는 Network 주소로 들어갑니다.
+
+```bash
+npx vite --host
+```
+
+| 명령 | 설명 |
+|---|---|
+| `npm run dev` | 개발 서버 실행 |
+| `npm run build` | 타입 검사 후 배포용 빌드 (`dist/`) |
+| `npm run preview` | 빌드 결과 미리 보기 |
+| `npm test` | 단위 테스트 실행 |
+
+## 기술 스택
+
+- Vite + React + TypeScript
+- React Router (HashRouter)
+- IndexedDB (`idb`) — 진도, 일일 기록, 설정 저장
+- Web Speech API — 발음 듣기
+- Vitest — 단위 테스트
+
+## 폴더 구조
+
+```
+src/
+├── data/        학습 콘텐츠(JSON)와 카드 목록
+├── types/       공통 타입
+├── lib/         SM-2, 학습 대기열, 퀴즈, 레벨, 저장소, 백업
+├── context/     앱 데이터(진도·설정) 제공
+├── hooks/       발음, 통계, 레벨
+├── components/  공통 · 레이아웃 · 플래시카드 · 퀴즈
+├── pages/       홈 · 학습 · 퀴즈 · 설정
+└── styles/      전역 스타일 (모바일 우선, 라이트/다크)
+```
+
+## 참고
+
+- 진도는 이 기기의 브라우저에만 저장됩니다. 브라우저 데이터를 지우면 함께 사라지니, 설정 화면에서 가끔 백업 파일을 내려받아 두세요.
+- 발음 품질은 기기와 브라우저에 설치된 영어 음성에 따라 달라집니다.
