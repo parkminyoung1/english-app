@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { AppDataProvider } from './context/AppDataContext';
+import { SyncProvider } from './context/SyncContext';
 import { registerServiceWorker } from './lib/registerServiceWorker';
 import './styles/global.css';
 
@@ -15,7 +16,9 @@ if (!container) {
 createRoot(container).render(
   <StrictMode>
     <AppDataProvider>
-      <App />
+      <SyncProvider>
+        <App />
+      </SyncProvider>
     </AppDataProvider>
   </StrictMode>,
 );

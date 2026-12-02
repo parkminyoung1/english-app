@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
+import { AccountPanel } from '@/components/settings/AccountPanel';
 import { useAppData } from '@/context/AppDataContext';
 import { useSpeech } from '@/hooks/useSpeech';
 import { GOAL_RANGE, RATE_RANGE, downloadBackup, parseBackup, serializeBackup } from '@/lib/backup';
@@ -56,6 +57,8 @@ export function SettingsPage() {
   return (
     <>
       <h1>설정</h1>
+
+      <AccountPanel />
 
       <section className="panel" aria-labelledby="goal-setting">
         <h2 id="goal-setting">오늘 목표</h2>

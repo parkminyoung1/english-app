@@ -6,6 +6,7 @@ import { DAY_STATE, addDays, bestStreak, buildCalendar, calcStreak } from './dat
 import { getLevelStatus } from './level';
 import { buildChoiceQuestion, buildOrderQuestion, isOrderCorrect } from './quiz';
 import { GRADE, review } from './sm2';
+import { mergeSnapshots, replaceWithRemote } from './sync';
 import { buildStudyQueue } from './study';
 
 const TODAY = '2026-12-02';
@@ -234,5 +235,87 @@ describe('백업', () => {
     const broken = JSON.parse(serializeBackup(snapshot));
     broken.progress[0].dueDate = 'tomorrow';
     expect(() => parseBackup(JSON.stringify(broken))).toThrow();
+  });
+});
+
+describe('동기화', () => {
+  const settings = { dailyGoal: 10, speechRate: 0.8, unlockAllLevels: false };
+  const card = (cardId: string, lastReviewed: string, repetitions = 1): CardProgress => ({
+    cardId,
+    repetitions,
+    intervalDays: 1,
+    easeFactor: 2.5,
+    dueDate: addDays(lastReviewed, 1),
+    lastReviewed,
+  });
+
+  it('카드마다 더 나중에 복습한 쪽을 따른다', () => {
+    const local = {
+      progress: [card('a', '2026-12-02'), card('b', '2026-11-30'), card('c', '2026-12-01')],
+      daily: [],
+      settings,
+    };
+    const remote = {
+      progress: [card('a', '2026-12-01'), card('b', '2026-12-01'), card('d', '2026-12-01')],
+      daily: [],
+    };
+    const result = mergeSnapshots(local, remote);
+    const byId = Object.fromEntries(result.merged.progress.map((item) => [item.cardId, item]));
+
+    expect(byId.a.lastReviewed).toBe('2026-12-02');
+    expect(byId.b.lastReviewed).toBe('2026-12-01');
+    expect(Object.keys(byId).sort()).toEqual(['a', 'b', 'c', 'd']);
+    // 기기가 최신이거나 서버에 없는 카드만 올린다
+    expect(result.toPush.progress.map((item) => item.cardId).sort()).toEqual(['a', 'c']);
+    expect(result.localChanged).toBe(true);
+  });
+
+  it('같은 날 복습했으면 복습 횟수가 많은 쪽을 따른다', () => {
+    const local = { progress: [card('a', TODAY, 1)], daily: [], settings };
+    const result = mergeSnapshots(local, { progress: [card('a', TODAY, 3)], daily: [] });
+    expect(result.merged.progress[0].repetitions).toBe(3);
+    expect(result.toPush.progress).toHaveLength(0);
+  });
+
+  it('날짜별 학습량은 큰 쪽을 따른다', () => {
+    const local = {
+      progress: [],
+      daily: [
+        { date: '2026-12-01', count: 5 },
+        { date: '2026-12-02', count: 3 },
+      ],
+      settings,
+    };
+    const remote = {
+      progress: [],
+      daily: [
+        { date: '2026-12-01', count: 2 },
+        { date: '2026-12-02', count: 8 },
+        { date: '2026-11-30', count: 4 },
+      ],
+    };
+    const result = mergeSnapshots(local, remote);
+    const counts = Object.fromEntries(result.merged.daily.map((item) => [item.date, item.count]));
+
+    expect(counts).toEqual({ '2026-12-01': 5, '2026-12-02': 8, '2026-11-30': 4 });
+    expect(result.toPush.daily).toEqual([{ date: '2026-12-01', count: 5 }]);
+  });
+
+  it('양쪽이 같으면 올릴 것도 바꿀 것도 없다', () => {
+    const data = { progress: [card('a', TODAY)], daily: [{ date: TODAY, count: 1 }] };
+    const result = mergeSnapshots({ ...data, settings }, data);
+    expect(result.localChanged).toBe(false);
+    expect(result.toPush).toEqual({ progress: [], daily: [] });
+  });
+
+  it('다른 계정이면 기기 진도를 섞지 않고 서버 내용으로 바꾼다', () => {
+    const local = { progress: [card('a', TODAY)], daily: [{ date: TODAY, count: 9 }], settings };
+    const remote = { progress: [card('b', '2026-12-01')], daily: [] };
+    const result = replaceWithRemote(local, remote);
+
+    expect(result.merged.progress.map((item) => item.cardId)).toEqual(['b']);
+    expect(result.merged.daily).toEqual([]);
+    expect(result.merged.settings).toBe(settings);
+    expect(result.toPush).toEqual({ progress: [], daily: [] });
   });
 });
