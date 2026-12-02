@@ -5,6 +5,7 @@ import { HomePage } from '@/pages/HomePage';
 import { QuizPage } from '@/pages/QuizPage';
 import { SettingsPage } from '@/pages/SettingsPage';
 import { StudyPage } from '@/pages/StudyPage';
+import { UnknownPage } from '@/pages/UnknownPage';
 
 export function App() {
   const { ready, error } = useAppData();
@@ -22,6 +23,7 @@ export function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/study" element={<StudyPage />} />
+              <Route path="/unknown" element={<UnknownPage />} />
               <Route path="/quiz" element={<QuizPage />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />

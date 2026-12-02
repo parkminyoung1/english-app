@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom';
 const NAV_ITEMS = [
   { to: '/', label: '홈', icon: '🏠' },
   { to: '/study', label: '학습', icon: '📖' },
+  { to: '/unknown', label: '모르는 단어', icon: '📌' },
   { to: '/quiz', label: '퀴즈', icon: '✏️' },
   { to: '/settings', label: '설정', icon: '⚙️' },
 ] as const;

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppData } from '@/context/AppDataContext';
+import { suggestGrade } from '@/lib/answer';
 import { toDateString } from '@/lib/date';
 import { GRADE } from '@/lib/sm2';
 import type { Grade } from '@/lib/sm2';
@@ -20,6 +21,7 @@ export function StudySession({ cards }: StudySessionProps) {
   const [queue, setQueue] = useState<Card[]>(() => buildStudyQueue(cards, progress, toDateString()));
   const [total] = useState(queue.length);
   const [flipped, setFlipped] = useState(false);
+  const [answer, setAnswer] = useState('');
   const [saving, setSaving] = useState(false);
   const [goalJustReached, setGoalJustReached] = useState(false);
 
@@ -29,18 +31,20 @@ export function StudySession({ cards }: StudySessionProps) {
     setSaving(true);
     await gradeCard(current.id, grade);
     setSaving(false);
-    // 이번 답으로 오늘 목표를 막 채웠으면 완료 화면을 보여준다 ('모름'은 학습량에 세지 않는다)
+    // 이번 답으로 오늘 목표를 막 채웠으면 완료 화면을 보여준다 ('몰라요'는 학습량에 세지 않는다)
     if (grade !== GRADE.AGAIN && countBefore + 1 === settings.dailyGoal) {
       setGoalJustReached(true);
     }
-    // '모름'은 맨 뒤로 보내 이번 학습 안에서 다시 본다
+    // '몰라요'는 맨 뒤로 보내 이번 학습 안에서 다시 본다
     setQueue(grade === GRADE.AGAIN ? [...rest, current] : rest);
     setFlipped(false);
+    setAnswer('');
   };
 
   const handleMore = () => {
     setQueue(buildStudyQueue(cards, progress, toDateString()));
     setFlipped(false);
+    setAnswer('');
   };
 
   if (goalJustReached) {
@@ -73,8 +77,20 @@ export function StudySession({ cards }: StudySessionProps) {
   return (
     <section>
       <p className="muted center">남은 카드 {queue.length}장</p>
-      <Flashcard card={queue[0]} flipped={flipped} onFlip={() => setFlipped(true)} />
-      {flipped && <GradeButtons disabled={saving} onGrade={handleGrade} />}
+      <Flashcard
+        card={queue[0]}
+        flipped={flipped}
+        answer={answer}
+        onAnswerChange={setAnswer}
+        onFlip={() => setFlipped(true)}
+      />
+      {flipped && (
+        <GradeButtons
+          disabled={saving}
+          suggested={suggestGrade(answer, queue[0].ko)}
+          onGrade={handleGrade}
+        />
+      )}
     </section>
   );
 }

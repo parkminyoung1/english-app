@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_CARDS } from '@/data';
 import type { Card, CardProgress } from '@/types';
+import { isMeaningMatch, suggestGrade } from './answer';
 import { parseBackup, serializeBackup } from './backup';
 import { DAY_STATE, addDays, bestStreak, buildCalendar, calcStreak } from './date';
 import { getLevelStatus } from './level';
 import { buildChoiceQuestion, buildOrderQuestion, isOrderCorrect } from './quiz';
 import { GRADE, review } from './sm2';
 import { mergeSnapshots, replaceWithRemote } from './sync';
-import { buildStudyQueue } from './study';
+import { buildStudyQueue, listUnknown } from './study';
 
 const TODAY = '2026-12-02';
 
@@ -317,5 +318,44 @@ describe('동기화', () => {
     expect(result.merged.daily).toEqual([]);
     expect(result.merged.settings).toBe(settings);
     expect(result.toPush).toEqual({ progress: [], daily: [] });
+  });
+});
+
+describe('뜻 입력 채점', () => {
+  it('띄어쓰기와 앞뒤 공백은 봐준다', () => {
+    expect(isMeaningMatch(' 여권 ', '여권')).toBe(true);
+    expect(isMeaningMatch('아침식사', '아침 식사')).toBe(true);
+    expect(isMeaningMatch('여권증', '여권')).toBe(false);
+  });
+
+  it('뜻이 여러 개면 하나만 맞아도 되고 괄호 안 설명은 무시한다', () => {
+    expect(isMeaningMatch('티켓', '표, 티켓')).toBe(true);
+    expect(isMeaningMatch('예약', '예약(하다)')).toBe(true);
+    expect(isMeaningMatch('', '표, 티켓')).toBe(false);
+  });
+
+  it('맞으면 알아요, 틀리면 몰라요를 고르고 비워 두면 고르지 않는다', () => {
+    expect(suggestGrade('여권', '여권')).toBe(GRADE.GOOD);
+    expect(suggestGrade('비자', '여권')).toBe(GRADE.AGAIN);
+    expect(suggestGrade('   ', '여권')).toBeNull();
+  });
+});
+
+describe('모르는 카드', () => {
+  it('마지막에 몰라요로 답한 카드만 모은다', () => {
+    const [first, second, third] = ALL_CARDS;
+    const progress = {
+      [first.id]: review(first.id, undefined, GRADE.AGAIN, TODAY),
+      [second.id]: review(second.id, undefined, GRADE.GOOD, TODAY),
+    };
+    const unknown = listUnknown([first, second, third], progress);
+    expect(unknown.map((card) => card.id)).toEqual([first.id]);
+  });
+
+  it('다시 공부해서 통과하면 목록에서 빠진다', () => {
+    const [first] = ALL_CARDS;
+    const failed = review(first.id, undefined, GRADE.AGAIN, TODAY);
+    const passed = review(first.id, failed, GRADE.HARD, TODAY);
+    expect(listUnknown([first], { [first.id]: passed })).toEqual([]);
   });
 });

@@ -32,3 +32,8 @@ export function countDue(
     return state !== undefined && isDue(state, today);
   }).length;
 }
+
+/** 마지막에 '몰라요'로 답해서 아직 통과하지 못한 카드 (복습 횟수가 0으로 돌아간 카드) */
+export function listUnknown(cards: Card[], progress: Record<string, CardProgress>): Card[] {
+  return cards.filter((card) => progress[card.id]?.repetitions === 0);
+}

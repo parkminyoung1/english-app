@@ -75,7 +75,7 @@ export function AppDataProvider({ children }: AppDataProviderProps) {
     async (cardId: string, grade: Grade) => {
       const today = toDateString();
       const next = review(cardId, state.progress[cardId], grade, today);
-      // '모름'은 오늘 다시 나오므로, 통과(애매·앎)했을 때만 오늘 학습량에 더한다
+      // '몰라요'는 오늘 다시 나오므로, 통과(헷갈려요·알아요)했을 때만 오늘 학습량에 더한다
       const counted = grade !== GRADE.AGAIN;
       try {
         await saveReview(next, counted ? today : undefined);

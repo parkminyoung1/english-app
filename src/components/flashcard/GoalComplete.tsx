@@ -14,7 +14,7 @@ export function GoalComplete({ onContinue }: GoalCompleteProps) {
   const { todayCount, dailyGoal, streak } = useStats();
   const today = toDateString();
 
-  // 오늘 답했고 복습일이 내일 이후인 카드 = 오늘 통과(애매·앎)한 카드
+  // 오늘 답했고 복습일이 내일 이후인 카드 = 오늘 통과(헷갈려요·알아요)한 카드
   const learnedToday = ALL_CARDS.filter((card) => {
     const item = progress[card.id];
     return item !== undefined && item.lastReviewed === today && item.dueDate > today;

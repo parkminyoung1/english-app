@@ -87,7 +87,7 @@ p {
   left: 50%;
   transform: translateX(-50%);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   width: 100%;
   max-width: 480px;
   height: calc(var(--nav-height) + env(safe-area-inset-bottom));
@@ -224,6 +224,7 @@ label {
 }
 
 input[type='number'],
+input[type='text'],
 input[type='file'],
 input[type='range'] {
   width: 100%;
@@ -231,7 +232,8 @@ input[type='range'] {
   color: var(--text);
 }
 
-input[type='number'] {
+input[type='number'],
+input[type='text'] {
   min-height: 48px;
   padding: 8px 12px;
   background: var(--bg);
@@ -351,8 +353,14 @@ input[type='number'] {
   border-radius: 12px;
 }
 
-.flashcard > .btn-block {
+.answer-form {
+  width: 100%;
   margin-top: auto;
+  text-align: left;
+}
+
+.answer-form input {
+  text-align: center;
 }
 
 .grade-buttons {
@@ -597,4 +605,37 @@ input[type='number'] {
 
 .login-notice .btn {
   flex-shrink: 0;
+}
+
+/* 입력한 답으로 미리 골라 둔 평가 버튼 */
+.grade-suggested {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* 모르는 단어 */
+.unknown-start {
+  margin-bottom: 12px;
+}
+
+.unknown-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unknown-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.unknown-text p {
+  margin: 0;
+}
+
+.unknown-en {
+  font-size: 1.15rem;
+  font-weight: 700;
 }

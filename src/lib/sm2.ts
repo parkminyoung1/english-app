@@ -9,9 +9,9 @@ export const GRADE = {
 export type Grade = (typeof GRADE)[keyof typeof GRADE];
 
 export const GRADE_LABEL: Record<Grade, string> = {
-  again: '모름',
-  hard: '애매',
-  good: '앎',
+  again: '몰라요',
+  hard: '헷갈려요',
+  good: '알아요',
 };
 
 /** 3단계 평가를 SM-2 품질 점수(0~5)로 옮긴 값 */
@@ -39,9 +39,9 @@ function nextInterval(prev: CardProgress | undefined, grade: Grade, ease: number
 
 /**
  * SM-2 한 번 복습 처리.
- * - 모름: 처음부터 다시, 오늘 다시 나옴
- * - 애매: 간격을 조금만 늘림
- * - 앎: 1일 → 6일 → 이후 (간격 × 용이도)
+ * - 몰라요: 처음부터 다시, 오늘 다시 나옴
+ * - 헷갈려요: 간격을 조금만 늘림
+ * - 알아요: 1일 → 6일 → 이후 (간격 × 용이도)
  */
 export function review(
   cardId: string,
