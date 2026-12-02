@@ -1,0 +1,71 @@
+export const CATEGORY_LABEL = {
+  travel: '여행',
+  business: '비즈니스',
+} as const;
+export type Category = keyof typeof CATEGORY_LABEL;
+
+export const SITUATION_LABEL = {
+  airport: '공항',
+  hotel: '호텔',
+  restaurant: '식당',
+  directions: '길 묻기',
+  shopping: '쇼핑',
+  introduction: '자기소개',
+  email: '이메일',
+  meeting: '회의',
+  phone: '전화',
+  scheduling: '일정 조율',
+} as const;
+export type Situation = keyof typeof SITUATION_LABEL;
+
+export const CARD_KIND_LABEL = {
+  word: '단어',
+  sentence: '문장',
+} as const;
+export type CardKind = keyof typeof CARD_KIND_LABEL;
+
+/** 플래시카드·퀴즈가 공통으로 쓰는 학습 카드 한 장 */
+export interface Card {
+  id: string;
+  kind: CardKind;
+  category: Category;
+  /** 난이도 레벨 (1부터) */
+  level: number;
+  en: string;
+  ko: string;
+  /** 단어 카드만: 쉬운 예문과 번역 */
+  example?: string;
+  exampleKo?: string;
+  /** 문장 카드만: 상황 */
+  situation?: Situation;
+}
+
+/** 카드별 간격 반복 상태 */
+export interface CardProgress {
+  cardId: string;
+  repetitions: number;
+  intervalDays: number;
+  easeFactor: number;
+  /** 다음 복습일 (YYYY-MM-DD) */
+  dueDate: string;
+  lastReviewed: string;
+}
+
+/** 하루 학습량 */
+export interface DailyRecord {
+  date: string;
+  count: number;
+}
+
+export interface Settings {
+  dailyGoal: number;
+  speechRate: number;
+  /** 조건을 채우지 않아도 모든 레벨을 열어 둔다 */
+  unlockAllLevels: boolean;
+}
+
+export const DEFAULT_SETTINGS: Settings = {
+  dailyGoal: 10,
+  speechRate: 0.8,
+  unlockAllLevels: false,
+};

@@ -1,0 +1,57 @@
+[
+  {
+    "situation": "introduction",
+    "items": [
+      { "id": "sb-01", "en": "Nice to meet you.", "ko": "만나서 반갑습니다." },
+      { "id": "sb-02", "en": "My name is Minsu Kim.", "ko": "제 이름은 김민수입니다." },
+      { "id": "sb-03", "en": "I work at ABC Company.", "ko": "저는 ABC 회사에서 일합니다." },
+      { "id": "sb-04", "en": "I am a software engineer.", "ko": "저는 소프트웨어 엔지니어입니다." },
+      { "id": "sb-05", "en": "I am from Korea.", "ko": "저는 한국에서 왔습니다." },
+      { "id": "sb-06", "en": "Here is my business card.", "ko": "여기 제 명함입니다." }
+    ]
+  },
+  {
+    "situation": "email",
+    "items": [
+      { "id": "sb-07", "en": "Thank you for your email.", "ko": "이메일 감사합니다." },
+      { "id": "sb-08", "en": "I attached the file.", "ko": "파일을 첨부했습니다." },
+      { "id": "sb-09", "en": "Please check the file.", "ko": "파일을 확인해 주세요." },
+      { "id": "sb-10", "en": "I will reply by tomorrow.", "ko": "내일까지 답장드리겠습니다." },
+      { "id": "sb-11", "en": "Please let me know.", "ko": "저에게 알려 주세요." },
+      { "id": "sb-12", "en": "I look forward to your reply.", "ko": "답장을 기다리겠습니다." }
+    ]
+  },
+  {
+    "situation": "meeting",
+    "items": [
+      { "id": "sb-13", "en": "Let's start the meeting.", "ko": "회의를 시작합시다." },
+      { "id": "sb-14", "en": "I have a question.", "ko": "질문이 있습니다." },
+      { "id": "sb-15", "en": "I agree with you.", "ko": "당신 말에 동의합니다." },
+      { "id": "sb-16", "en": "Can you say that again?", "ko": "다시 말씀해 주실 수 있나요?" },
+      { "id": "sb-17", "en": "Can you speak slowly, please?", "ko": "천천히 말씀해 주시겠어요?" },
+      { "id": "sb-18", "en": "Let's finish here.", "ko": "여기서 마칩시다." }
+    ]
+  },
+  {
+    "situation": "phone",
+    "items": [
+      { "id": "sb-19", "en": "Hello, this is Minsu Kim.", "ko": "여보세요, 김민수입니다." },
+      { "id": "sb-20", "en": "Can I speak to Mr. Smith?", "ko": "스미스 씨와 통화할 수 있을까요?" },
+      { "id": "sb-21", "en": "Just a moment, please.", "ko": "잠시만 기다려 주세요." },
+      { "id": "sb-22", "en": "Can I leave a message?", "ko": "메시지를 남겨도 될까요?" },
+      { "id": "sb-23", "en": "I will call you back.", "ko": "제가 다시 전화드리겠습니다." },
+      { "id": "sb-24", "en": "Thank you for calling.", "ko": "전화 주셔서 감사합니다." }
+    ]
+  },
+  {
+    "situation": "scheduling",
+    "items": [
+      { "id": "sb-25", "en": "Are you free tomorrow?", "ko": "내일 시간 되세요?" },
+      { "id": "sb-26", "en": "How about three o'clock?", "ko": "3시는 어떠세요?" },
+      { "id": "sb-27", "en": "I am busy on Monday.", "ko": "저는 월요일에 바쁩니다." },
+      { "id": "sb-28", "en": "Can we change the time?", "ko": "시간을 바꿀 수 있을까요?" },
+      { "id": "sb-29", "en": "Friday is good for me.", "ko": "저는 금요일이 좋습니다." },
+      { "id": "sb-30", "en": "See you next week.", "ko": "다음 주에 봬요." }
+    ]
+  }
+]

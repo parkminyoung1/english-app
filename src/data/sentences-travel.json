@@ -1,0 +1,57 @@
+[
+  {
+    "situation": "airport",
+    "items": [
+      { "id": "st-01", "en": "Where is the check-in counter?", "ko": "체크인 카운터가 어디예요?" },
+      { "id": "st-02", "en": "I have one bag.", "ko": "가방이 한 개 있어요." },
+      { "id": "st-03", "en": "Can I have a window seat?", "ko": "창가 자리로 받을 수 있을까요?" },
+      { "id": "st-04", "en": "Where is gate twelve?", "ko": "12번 탑승구가 어디예요?" },
+      { "id": "st-05", "en": "What time is boarding?", "ko": "탑승은 몇 시예요?" },
+      { "id": "st-06", "en": "I am here for travel.", "ko": "여행하러 왔어요." }
+    ]
+  },
+  {
+    "situation": "hotel",
+    "items": [
+      { "id": "st-07", "en": "I have a reservation for two nights.", "ko": "2박 예약했어요." },
+      { "id": "st-08", "en": "Can I check in now?", "ko": "지금 체크인할 수 있어요?" },
+      { "id": "st-09", "en": "What time is breakfast?", "ko": "아침 식사는 몇 시예요?" },
+      { "id": "st-10", "en": "Can I have one more towel?", "ko": "수건 한 장 더 받을 수 있을까요?" },
+      { "id": "st-11", "en": "What time is check-out?", "ko": "체크아웃은 몇 시예요?" },
+      { "id": "st-12", "en": "Can you keep my bag?", "ko": "제 가방을 맡아 주실 수 있어요?" }
+    ]
+  },
+  {
+    "situation": "restaurant",
+    "items": [
+      { "id": "st-13", "en": "A table for two, please.", "ko": "두 명 자리 주세요." },
+      { "id": "st-14", "en": "Can I see the menu?", "ko": "메뉴판 좀 볼 수 있을까요?" },
+      { "id": "st-15", "en": "I will have this one.", "ko": "이걸로 할게요." },
+      { "id": "st-16", "en": "Can I have some water?", "ko": "물 좀 주시겠어요?" },
+      { "id": "st-17", "en": "Is this spicy?", "ko": "이거 매워요?" },
+      { "id": "st-18", "en": "Can I have the bill, please?", "ko": "계산서 좀 주시겠어요?" }
+    ]
+  },
+  {
+    "situation": "directions",
+    "items": [
+      { "id": "st-19", "en": "Excuse me, where is the station?", "ko": "실례합니다, 역이 어디예요?" },
+      { "id": "st-20", "en": "How can I get to the hotel?", "ko": "호텔에 어떻게 가요?" },
+      { "id": "st-21", "en": "Is it far from here?", "ko": "여기서 멀어요?" },
+      { "id": "st-22", "en": "Go straight and turn left.", "ko": "곧장 가서 왼쪽으로 도세요." },
+      { "id": "st-23", "en": "Can you show me on the map?", "ko": "지도에서 보여 주실 수 있어요?" },
+      { "id": "st-24", "en": "How long does it take?", "ko": "얼마나 걸려요?" }
+    ]
+  },
+  {
+    "situation": "shopping",
+    "items": [
+      { "id": "st-25", "en": "How much is this?", "ko": "이거 얼마예요?" },
+      { "id": "st-26", "en": "Can I try this on?", "ko": "이거 입어 봐도 돼요?" },
+      { "id": "st-27", "en": "Do you have a bigger size?", "ko": "더 큰 치수 있어요?" },
+      { "id": "st-28", "en": "It is too expensive.", "ko": "너무 비싸요." },
+      { "id": "st-29", "en": "Can I pay by card?", "ko": "카드로 계산할 수 있어요?" },
+      { "id": "st-30", "en": "I will take it.", "ko": "이걸로 살게요." }
+    ]
+  }
+]
