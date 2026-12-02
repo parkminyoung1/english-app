@@ -1,0 +1,177 @@
+[
+  {
+    "situation": "introduction",
+    "items": [
+      {
+        "id": "sb4-01",
+        "en": "I have over ten years of experience in this field.",
+        "ko": "저는 이 분야에서 10년 넘게 일했습니다."
+      },
+      {
+        "id": "sb4-02",
+        "en": "I oversee a team of eight engineers.",
+        "ko": "저는 엔지니어 여덟 명으로 이루어진 팀을 이끌고 있어요."
+      },
+      {
+        "id": "sb4-03",
+        "en": "I was recently transferred from the Busan branch.",
+        "ko": "저는 최근에 부산 지점에서 옮겨 왔어요."
+      },
+      {
+        "id": "sb4-04",
+        "en": "My main role is to manage relationships with key clients.",
+        "ko": "제 주된 역할은 주요 고객과의 관계를 관리하는 것이에요."
+      },
+      {
+        "id": "sb4-05",
+        "en": "I have heard a lot about your work on this project.",
+        "ko": "이 프로젝트에서 하신 일에 대해 많이 들었습니다."
+      },
+      {
+        "id": "sb4-06",
+        "en": "I am looking forward to working closely with you.",
+        "ko": "긴밀히 함께 일하게 되기를 기대합니다."
+      }
+    ]
+  },
+  {
+    "situation": "email",
+    "items": [
+      {
+        "id": "sb4-07",
+        "en": "I am writing to inform you of a change in our schedule.",
+        "ko": "일정 변경을 알려 드리려고 메일 드립니다."
+      },
+      {
+        "id": "sb4-08",
+        "en": "We regret to inform you that the shipment will be delayed.",
+        "ko": "유감스럽게도 배송이 지연될 예정임을 알려 드립니다."
+      },
+      {
+        "id": "sb4-09",
+        "en": "I would appreciate it if you could reply by Wednesday.",
+        "ko": "수요일까지 답장해 주시면 감사하겠습니다."
+      },
+      {
+        "id": "sb4-10",
+        "en": "Please accept our apologies for any inconvenience this may cause.",
+        "ko": "이로 인해 불편을 드리게 된 점 사과드립니다."
+      },
+      {
+        "id": "sb4-11",
+        "en": "As discussed, I am sending you the updated proposal.",
+        "ko": "논의한 대로 수정된 제안서를 보내 드립니다."
+      },
+      {
+        "id": "sb4-12",
+        "en": "Should you need any further information, please let me know.",
+        "ko": "추가 정보가 필요하시면 알려 주세요."
+      }
+    ]
+  },
+  {
+    "situation": "meeting",
+    "items": [
+      {
+        "id": "sb4-13",
+        "en": "Before we begin, let me go over the main objectives.",
+        "ko": "시작하기 전에 주요 목적을 짚어 보겠습니다."
+      },
+      {
+        "id": "sb4-14",
+        "en": "I would like to hear everyone's thoughts on this issue.",
+        "ko": "이 문제에 대한 모두의 생각을 듣고 싶습니다."
+      },
+      {
+        "id": "sb4-15",
+        "en": "If we postpone the launch, what would the impact be?",
+        "ko": "출시를 미루면 어떤 영향이 있을까요?"
+      },
+      {
+        "id": "sb4-16",
+        "en": "I am not sure that plan is feasible with our budget.",
+        "ko": "그 계획이 우리 예산으로 실현 가능한지 잘 모르겠어요."
+      },
+      {
+        "id": "sb4-17",
+        "en": "Let's discuss the details separately after the meeting.",
+        "ko": "세부 사항은 회의 후에 따로 논의합시다."
+      },
+      {
+        "id": "sb4-18",
+        "en": "To wrap up, let me confirm the action items.",
+        "ko": "마무리하면서 실행할 항목을 확인하겠습니다."
+      }
+    ]
+  },
+  {
+    "situation": "phone",
+    "items": [
+      {
+        "id": "sb4-19",
+        "en": "I am returning your call from this morning.",
+        "ko": "오늘 아침에 주신 전화에 회신드립니다."
+      },
+      {
+        "id": "sb4-20",
+        "en": "Could you put me through to the accounting department?",
+        "ko": "회계 부서로 연결해 주시겠어요?"
+      },
+      {
+        "id": "sb4-21",
+        "en": "I am sorry, but I did not catch your name.",
+        "ko": "죄송하지만 성함을 못 들었어요."
+      },
+      {
+        "id": "sb4-22",
+        "en": "Would it be possible to speak with someone in charge?",
+        "ko": "담당자와 통화할 수 있을까요?"
+      },
+      {
+        "id": "sb4-23",
+        "en": "I will make sure she gets your message.",
+        "ko": "그녀가 메시지를 꼭 받도록 하겠습니다."
+      },
+      {
+        "id": "sb4-24",
+        "en": "Let me confirm the details before we hang up.",
+        "ko": "전화를 끊기 전에 세부 사항을 확인하겠습니다."
+      }
+    ]
+  },
+  {
+    "situation": "scheduling",
+    "items": [
+      {
+        "id": "sb4-25",
+        "en": "Would it be possible to bring the meeting forward to Tuesday?",
+        "ko": "회의를 화요일로 앞당길 수 있을까요?"
+      },
+      {
+        "id": "sb4-26",
+        "en": "Unfortunately, I have another meeting at that time.",
+        "ko": "아쉽게도 그 시간에 다른 회의가 있어요."
+      },
+      {
+        "id": "sb4-27",
+        "en": "I can make myself available any time after two.",
+        "ko": "2시 이후에는 언제든 시간을 낼 수 있어요."
+      },
+      {
+        "id": "sb4-28",
+        "en": "Let's tentatively schedule it for the fifteenth.",
+        "ko": "일단 15일로 잠정적으로 잡아 둡시다."
+      },
+      {
+        "id": "sb4-29",
+        "en": "I will confirm the time once I have spoken to my manager.",
+        "ko": "매니저와 이야기한 뒤에 시간을 확정하겠습니다."
+      },
+      {
+        "id": "sb4-30",
+        "en": "If anything changes, I will let you know right away.",
+        "ko": "변동이 생기면 바로 알려 드리겠습니다."
+      }
+    ]
+  }
+]

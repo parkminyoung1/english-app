@@ -1,0 +1,177 @@
+[
+  {
+    "situation": "introduction",
+    "items": [
+      {
+        "id": "sb3-01",
+        "en": "I have been working here for five years.",
+        "ko": "저는 여기서 5년째 일하고 있어요."
+      },
+      {
+        "id": "sb3-02",
+        "en": "I am responsible for overseas marketing.",
+        "ko": "저는 해외 마케팅을 담당하고 있어요."
+      },
+      {
+        "id": "sb3-03",
+        "en": "I joined the company last March.",
+        "ko": "저는 지난 3월에 입사했어요."
+      },
+      {
+        "id": "sb3-04",
+        "en": "I used to work in the sales department.",
+        "ko": "저는 예전에 영업부에서 일했어요."
+      },
+      {
+        "id": "sb3-05",
+        "en": "It is a pleasure to finally meet you in person.",
+        "ko": "드디어 직접 뵙게 되어 반갑습니다."
+      },
+      {
+        "id": "sb3-06",
+        "en": "Please feel free to contact me anytime.",
+        "ko": "언제든지 편하게 연락 주세요."
+      }
+    ]
+  },
+  {
+    "situation": "email",
+    "items": [
+      {
+        "id": "sb3-07",
+        "en": "I am writing to follow up on our last meeting.",
+        "ko": "지난 회의의 후속 건으로 메일 드립니다."
+      },
+      {
+        "id": "sb3-08",
+        "en": "I apologize for the late reply.",
+        "ko": "답장이 늦어 죄송합니다."
+      },
+      {
+        "id": "sb3-09",
+        "en": "Could you send me the revised file by Friday?",
+        "ko": "금요일까지 수정된 파일을 보내 주시겠어요?"
+      },
+      {
+        "id": "sb3-10",
+        "en": "Please let me know if anything is unclear.",
+        "ko": "불분명한 점이 있으면 알려 주세요."
+      },
+      {
+        "id": "sb3-11",
+        "en": "I look forward to hearing from you soon.",
+        "ko": "곧 답변을 받을 수 있기를 기대합니다."
+      },
+      {
+        "id": "sb3-12",
+        "en": "I have attached the estimate for your review.",
+        "ko": "검토하실 수 있게 견적을 첨부했습니다."
+      }
+    ]
+  },
+  {
+    "situation": "meeting",
+    "items": [
+      {
+        "id": "sb3-13",
+        "en": "Could we move on to the next item?",
+        "ko": "다음 안건으로 넘어가도 될까요?"
+      },
+      {
+        "id": "sb3-14",
+        "en": "I see your point, but I have a different opinion.",
+        "ko": "말씀은 이해하지만 저는 의견이 달라요."
+      },
+      {
+        "id": "sb3-15",
+        "en": "Let me summarize what we have discussed.",
+        "ko": "논의한 내용을 정리하겠습니다."
+      },
+      {
+        "id": "sb3-16",
+        "en": "Who will be responsible for this task?",
+        "ko": "이 업무는 누가 담당하나요?"
+      },
+      {
+        "id": "sb3-17",
+        "en": "We need to make a decision by next week.",
+        "ko": "다음 주까지 결정을 내려야 해요."
+      },
+      {
+        "id": "sb3-18",
+        "en": "Could you share your screen, please?",
+        "ko": "화면을 공유해 주시겠어요?"
+      }
+    ]
+  },
+  {
+    "situation": "phone",
+    "items": [
+      {
+        "id": "sb3-19",
+        "en": "I am calling about the invoice you sent.",
+        "ko": "보내 주신 청구서 건으로 전화드렸어요."
+      },
+      {
+        "id": "sb3-20",
+        "en": "I am afraid he is in a meeting right now.",
+        "ko": "죄송하지만 그는 지금 회의 중이에요."
+      },
+      {
+        "id": "sb3-21",
+        "en": "Could you tell her that I called?",
+        "ko": "제가 전화했다고 그녀에게 전해 주시겠어요?"
+      },
+      {
+        "id": "sb3-22",
+        "en": "Would you like to leave a message?",
+        "ko": "메시지를 남기시겠어요?"
+      },
+      {
+        "id": "sb3-23",
+        "en": "Sorry, could you speak a little more slowly?",
+        "ko": "죄송하지만 조금 더 천천히 말씀해 주시겠어요?"
+      },
+      {
+        "id": "sb3-24",
+        "en": "The line is bad, so I will call you back.",
+        "ko": "연결 상태가 좋지 않아서 다시 전화드릴게요."
+      }
+    ]
+  },
+  {
+    "situation": "scheduling",
+    "items": [
+      {
+        "id": "sb3-25",
+        "en": "I am afraid I cannot make it on Monday.",
+        "ko": "죄송하지만 월요일에는 참석할 수 없어요."
+      },
+      {
+        "id": "sb3-26",
+        "en": "Would Thursday afternoon work for you?",
+        "ko": "목요일 오후 괜찮으세요?"
+      },
+      {
+        "id": "sb3-27",
+        "en": "Could we push the meeting back an hour?",
+        "ko": "회의를 한 시간 늦출 수 있을까요?"
+      },
+      {
+        "id": "sb3-28",
+        "en": "Let me check my schedule and get back to you.",
+        "ko": "일정을 확인하고 다시 연락드릴게요."
+      },
+      {
+        "id": "sb3-29",
+        "en": "Something urgent came up, so I need to reschedule.",
+        "ko": "급한 일이 생겨서 일정을 다시 잡아야 해요."
+      },
+      {
+        "id": "sb3-30",
+        "en": "I will send you a calendar invitation.",
+        "ko": "일정 초대를 보내 드릴게요."
+      }
+    ]
+  }
+]

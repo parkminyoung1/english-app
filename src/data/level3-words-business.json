@@ -1,0 +1,352 @@
+[
+  {
+    "id": "wb3-01",
+    "en": "negotiate",
+    "ko": "협상하다",
+    "example": "We need to negotiate the price.",
+    "exampleKo": "가격을 협상해야 해요."
+  },
+  {
+    "id": "wb3-02",
+    "en": "proposal",
+    "ko": "제안서",
+    "example": "I will send the proposal tomorrow.",
+    "exampleKo": "내일 제안서를 보낼게요."
+  },
+  {
+    "id": "wb3-03",
+    "en": "estimate",
+    "ko": "견적",
+    "example": "Could you give me an estimate?",
+    "exampleKo": "견적을 주시겠어요?"
+  },
+  {
+    "id": "wb3-04",
+    "en": "extension",
+    "ko": "기한 연장",
+    "example": "Could I ask for an extension?",
+    "exampleKo": "기한 연장을 요청해도 될까요?"
+  },
+  {
+    "id": "wb3-05",
+    "en": "priority",
+    "ko": "우선순위",
+    "example": "This task is our top priority.",
+    "exampleKo": "이 업무가 최우선순위예요."
+  },
+  {
+    "id": "wb3-06",
+    "en": "urgent",
+    "ko": "긴급한",
+    "example": "This is an urgent request.",
+    "exampleKo": "이것은 긴급한 요청이에요."
+  },
+  {
+    "id": "wb3-07",
+    "en": "follow up",
+    "ko": "후속 조치하다",
+    "example": "I will follow up with the client.",
+    "exampleKo": "고객에게 후속 조치를 할게요."
+  },
+  {
+    "id": "wb3-08",
+    "en": "remind",
+    "ko": "다시 알려 주다",
+    "example": "Please remind me about the meeting.",
+    "exampleKo": "회의에 대해 다시 알려 주세요."
+  },
+  {
+    "id": "wb3-09",
+    "en": "clarify",
+    "ko": "명확히 하다",
+    "example": "Could you clarify this point?",
+    "exampleKo": "이 부분을 명확히 해 주시겠어요?"
+  },
+  {
+    "id": "wb3-10",
+    "en": "apologize",
+    "ko": "사과하다",
+    "example": "I apologize for the mistake.",
+    "exampleKo": "실수에 대해 사과드립니다."
+  },
+  {
+    "id": "wb3-11",
+    "en": "inconvenience",
+    "ko": "불편",
+    "example": "Sorry for the inconvenience.",
+    "exampleKo": "불편을 드려 죄송합니다."
+  },
+  {
+    "id": "wb3-12",
+    "en": "arrange",
+    "ko": "마련하다",
+    "example": "I will arrange a meeting room.",
+    "exampleKo": "회의실을 마련할게요."
+  },
+  {
+    "id": "wb3-13",
+    "en": "organize",
+    "ko": "정리하다",
+    "example": "Let me organize the files first.",
+    "exampleKo": "먼저 파일을 정리할게요."
+  },
+  {
+    "id": "wb3-14",
+    "en": "assign",
+    "ko": "배정하다",
+    "example": "The manager will assign the work.",
+    "exampleKo": "매니저가 업무를 배정할 거예요."
+  },
+  {
+    "id": "wb3-15",
+    "en": "task",
+    "ko": "업무",
+    "example": "I finished the task this morning.",
+    "exampleKo": "오늘 아침에 그 업무를 끝냈어요."
+  },
+  {
+    "id": "wb3-16",
+    "en": "workload",
+    "ko": "업무량",
+    "example": "My workload is heavy this month.",
+    "exampleKo": "이번 달은 업무량이 많아요."
+  },
+  {
+    "id": "wb3-17",
+    "en": "handle",
+    "ko": "처리하다",
+    "example": "I can handle this problem.",
+    "exampleKo": "이 문제는 제가 처리할 수 있어요."
+  },
+  {
+    "id": "wb3-18",
+    "en": "deal with",
+    "ko": "다루다",
+    "example": "We deal with many customers every day.",
+    "exampleKo": "우리는 매일 많은 고객을 다뤄요."
+  },
+  {
+    "id": "wb3-19",
+    "en": "complete",
+    "ko": "완료하다",
+    "example": "We will complete the project by June.",
+    "exampleKo": "6월까지 프로젝트를 완료할 거예요."
+  },
+  {
+    "id": "wb3-20",
+    "en": "submit",
+    "ko": "제출하다",
+    "example": "Please submit the report by Friday.",
+    "exampleKo": "금요일까지 보고서를 제출해 주세요."
+  },
+  {
+    "id": "wb3-21",
+    "en": "revise",
+    "ko": "수정하다",
+    "example": "I need to revise the document.",
+    "exampleKo": "문서를 수정해야 해요."
+  },
+  {
+    "id": "wb3-22",
+    "en": "draft",
+    "ko": "초안",
+    "example": "Here is the first draft.",
+    "exampleKo": "이것이 첫 번째 초안이에요."
+  },
+  {
+    "id": "wb3-23",
+    "en": "approval",
+    "ko": "승인",
+    "example": "We are waiting for approval.",
+    "exampleKo": "승인을 기다리고 있어요."
+  },
+  {
+    "id": "wb3-24",
+    "en": "signature",
+    "ko": "서명",
+    "example": "We need your signature here.",
+    "exampleKo": "여기에 서명이 필요해요."
+  },
+  {
+    "id": "wb3-25",
+    "en": "policy",
+    "ko": "방침",
+    "example": "That is against company policy.",
+    "exampleKo": "그것은 회사 방침에 어긋나요."
+  },
+  {
+    "id": "wb3-26",
+    "en": "procedure",
+    "ko": "절차",
+    "example": "Please follow the procedure.",
+    "exampleKo": "절차를 따라 주세요."
+  },
+  {
+    "id": "wb3-27",
+    "en": "requirement",
+    "ko": "요구 사항",
+    "example": "What is the main requirement?",
+    "exampleKo": "주요 요구 사항이 뭐예요?"
+  },
+  {
+    "id": "wb3-28",
+    "en": "quality",
+    "ko": "품질",
+    "example": "The quality of this product is good.",
+    "exampleKo": "이 제품은 품질이 좋아요."
+  },
+  {
+    "id": "wb3-29",
+    "en": "quantity",
+    "ko": "수량",
+    "example": "Please check the quantity again.",
+    "exampleKo": "수량을 다시 확인해 주세요."
+  },
+  {
+    "id": "wb3-30",
+    "en": "cost",
+    "ko": "비용",
+    "example": "We need to reduce the cost.",
+    "exampleKo": "비용을 줄여야 해요."
+  },
+  {
+    "id": "wb3-31",
+    "en": "profit",
+    "ko": "이익",
+    "example": "Our profit went up this year.",
+    "exampleKo": "올해 이익이 올랐어요."
+  },
+  {
+    "id": "wb3-32",
+    "en": "revenue",
+    "ko": "매출",
+    "example": "Revenue is higher than last year.",
+    "exampleKo": "매출이 작년보다 높아요."
+  },
+  {
+    "id": "wb3-33",
+    "en": "expense",
+    "ko": "경비",
+    "example": "Please keep the receipt for the expense.",
+    "exampleKo": "경비 영수증을 보관해 주세요."
+  },
+  {
+    "id": "wb3-34",
+    "en": "bulk order",
+    "ko": "대량 주문",
+    "example": "We offer a discount for a bulk order.",
+    "exampleKo": "대량 주문에는 할인을 해 드려요."
+  },
+  {
+    "id": "wb3-35",
+    "en": "terms",
+    "ko": "조건",
+    "example": "Let's discuss the terms of the contract.",
+    "exampleKo": "계약 조건을 논의합시다."
+  },
+  {
+    "id": "wb3-36",
+    "en": "complaint",
+    "ko": "불만",
+    "example": "We received a complaint from a customer.",
+    "exampleKo": "고객에게서 불만을 접수했어요."
+  },
+  {
+    "id": "wb3-37",
+    "en": "compensation",
+    "ko": "보상",
+    "example": "The customer asked for compensation.",
+    "exampleKo": "고객이 보상을 요청했어요."
+  },
+  {
+    "id": "wb3-38",
+    "en": "replace",
+    "ko": "교체하다",
+    "example": "We will replace the broken part.",
+    "exampleKo": "고장 난 부품을 교체해 드릴게요."
+  },
+  {
+    "id": "wb3-39",
+    "en": "defect",
+    "ko": "결함",
+    "example": "We found a defect in the sample.",
+    "exampleKo": "샘플에서 결함을 발견했어요."
+  },
+  {
+    "id": "wb3-40",
+    "en": "launch",
+    "ko": "출시하다",
+    "example": "We will launch the product in May.",
+    "exampleKo": "5월에 제품을 출시할 거예요."
+  },
+  {
+    "id": "wb3-41",
+    "en": "strategy",
+    "ko": "전략",
+    "example": "We need a new sales strategy.",
+    "exampleKo": "새로운 판매 전략이 필요해요."
+  },
+  {
+    "id": "wb3-42",
+    "en": "target",
+    "ko": "목표치",
+    "example": "We reached our sales target.",
+    "exampleKo": "판매 목표치를 달성했어요."
+  },
+  {
+    "id": "wb3-43",
+    "en": "performance",
+    "ko": "실적",
+    "example": "Our performance improved this quarter.",
+    "exampleKo": "이번 분기에 실적이 좋아졌어요."
+  },
+  {
+    "id": "wb3-44",
+    "en": "evaluation",
+    "ko": "평가",
+    "example": "The evaluation is next week.",
+    "exampleKo": "평가는 다음 주예요."
+  },
+  {
+    "id": "wb3-45",
+    "en": "cooperation",
+    "ko": "협력",
+    "example": "Thank you for your cooperation.",
+    "exampleKo": "협력해 주셔서 감사합니다."
+  },
+  {
+    "id": "wb3-46",
+    "en": "opportunity",
+    "ko": "기회",
+    "example": "This is a great opportunity for us.",
+    "exampleKo": "이것은 우리에게 좋은 기회예요."
+  },
+  {
+    "id": "wb3-47",
+    "en": "challenge",
+    "ko": "어려움",
+    "example": "The biggest challenge is time.",
+    "exampleKo": "가장 큰 어려움은 시간이에요."
+  },
+  {
+    "id": "wb3-48",
+    "en": "improve",
+    "ko": "개선하다",
+    "example": "We want to improve our service.",
+    "exampleKo": "서비스를 개선하고 싶어요."
+  },
+  {
+    "id": "wb3-49",
+    "en": "efficient",
+    "ko": "효율적인",
+    "example": "This is a more efficient way.",
+    "exampleKo": "이것이 더 효율적인 방법이에요."
+  },
+  {
+    "id": "wb3-50",
+    "en": "attachment",
+    "ko": "첨부 파일",
+    "example": "I cannot open the attachment.",
+    "exampleKo": "첨부 파일을 열 수 없어요."
+  }
+]

@@ -1,0 +1,177 @@
+[
+  {
+    "situation": "airport",
+    "items": [
+      {
+        "id": "st3-01",
+        "en": "My flight has been delayed for two hours.",
+        "ko": "제 항공편이 두 시간 지연됐어요."
+      },
+      {
+        "id": "st3-02",
+        "en": "Could I get a window seat, if possible?",
+        "ko": "가능하면 창가 좌석으로 주시겠어요?"
+      },
+      {
+        "id": "st3-03",
+        "en": "I missed my connecting flight.",
+        "ko": "환승 항공편을 놓쳤어요."
+      },
+      {
+        "id": "st3-04",
+        "en": "My luggage has not arrived yet.",
+        "ko": "제 짐이 아직 도착하지 않았어요."
+      },
+      {
+        "id": "st3-05",
+        "en": "Do I need to pick up my bags during the layover?",
+        "ko": "경유하는 동안 짐을 찾아야 하나요?"
+      },
+      {
+        "id": "st3-06",
+        "en": "Is there a direct flight to London tomorrow?",
+        "ko": "내일 런던으로 가는 직항편이 있어요?"
+      }
+    ]
+  },
+  {
+    "situation": "hotel",
+    "items": [
+      {
+        "id": "st3-07",
+        "en": "I would like to extend my stay by one night.",
+        "ko": "숙박을 하룻밤 연장하고 싶어요."
+      },
+      {
+        "id": "st3-08",
+        "en": "The air conditioner in my room is not working.",
+        "ko": "제 방 에어컨이 작동하지 않아요."
+      },
+      {
+        "id": "st3-09",
+        "en": "Could you send someone to fix it?",
+        "ko": "고칠 사람을 보내 주시겠어요?"
+      },
+      {
+        "id": "st3-10",
+        "en": "Is breakfast included in the price?",
+        "ko": "아침 식사가 가격에 포함돼 있어요?"
+      },
+      {
+        "id": "st3-11",
+        "en": "Could you keep my luggage until three o'clock?",
+        "ko": "3시까지 짐을 맡아 주시겠어요?"
+      },
+      {
+        "id": "st3-12",
+        "en": "I would like to change to a quieter room.",
+        "ko": "더 조용한 방으로 바꾸고 싶어요."
+      }
+    ]
+  },
+  {
+    "situation": "restaurant",
+    "items": [
+      {
+        "id": "st3-13",
+        "en": "Does this dish contain any nuts?",
+        "ko": "이 요리에 견과류가 들어 있어요?"
+      },
+      {
+        "id": "st3-14",
+        "en": "Could we have separate checks, please?",
+        "ko": "계산서를 따로 주시겠어요?"
+      },
+      {
+        "id": "st3-15",
+        "en": "This is not what I ordered.",
+        "ko": "이것은 제가 주문한 것이 아니에요."
+      },
+      {
+        "id": "st3-16",
+        "en": "How long is the wait for a table?",
+        "ko": "자리가 나려면 얼마나 기다려야 해요?"
+      },
+      {
+        "id": "st3-17",
+        "en": "Could you make it less spicy, please?",
+        "ko": "덜 맵게 해 주시겠어요?"
+      },
+      {
+        "id": "st3-18",
+        "en": "Could you wrap up the leftovers?",
+        "ko": "남은 음식을 포장해 주시겠어요?"
+      }
+    ]
+  },
+  {
+    "situation": "directions",
+    "items": [
+      {
+        "id": "st3-19",
+        "en": "How long does it take to walk there?",
+        "ko": "거기까지 걸어서 얼마나 걸려요?"
+      },
+      {
+        "id": "st3-20",
+        "en": "Is it within walking distance?",
+        "ko": "걸어갈 수 있는 거리예요?"
+      },
+      {
+        "id": "st3-21",
+        "en": "Could you show me where I am on this map?",
+        "ko": "이 지도에서 제가 어디 있는지 알려 주시겠어요?"
+      },
+      {
+        "id": "st3-22",
+        "en": "Where should I get off for the city hall?",
+        "ko": "시청에 가려면 어디서 내려야 해요?"
+      },
+      {
+        "id": "st3-23",
+        "en": "Do I need to transfer to another line?",
+        "ko": "다른 노선으로 갈아타야 해요?"
+      },
+      {
+        "id": "st3-24",
+        "en": "Could you write down the address for me?",
+        "ko": "주소를 적어 주시겠어요?"
+      }
+    ]
+  },
+  {
+    "situation": "shopping",
+    "items": [
+      {
+        "id": "st3-25",
+        "en": "Could I get a refund for this?",
+        "ko": "이것을 환불받을 수 있어요?"
+      },
+      {
+        "id": "st3-26",
+        "en": "I would like to exchange this for a larger size.",
+        "ko": "이것을 더 큰 사이즈로 교환하고 싶어요."
+      },
+      {
+        "id": "st3-27",
+        "en": "Is this covered by a warranty?",
+        "ko": "이것은 보증이 적용돼요?"
+      },
+      {
+        "id": "st3-28",
+        "en": "Do you offer tax refunds for tourists?",
+        "ko": "관광객에게 세금 환급을 해 주나요?"
+      },
+      {
+        "id": "st3-29",
+        "en": "Could you gift wrap this, please?",
+        "ko": "이것을 선물 포장해 주시겠어요?"
+      },
+      {
+        "id": "st3-30",
+        "en": "When will this be back in stock?",
+        "ko": "이것은 언제 다시 들어와요?"
+      }
+    ]
+  }
+]

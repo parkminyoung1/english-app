@@ -77,7 +77,8 @@ export function SettingsPage() {
       <section className="panel" aria-labelledby="level-setting">
         <h2 id="level-setting">레벨</h2>
         <p className="muted">
-          레벨 1 카드의 80%를 익히면(복습 간격 6일 이상) 다음 레벨이 저절로 열려요.
+          지금 레벨 카드의 80%를 익히면(복습 간격 6일 이상) 다음 레벨이 저절로 열려요. 레벨은 4까지
+          있어요.
         </p>
         <label htmlFor="unlock-all" className="check-label">
           <input

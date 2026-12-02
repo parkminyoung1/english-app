@@ -1,0 +1,352 @@
+[
+  {
+    "id": "wt3-01",
+    "en": "itinerary",
+    "ko": "여행 일정",
+    "example": "Here is our itinerary for the trip.",
+    "exampleKo": "이것이 우리 여행 일정이에요."
+  },
+  {
+    "id": "wt3-02",
+    "en": "destination",
+    "ko": "목적지",
+    "example": "What is your final destination?",
+    "exampleKo": "최종 목적지가 어디예요?"
+  },
+  {
+    "id": "wt3-03",
+    "en": "layover",
+    "ko": "경유",
+    "example": "I have a two-hour layover in Tokyo.",
+    "exampleKo": "도쿄에서 두 시간 경유해요."
+  },
+  {
+    "id": "wt3-04",
+    "en": "direct flight",
+    "ko": "직항편",
+    "example": "Is there a direct flight to Paris?",
+    "exampleKo": "파리로 가는 직항편이 있어요?"
+  },
+  {
+    "id": "wt3-05",
+    "en": "carry-on",
+    "ko": "기내 수하물",
+    "example": "I only have one carry-on.",
+    "exampleKo": "기내 수하물 하나만 있어요."
+  },
+  {
+    "id": "wt3-06",
+    "en": "overweight",
+    "ko": "무게 초과",
+    "example": "Your bag is two kilos overweight.",
+    "exampleKo": "가방이 2킬로 무게 초과예요."
+  },
+  {
+    "id": "wt3-07",
+    "en": "declare",
+    "ko": "신고하다",
+    "example": "Do you have anything to declare?",
+    "exampleKo": "신고할 물건이 있어요?"
+  },
+  {
+    "id": "wt3-08",
+    "en": "immigration",
+    "ko": "입국 심사",
+    "example": "The line at immigration is long.",
+    "exampleKo": "입국 심사 줄이 길어요."
+  },
+  {
+    "id": "wt3-09",
+    "en": "visa",
+    "ko": "비자",
+    "example": "Do I need a visa for this country?",
+    "exampleKo": "이 나라는 비자가 필요해요?"
+  },
+  {
+    "id": "wt3-10",
+    "en": "currency",
+    "ko": "통화",
+    "example": "What currency do you use here?",
+    "exampleKo": "여기서는 어떤 통화를 써요?"
+  },
+  {
+    "id": "wt3-11",
+    "en": "exchange rate",
+    "ko": "환율",
+    "example": "What is the exchange rate today?",
+    "exampleKo": "오늘 환율이 얼마예요?"
+  },
+  {
+    "id": "wt3-12",
+    "en": "boarding time",
+    "ko": "탑승 시간",
+    "example": "The boarding time is nine thirty.",
+    "exampleKo": "탑승 시간은 9시 30분이에요."
+  },
+  {
+    "id": "wt3-13",
+    "en": "seat belt",
+    "ko": "안전벨트",
+    "example": "Please fasten your seat belt.",
+    "exampleKo": "안전벨트를 매 주세요."
+  },
+  {
+    "id": "wt3-14",
+    "en": "accommodation",
+    "ko": "숙소",
+    "example": "We need to find accommodation for tonight.",
+    "exampleKo": "오늘 밤 숙소를 찾아야 해요."
+  },
+  {
+    "id": "wt3-15",
+    "en": "vacancy",
+    "ko": "빈방",
+    "example": "Do you have any vacancy tonight?",
+    "exampleKo": "오늘 밤 빈방이 있어요?"
+  },
+  {
+    "id": "wt3-16",
+    "en": "fully booked",
+    "ko": "예약이 꽉 찬",
+    "example": "Sorry, we are fully booked this week.",
+    "exampleKo": "죄송하지만 이번 주는 예약이 꽉 찼어요."
+  },
+  {
+    "id": "wt3-17",
+    "en": "extend",
+    "ko": "연장하다",
+    "example": "I want to extend my stay.",
+    "exampleKo": "숙박을 연장하고 싶어요."
+  },
+  {
+    "id": "wt3-18",
+    "en": "complimentary",
+    "ko": "무료의",
+    "example": "The breakfast is complimentary.",
+    "exampleKo": "아침 식사는 무료예요."
+  },
+  {
+    "id": "wt3-19",
+    "en": "housekeeping",
+    "ko": "객실 청소",
+    "example": "Could you call housekeeping, please?",
+    "exampleKo": "객실 청소를 불러 주시겠어요?"
+  },
+  {
+    "id": "wt3-20",
+    "en": "safe",
+    "ko": "금고",
+    "example": "Is there a safe in the room?",
+    "exampleKo": "방에 금고가 있어요?"
+  },
+  {
+    "id": "wt3-21",
+    "en": "hair dryer",
+    "ko": "헤어드라이어",
+    "example": "Is there a hair dryer in the bathroom?",
+    "exampleKo": "욕실에 헤어드라이어가 있어요?"
+  },
+  {
+    "id": "wt3-22",
+    "en": "shuttle",
+    "ko": "셔틀버스",
+    "example": "Is there a shuttle to the airport?",
+    "exampleKo": "공항으로 가는 셔틀버스가 있어요?"
+  },
+  {
+    "id": "wt3-23",
+    "en": "appetizer",
+    "ko": "전채 요리",
+    "example": "We would like an appetizer first.",
+    "exampleKo": "먼저 전채 요리를 주문할게요."
+  },
+  {
+    "id": "wt3-24",
+    "en": "main course",
+    "ko": "메인 요리",
+    "example": "What is the main course today?",
+    "exampleKo": "오늘 메인 요리가 뭐예요?"
+  },
+  {
+    "id": "wt3-25",
+    "en": "side dish",
+    "ko": "곁들임 요리",
+    "example": "Which side dish would you like?",
+    "exampleKo": "곁들임 요리는 무엇으로 하시겠어요?"
+  },
+  {
+    "id": "wt3-26",
+    "en": "refill",
+    "ko": "리필",
+    "example": "Could I get a refill, please?",
+    "exampleKo": "리필해 주시겠어요?"
+  },
+  {
+    "id": "wt3-27",
+    "en": "rare",
+    "ko": "덜 익힌",
+    "example": "I would like my steak rare.",
+    "exampleKo": "스테이크는 덜 익혀 주세요."
+  },
+  {
+    "id": "wt3-28",
+    "en": "well-done",
+    "ko": "완전히 익힌",
+    "example": "I would like it well-done, please.",
+    "exampleKo": "완전히 익혀 주세요."
+  },
+  {
+    "id": "wt3-29",
+    "en": "separately",
+    "ko": "따로",
+    "example": "We would like to pay separately.",
+    "exampleKo": "따로 계산하고 싶어요."
+  },
+  {
+    "id": "wt3-30",
+    "en": "ingredient",
+    "ko": "재료",
+    "example": "What is the main ingredient in this dish?",
+    "exampleKo": "이 요리의 주재료가 뭐예요?"
+  },
+  {
+    "id": "wt3-31",
+    "en": "portion",
+    "ko": "양",
+    "example": "The portion here is very large.",
+    "exampleKo": "여기는 양이 아주 많아요."
+  },
+  {
+    "id": "wt3-32",
+    "en": "leftovers",
+    "ko": "남은 음식",
+    "example": "Can I take the leftovers home?",
+    "exampleKo": "남은 음식을 가져가도 돼요?"
+  },
+  {
+    "id": "wt3-33",
+    "en": "intersection",
+    "ko": "교차로",
+    "example": "Turn left at the next intersection.",
+    "exampleKo": "다음 교차로에서 왼쪽으로 도세요."
+  },
+  {
+    "id": "wt3-34",
+    "en": "landmark",
+    "ko": "랜드마크",
+    "example": "Is there a landmark near the hotel?",
+    "exampleKo": "호텔 근처에 랜드마크가 있어요?"
+  },
+  {
+    "id": "wt3-35",
+    "en": "direction",
+    "ko": "방향",
+    "example": "Which direction is the station?",
+    "exampleKo": "역은 어느 방향이에요?"
+  },
+  {
+    "id": "wt3-36",
+    "en": "distance",
+    "ko": "거리",
+    "example": "What is the distance from here?",
+    "exampleKo": "여기서 거리가 얼마나 돼요?"
+  },
+  {
+    "id": "wt3-37",
+    "en": "fare",
+    "ko": "요금",
+    "example": "How much is the bus fare?",
+    "exampleKo": "버스 요금이 얼마예요?"
+  },
+  {
+    "id": "wt3-38",
+    "en": "get off",
+    "ko": "내리다",
+    "example": "Where should I get off?",
+    "exampleKo": "어디서 내려야 해요?"
+  },
+  {
+    "id": "wt3-39",
+    "en": "get on",
+    "ko": "타다",
+    "example": "Where can I get on the bus?",
+    "exampleKo": "어디서 버스를 탈 수 있어요?"
+  },
+  {
+    "id": "wt3-40",
+    "en": "rush hour",
+    "ko": "혼잡 시간",
+    "example": "The subway is crowded during rush hour.",
+    "exampleKo": "혼잡 시간에는 지하철이 붐벼요."
+  },
+  {
+    "id": "wt3-41",
+    "en": "guided tour",
+    "ko": "가이드 투어",
+    "example": "I booked a guided tour for tomorrow.",
+    "exampleKo": "내일 가이드 투어를 예약했어요."
+  },
+  {
+    "id": "wt3-42",
+    "en": "admission",
+    "ko": "입장료",
+    "example": "How much is the admission?",
+    "exampleKo": "입장료가 얼마예요?"
+  },
+  {
+    "id": "wt3-43",
+    "en": "opening hours",
+    "ko": "영업시간",
+    "example": "What are your opening hours?",
+    "exampleKo": "영업시간이 어떻게 돼요?"
+  },
+  {
+    "id": "wt3-44",
+    "en": "warranty",
+    "ko": "보증",
+    "example": "Does this come with a warranty?",
+    "exampleKo": "이것은 보증이 돼요?"
+  },
+  {
+    "id": "wt3-45",
+    "en": "gift wrap",
+    "ko": "선물 포장",
+    "example": "Do you offer gift wrap?",
+    "exampleKo": "선물 포장을 해 주나요?"
+  },
+  {
+    "id": "wt3-46",
+    "en": "out of stock",
+    "ko": "품절",
+    "example": "Sorry, that size is out of stock.",
+    "exampleKo": "죄송하지만 그 사이즈는 품절이에요."
+  },
+  {
+    "id": "wt3-47",
+    "en": "on sale",
+    "ko": "할인 중",
+    "example": "These shoes are on sale now.",
+    "exampleKo": "이 신발은 지금 할인 중이에요."
+  },
+  {
+    "id": "wt3-48",
+    "en": "pickpocket",
+    "ko": "소매치기",
+    "example": "Watch out for a pickpocket in this area.",
+    "exampleKo": "이 지역에서는 소매치기를 조심하세요."
+  },
+  {
+    "id": "wt3-49",
+    "en": "sightseeing",
+    "ko": "관광",
+    "example": "We went sightseeing all day.",
+    "exampleKo": "하루 종일 관광을 했어요."
+  },
+  {
+    "id": "wt3-50",
+    "en": "crowded",
+    "ko": "붐비는",
+    "example": "The beach is crowded in summer.",
+    "exampleKo": "여름에는 해변이 붐벼요."
+  }
+]

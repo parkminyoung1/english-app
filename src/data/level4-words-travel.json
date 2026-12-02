@@ -1,0 +1,352 @@
+[
+  {
+    "id": "wt4-01",
+    "en": "overbooked",
+    "ko": "초과 예약된",
+    "example": "The flight is overbooked today.",
+    "exampleKo": "오늘 항공편이 초과 예약됐어요."
+  },
+  {
+    "id": "wt4-02",
+    "en": "standby",
+    "ko": "대기",
+    "example": "I am on standby for the next flight.",
+    "exampleKo": "다음 항공편 대기 중이에요."
+  },
+  {
+    "id": "wt4-03",
+    "en": "upgrade",
+    "ko": "좌석 승급",
+    "example": "Could I get an upgrade to business class?",
+    "exampleKo": "비즈니스석으로 좌석 승급이 될까요?"
+  },
+  {
+    "id": "wt4-04",
+    "en": "connection",
+    "ko": "환승편",
+    "example": "I have a tight connection in Dubai.",
+    "exampleKo": "두바이에서 환승편 시간이 빠듯해요."
+  },
+  {
+    "id": "wt4-05",
+    "en": "jet lag",
+    "ko": "시차 피로",
+    "example": "I still have jet lag from the trip.",
+    "exampleKo": "여행 때문에 아직 시차 피로가 있어요."
+  },
+  {
+    "id": "wt4-06",
+    "en": "motion sickness",
+    "ko": "멀미",
+    "example": "I get motion sickness on boats.",
+    "exampleKo": "저는 배를 타면 멀미를 해요."
+  },
+  {
+    "id": "wt4-07",
+    "en": "prescription",
+    "ko": "처방전",
+    "example": "Do I need a prescription for this medicine?",
+    "exampleKo": "이 약은 처방전이 필요해요?"
+  },
+  {
+    "id": "wt4-08",
+    "en": "symptom",
+    "ko": "증상",
+    "example": "What is your main symptom?",
+    "exampleKo": "주된 증상이 뭐예요?"
+  },
+  {
+    "id": "wt4-09",
+    "en": "painkiller",
+    "ko": "진통제",
+    "example": "Do you have a painkiller for a headache?",
+    "exampleKo": "두통에 먹는 진통제가 있어요?"
+  },
+  {
+    "id": "wt4-10",
+    "en": "embassy",
+    "ko": "대사관",
+    "example": "Where is the Korean embassy?",
+    "exampleKo": "한국 대사관이 어디에 있어요?"
+  },
+  {
+    "id": "wt4-11",
+    "en": "police report",
+    "ko": "경찰 신고서",
+    "example": "I need a police report for my insurance.",
+    "exampleKo": "보험 처리를 위해 경찰 신고서가 필요해요."
+  },
+  {
+    "id": "wt4-12",
+    "en": "stolen",
+    "ko": "도난당한",
+    "example": "My wallet was stolen on the subway.",
+    "exampleKo": "지하철에서 지갑을 도난당했어요."
+  },
+  {
+    "id": "wt4-13",
+    "en": "valid",
+    "ko": "유효한",
+    "example": "Is my passport still valid?",
+    "exampleKo": "제 여권이 아직 유효해요?"
+  },
+  {
+    "id": "wt4-14",
+    "en": "expire",
+    "ko": "만료되다",
+    "example": "My visa will expire next month.",
+    "exampleKo": "제 비자는 다음 달에 만료돼요."
+  },
+  {
+    "id": "wt4-15",
+    "en": "restriction",
+    "ko": "제한",
+    "example": "Is there a size restriction for bags?",
+    "exampleKo": "가방 크기 제한이 있어요?"
+  },
+  {
+    "id": "wt4-16",
+    "en": "prohibited",
+    "ko": "금지된",
+    "example": "Smoking is prohibited in this area.",
+    "exampleKo": "이 구역에서는 흡연이 금지돼 있어요."
+  },
+  {
+    "id": "wt4-17",
+    "en": "liquid",
+    "ko": "액체",
+    "example": "You cannot bring this much liquid on board.",
+    "exampleKo": "이만큼의 액체는 기내에 가져갈 수 없어요."
+  },
+  {
+    "id": "wt4-18",
+    "en": "fragile",
+    "ko": "깨지기 쉬운",
+    "example": "This box is fragile, so please be careful.",
+    "exampleKo": "이 상자는 깨지기 쉬우니 조심해 주세요."
+  },
+  {
+    "id": "wt4-19",
+    "en": "damaged",
+    "ko": "파손된",
+    "example": "My suitcase arrived damaged.",
+    "exampleKo": "제 여행 가방이 파손된 채로 도착했어요."
+  },
+  {
+    "id": "wt4-20",
+    "en": "claim",
+    "ko": "청구하다",
+    "example": "I would like to claim the cost of repairs.",
+    "exampleKo": "수리 비용을 청구하고 싶어요."
+  },
+  {
+    "id": "wt4-21",
+    "en": "amenities",
+    "ko": "편의 시설",
+    "example": "What amenities does the hotel have?",
+    "exampleKo": "호텔에 어떤 편의 시설이 있어요?"
+  },
+  {
+    "id": "wt4-22",
+    "en": "ocean view",
+    "ko": "바다 전망",
+    "example": "I booked a room with an ocean view.",
+    "exampleKo": "바다 전망 방을 예약했어요."
+  },
+  {
+    "id": "wt4-23",
+    "en": "non-smoking",
+    "ko": "금연의",
+    "example": "I asked for a non-smoking room.",
+    "exampleKo": "금연 방을 요청했어요."
+  },
+  {
+    "id": "wt4-24",
+    "en": "noisy",
+    "ko": "시끄러운",
+    "example": "The room next door is very noisy.",
+    "exampleKo": "옆방이 아주 시끄러워요."
+  },
+  {
+    "id": "wt4-25",
+    "en": "leak",
+    "ko": "물이 새다",
+    "example": "There is a leak in the bathroom.",
+    "exampleKo": "욕실에서 물이 새요."
+  },
+  {
+    "id": "wt4-26",
+    "en": "maintenance",
+    "ko": "시설 관리",
+    "example": "I will call maintenance right away.",
+    "exampleKo": "바로 시설 관리 직원을 부를게요."
+  },
+  {
+    "id": "wt4-27",
+    "en": "cancellation fee",
+    "ko": "취소 수수료",
+    "example": "Is there a cancellation fee?",
+    "exampleKo": "취소 수수료가 있어요?"
+  },
+  {
+    "id": "wt4-28",
+    "en": "non-refundable",
+    "ko": "환불 불가의",
+    "example": "This ticket is non-refundable.",
+    "exampleKo": "이 표는 환불 불가예요."
+  },
+  {
+    "id": "wt4-29",
+    "en": "availability",
+    "ko": "예약 가능 여부",
+    "example": "Could you check the availability for Friday?",
+    "exampleKo": "금요일 예약 가능 여부를 확인해 주시겠어요?"
+  },
+  {
+    "id": "wt4-30",
+    "en": "peak season",
+    "ko": "성수기",
+    "example": "Prices are higher in peak season.",
+    "exampleKo": "성수기에는 가격이 더 높아요."
+  },
+  {
+    "id": "wt4-31",
+    "en": "off season",
+    "ko": "비수기",
+    "example": "It is cheaper to travel in the off season.",
+    "exampleKo": "비수기에 여행하면 더 저렴해요."
+  },
+  {
+    "id": "wt4-32",
+    "en": "specialty",
+    "ko": "대표 요리",
+    "example": "What is the specialty of this restaurant?",
+    "exampleKo": "이 식당의 대표 요리가 뭐예요?"
+  },
+  {
+    "id": "wt4-33",
+    "en": "seasoning",
+    "ko": "양념",
+    "example": "This seasoning is a little strong for me.",
+    "exampleKo": "이 양념은 저한테 조금 강해요."
+  },
+  {
+    "id": "wt4-34",
+    "en": "raw",
+    "ko": "날것의",
+    "example": "I cannot eat raw fish.",
+    "exampleKo": "저는 날생선을 못 먹어요."
+  },
+  {
+    "id": "wt4-35",
+    "en": "mild",
+    "ko": "순한",
+    "example": "Do you have a mild version of this curry?",
+    "exampleKo": "이 카레의 순한 맛이 있어요?"
+  },
+  {
+    "id": "wt4-36",
+    "en": "split the bill",
+    "ko": "나눠서 계산하다",
+    "example": "Shall we split the bill?",
+    "exampleKo": "나눠서 계산할까요?"
+  },
+  {
+    "id": "wt4-37",
+    "en": "service charge",
+    "ko": "봉사료",
+    "example": "Is the service charge included?",
+    "exampleKo": "봉사료가 포함돼 있어요?"
+  },
+  {
+    "id": "wt4-38",
+    "en": "detour",
+    "ko": "우회로",
+    "example": "We had to take a detour because of the roadwork.",
+    "exampleKo": "도로 공사 때문에 우회로로 가야 했어요."
+  },
+  {
+    "id": "wt4-39",
+    "en": "shortcut",
+    "ko": "지름길",
+    "example": "Is there a shortcut to the station?",
+    "exampleKo": "역으로 가는 지름길이 있어요?"
+  },
+  {
+    "id": "wt4-40",
+    "en": "pedestrian",
+    "ko": "보행자",
+    "example": "This street is for pedestrian use only.",
+    "exampleKo": "이 거리는 보행자 전용이에요."
+  },
+  {
+    "id": "wt4-41",
+    "en": "toll",
+    "ko": "통행료",
+    "example": "How much is the toll on this road?",
+    "exampleKo": "이 도로의 통행료가 얼마예요?"
+  },
+  {
+    "id": "wt4-42",
+    "en": "rental car",
+    "ko": "렌터카",
+    "example": "I would like to return the rental car.",
+    "exampleKo": "렌터카를 반납하고 싶어요."
+  },
+  {
+    "id": "wt4-43",
+    "en": "gas station",
+    "ko": "주유소",
+    "example": "Is there a gas station nearby?",
+    "exampleKo": "근처에 주유소가 있어요?"
+  },
+  {
+    "id": "wt4-44",
+    "en": "parking lot",
+    "ko": "주차장",
+    "example": "The parking lot is behind the building.",
+    "exampleKo": "주차장은 건물 뒤에 있어요."
+  },
+  {
+    "id": "wt4-45",
+    "en": "authentic",
+    "ko": "정통의",
+    "example": "I want to try authentic local food.",
+    "exampleKo": "정통 현지 음식을 먹어 보고 싶어요."
+  },
+  {
+    "id": "wt4-46",
+    "en": "bargain",
+    "ko": "흥정하다",
+    "example": "You can bargain at this market.",
+    "exampleKo": "이 시장에서는 흥정할 수 있어요."
+  },
+  {
+    "id": "wt4-47",
+    "en": "duty-free",
+    "ko": "면세의",
+    "example": "I bought it at the duty-free shop.",
+    "exampleKo": "면세점에서 그것을 샀어요."
+  },
+  {
+    "id": "wt4-48",
+    "en": "installment",
+    "ko": "할부",
+    "example": "Can I pay in an installment plan?",
+    "exampleKo": "할부로 결제할 수 있어요?"
+  },
+  {
+    "id": "wt4-49",
+    "en": "price tag",
+    "ko": "가격표",
+    "example": "There is no price tag on this shirt.",
+    "exampleKo": "이 셔츠에는 가격표가 없어요."
+  },
+  {
+    "id": "wt4-50",
+    "en": "defective",
+    "ko": "결함이 있는",
+    "example": "This charger seems to be defective.",
+    "exampleKo": "이 충전기는 결함이 있는 것 같아요."
+  }
+]

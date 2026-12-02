@@ -1,0 +1,352 @@
+[
+  {
+    "id": "wb4-01",
+    "en": "stakeholder",
+    "ko": "이해관계자",
+    "example": "We should inform every stakeholder.",
+    "exampleKo": "모든 이해관계자에게 알려야 해요."
+  },
+  {
+    "id": "wb4-02",
+    "en": "milestone",
+    "ko": "주요 단계",
+    "example": "We reached the first milestone on time.",
+    "exampleKo": "첫 번째 주요 단계를 제때 달성했어요."
+  },
+  {
+    "id": "wb4-03",
+    "en": "timeline",
+    "ko": "일정표",
+    "example": "Please share the project timeline.",
+    "exampleKo": "프로젝트 일정표를 공유해 주세요."
+  },
+  {
+    "id": "wb4-04",
+    "en": "scope",
+    "ko": "범위",
+    "example": "That is outside the scope of this project.",
+    "exampleKo": "그것은 이 프로젝트의 범위를 벗어나요."
+  },
+  {
+    "id": "wb4-05",
+    "en": "deliverable",
+    "ko": "결과물",
+    "example": "The final deliverable is due in March.",
+    "exampleKo": "최종 결과물은 3월까지 내야 해요."
+  },
+  {
+    "id": "wb4-06",
+    "en": "resource",
+    "ko": "자원",
+    "example": "We do not have enough resource for this.",
+    "exampleKo": "이 일에 쓸 자원이 부족해요."
+  },
+  {
+    "id": "wb4-07",
+    "en": "allocate",
+    "ko": "배분하다",
+    "example": "We need to allocate more budget.",
+    "exampleKo": "예산을 더 배분해야 해요."
+  },
+  {
+    "id": "wb4-08",
+    "en": "forecast",
+    "ko": "예측",
+    "example": "The sales forecast looks positive.",
+    "exampleKo": "판매 예측이 긍정적으로 보여요."
+  },
+  {
+    "id": "wb4-09",
+    "en": "quarter",
+    "ko": "분기",
+    "example": "Sales grew in the third quarter.",
+    "exampleKo": "3분기에 매출이 늘었어요."
+  },
+  {
+    "id": "wb4-10",
+    "en": "fiscal year",
+    "ko": "회계 연도",
+    "example": "Our fiscal year ends in December.",
+    "exampleKo": "우리 회계 연도는 12월에 끝나요."
+  },
+  {
+    "id": "wb4-11",
+    "en": "margin",
+    "ko": "이윤",
+    "example": "The margin on this product is low.",
+    "exampleKo": "이 제품은 이윤이 낮아요."
+  },
+  {
+    "id": "wb4-12",
+    "en": "investment",
+    "ko": "투자",
+    "example": "This requires a large investment.",
+    "exampleKo": "이것은 큰 투자가 필요해요."
+  },
+  {
+    "id": "wb4-13",
+    "en": "merger",
+    "ko": "합병",
+    "example": "The merger was announced yesterday.",
+    "exampleKo": "합병이 어제 발표됐어요."
+  },
+  {
+    "id": "wb4-14",
+    "en": "acquisition",
+    "ko": "인수",
+    "example": "The acquisition will be completed soon.",
+    "exampleKo": "인수가 곧 완료될 거예요."
+  },
+  {
+    "id": "wb4-15",
+    "en": "subsidiary",
+    "ko": "자회사",
+    "example": "We have a subsidiary in Vietnam.",
+    "exampleKo": "베트남에 자회사가 있어요."
+  },
+  {
+    "id": "wb4-16",
+    "en": "outsource",
+    "ko": "외주를 주다",
+    "example": "We plan to outsource the design work.",
+    "exampleKo": "디자인 작업은 외주를 줄 계획이에요."
+  },
+  {
+    "id": "wb4-17",
+    "en": "vendor",
+    "ko": "판매업체",
+    "example": "We are comparing each vendor carefully.",
+    "exampleKo": "판매업체를 하나하나 꼼꼼히 비교하고 있어요."
+  },
+  {
+    "id": "wb4-18",
+    "en": "procurement",
+    "ko": "구매 조달",
+    "example": "Please contact the procurement team.",
+    "exampleKo": "구매 조달 팀에 연락해 주세요."
+  },
+  {
+    "id": "wb4-19",
+    "en": "inventory",
+    "ko": "재고",
+    "example": "We need to check the inventory.",
+    "exampleKo": "재고를 확인해야 해요."
+  },
+  {
+    "id": "wb4-20",
+    "en": "logistics",
+    "ko": "물류",
+    "example": "Our logistics partner handles the shipping.",
+    "exampleKo": "물류 협력사가 배송을 처리해요."
+  },
+  {
+    "id": "wb4-21",
+    "en": "lead time",
+    "ko": "소요 기간",
+    "example": "What is the lead time for this order?",
+    "exampleKo": "이 주문의 소요 기간이 얼마나 돼요?"
+  },
+  {
+    "id": "wb4-22",
+    "en": "bottleneck",
+    "ko": "병목",
+    "example": "Testing is the bottleneck in our process.",
+    "exampleKo": "테스트가 우리 공정의 병목이에요."
+  },
+  {
+    "id": "wb4-23",
+    "en": "contingency plan",
+    "ko": "비상 계획",
+    "example": "Do we have a contingency plan?",
+    "exampleKo": "비상 계획이 있나요?"
+  },
+  {
+    "id": "wb4-24",
+    "en": "risk",
+    "ko": "위험",
+    "example": "We should reduce the risk of delay.",
+    "exampleKo": "지연될 위험을 줄여야 해요."
+  },
+  {
+    "id": "wb4-25",
+    "en": "compliance",
+    "ko": "규정 준수",
+    "example": "Compliance is very important in our industry.",
+    "exampleKo": "우리 업계에서는 규정 준수가 아주 중요해요."
+  },
+  {
+    "id": "wb4-26",
+    "en": "regulation",
+    "ko": "규제",
+    "example": "A new regulation starts next year.",
+    "exampleKo": "새로운 규제가 내년에 시작돼요."
+  },
+  {
+    "id": "wb4-27",
+    "en": "confidential",
+    "ko": "기밀의",
+    "example": "This document is confidential.",
+    "exampleKo": "이 문서는 기밀이에요."
+  },
+  {
+    "id": "wb4-28",
+    "en": "clause",
+    "ko": "조항",
+    "example": "Please read this clause carefully.",
+    "exampleKo": "이 조항을 주의 깊게 읽어 주세요."
+  },
+  {
+    "id": "wb4-29",
+    "en": "liability",
+    "ko": "법적 책임",
+    "example": "The contract limits our liability.",
+    "exampleKo": "계약서는 우리의 법적 책임을 제한해요."
+  },
+  {
+    "id": "wb4-30",
+    "en": "terminate",
+    "ko": "해지하다",
+    "example": "Either side can terminate the contract.",
+    "exampleKo": "어느 쪽이든 계약을 해지할 수 있어요."
+  },
+  {
+    "id": "wb4-31",
+    "en": "renew",
+    "ko": "갱신하다",
+    "example": "We would like to renew the contract.",
+    "exampleKo": "계약을 갱신하고 싶어요."
+  },
+  {
+    "id": "wb4-32",
+    "en": "amend",
+    "ko": "고치다",
+    "example": "We need to amend the agreement.",
+    "exampleKo": "합의서를 고쳐야 해요."
+  },
+  {
+    "id": "wb4-33",
+    "en": "consensus",
+    "ko": "합의",
+    "example": "We reached a consensus in the meeting.",
+    "exampleKo": "회의에서 합의에 이르렀어요."
+  },
+  {
+    "id": "wb4-34",
+    "en": "objection",
+    "ko": "반대",
+    "example": "Does anyone have an objection?",
+    "exampleKo": "반대하시는 분 있나요?"
+  },
+  {
+    "id": "wb4-35",
+    "en": "alternative",
+    "ko": "대안",
+    "example": "Is there an alternative to this plan?",
+    "exampleKo": "이 계획의 대안이 있나요?"
+  },
+  {
+    "id": "wb4-36",
+    "en": "compromise",
+    "ko": "타협",
+    "example": "We finally reached a compromise.",
+    "exampleKo": "마침내 타협에 이르렀어요."
+  },
+  {
+    "id": "wb4-37",
+    "en": "escalate",
+    "ko": "상부에 보고하다",
+    "example": "I will escalate this issue to my manager.",
+    "exampleKo": "이 문제를 매니저에게 보고할게요."
+  },
+  {
+    "id": "wb4-38",
+    "en": "delegate",
+    "ko": "위임하다",
+    "example": "You should delegate some of your work.",
+    "exampleKo": "업무 일부를 위임해야 해요."
+  },
+  {
+    "id": "wb4-39",
+    "en": "onboarding",
+    "ko": "신규 입사 교육",
+    "example": "The onboarding takes two weeks.",
+    "exampleKo": "신규 입사 교육은 2주 걸려요."
+  },
+  {
+    "id": "wb4-40",
+    "en": "appraisal",
+    "ko": "인사 평가",
+    "example": "My appraisal is scheduled for Friday.",
+    "exampleKo": "제 인사 평가는 금요일로 잡혀 있어요."
+  },
+  {
+    "id": "wb4-41",
+    "en": "incentive",
+    "ko": "장려금",
+    "example": "The team received an incentive this year.",
+    "exampleKo": "팀이 올해 장려금을 받았어요."
+  },
+  {
+    "id": "wb4-42",
+    "en": "turnover",
+    "ko": "이직률",
+    "example": "Staff turnover is high in this industry.",
+    "exampleKo": "이 업계는 직원 이직률이 높아요."
+  },
+  {
+    "id": "wb4-43",
+    "en": "benchmark",
+    "ko": "기준점",
+    "example": "We use last year as a benchmark.",
+    "exampleKo": "작년을 기준점으로 삼아요."
+  },
+  {
+    "id": "wb4-44",
+    "en": "metric",
+    "ko": "지표",
+    "example": "Which metric should we track?",
+    "exampleKo": "어떤 지표를 추적해야 할까요?"
+  },
+  {
+    "id": "wb4-45",
+    "en": "feasible",
+    "ko": "실현 가능한",
+    "example": "Is this schedule feasible?",
+    "exampleKo": "이 일정이 실현 가능한가요?"
+  },
+  {
+    "id": "wb4-46",
+    "en": "implement",
+    "ko": "실행하다",
+    "example": "We will implement the new system in July.",
+    "exampleKo": "7월에 새 시스템을 실행할 거예요."
+  },
+  {
+    "id": "wb4-47",
+    "en": "streamline",
+    "ko": "간소화하다",
+    "example": "We want to streamline the approval process.",
+    "exampleKo": "승인 절차를 간소화하고 싶어요."
+  },
+  {
+    "id": "wb4-48",
+    "en": "prioritize",
+    "ko": "우선순위를 정하다",
+    "example": "We need to prioritize our tasks.",
+    "exampleKo": "업무의 우선순위를 정해야 해요."
+  },
+  {
+    "id": "wb4-49",
+    "en": "accountable",
+    "ko": "책임이 있는",
+    "example": "Each manager is accountable for the results.",
+    "exampleKo": "매니저마다 결과에 책임이 있어요."
+  },
+  {
+    "id": "wb4-50",
+    "en": "objective",
+    "ko": "목적",
+    "example": "What is the main objective of this meeting?",
+    "exampleKo": "이 회의의 주된 목적이 뭐예요?"
+  }
+]

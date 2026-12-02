@@ -20,7 +20,7 @@ describe('콘텐츠', () => {
       (card) => card.level === level && card.kind === kind && card.category === category,
     ).length;
 
-  it.each([1, 2])('레벨 %i에 단어 50개씩, 문장 30개씩 들어 있다', (level) => {
+  it.each([1, 2, 3, 4])('레벨 %i에 단어 50개씩, 문장 30개씩 들어 있다', (level) => {
     expect(count(level, 'word', 'travel')).toBe(50);
     expect(count(level, 'word', 'business')).toBe(50);
     expect(count(level, 'sentence', 'travel')).toBe(30);
@@ -33,7 +33,7 @@ describe('콘텐츠', () => {
       const key = `${card.level}-${card.situation}`;
       perSituation.set(key, (perSituation.get(key) ?? 0) + 1);
     }
-    expect(perSituation.size).toBe(20);
+    expect(perSituation.size).toBe(40);
     expect([...perSituation.values()].every((value) => value === 6)).toBe(true);
   });
 
@@ -169,7 +169,7 @@ describe('레벨', () => {
 
   it('처음에는 레벨 1만 열려 있다', () => {
     const status = getLevelStatus(ALL_CARDS, {}, false);
-    expect(status).toMatchObject({ unlockedLevel: 1, maxLevel: 2, mastered: 0, required: 128 });
+    expect(status).toMatchObject({ unlockedLevel: 1, maxLevel: 4, mastered: 0, required: 128 });
     expect(status.cards).toHaveLength(160);
   });
 
@@ -188,7 +188,23 @@ describe('레벨', () => {
   });
 
   it('설정에서 미리 열 수 있다', () => {
-    expect(getLevelStatus(ALL_CARDS, {}, true).unlockedLevel).toBe(2);
+    const status = getLevelStatus(ALL_CARDS, {}, true);
+    expect(status.unlockedLevel).toBe(4);
+    expect(status.cards).toHaveLength(640);
+  });
+
+  it('레벨을 하나씩 차례로 연다', () => {
+    const masterLevels = (levels: number[]): Record<string, CardProgress> =>
+      Object.fromEntries(
+        ALL_CARDS.filter((card) => levels.includes(card.level)).map((card) => {
+          const once = review(card.id, undefined, GRADE.GOOD, TODAY);
+          return [card.id, review(card.id, once, GRADE.GOOD, TODAY)];
+        }),
+      );
+    expect(getLevelStatus(ALL_CARDS, masterLevels([1, 2]), false).unlockedLevel).toBe(3);
+    expect(getLevelStatus(ALL_CARDS, masterLevels([1, 2, 3]), false).unlockedLevel).toBe(4);
+    // 레벨 1을 건너뛰고 위 레벨만 익혀서는 열리지 않는다
+    expect(getLevelStatus(ALL_CARDS, masterLevels([2, 3]), false).unlockedLevel).toBe(1);
   });
 });
 
@@ -367,8 +383,8 @@ describe('상황 미션', () => {
 
   it('레벨마다 상황별로 하나씩 만든다', () => {
     expect(buildMissions(levelOne)).toHaveLength(10);
-    expect(buildMissions(ALL_CARDS)).toHaveLength(20);
-    expect(new Set(buildMissions(ALL_CARDS).map((mission) => mission.id)).size).toBe(20);
+    expect(buildMissions(ALL_CARDS)).toHaveLength(40);
+    expect(new Set(buildMissions(ALL_CARDS).map((mission) => mission.id)).size).toBe(40);
   });
 
   it('미션에는 그 상황의 문장과, 문장에 실제로 나오는 단어가 들어간다', () => {

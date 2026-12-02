@@ -1,0 +1,177 @@
+[
+  {
+    "situation": "airport",
+    "items": [
+      {
+        "id": "st4-01",
+        "en": "I was told that my flight was overbooked.",
+        "ko": "제 항공편이 초과 예약됐다고 들었어요."
+      },
+      {
+        "id": "st4-02",
+        "en": "Am I entitled to compensation for the delay?",
+        "ko": "지연에 대해 보상을 받을 수 있어요?"
+      },
+      {
+        "id": "st4-03",
+        "en": "My suitcase was damaged during the flight.",
+        "ko": "비행 중에 제 여행 가방이 파손됐어요."
+      },
+      {
+        "id": "st4-04",
+        "en": "I would like to file a claim for my lost luggage.",
+        "ko": "분실된 짐에 대해 배상을 청구하고 싶어요."
+      },
+      {
+        "id": "st4-05",
+        "en": "Could you put me on the next available flight?",
+        "ko": "탈 수 있는 다음 항공편에 넣어 주시겠어요?"
+      },
+      {
+        "id": "st4-06",
+        "en": "Is there any way to get an earlier connection?",
+        "ko": "더 이른 환승편을 탈 방법이 있을까요?"
+      }
+    ]
+  },
+  {
+    "situation": "hotel",
+    "items": [
+      {
+        "id": "st4-07",
+        "en": "There seems to be a mistake on my bill.",
+        "ko": "제 계산서에 오류가 있는 것 같아요."
+      },
+      {
+        "id": "st4-08",
+        "en": "I was charged twice for the same night.",
+        "ko": "같은 날 숙박비가 두 번 청구됐어요."
+      },
+      {
+        "id": "st4-09",
+        "en": "The room I booked was supposed to have an ocean view.",
+        "ko": "제가 예약한 방은 바다 전망이어야 했어요."
+      },
+      {
+        "id": "st4-10",
+        "en": "Would it be possible to check out a few hours late?",
+        "ko": "몇 시간 늦게 체크아웃할 수 있을까요?"
+      },
+      {
+        "id": "st4-11",
+        "en": "I would appreciate it if you could look into this.",
+        "ko": "이 문제를 확인해 주시면 감사하겠습니다."
+      },
+      {
+        "id": "st4-12",
+        "en": "Could you recommend somewhere quiet for dinner nearby?",
+        "ko": "근처에 저녁 먹기 좋은 조용한 곳을 추천해 주시겠어요?"
+      }
+    ]
+  },
+  {
+    "situation": "restaurant",
+    "items": [
+      {
+        "id": "st4-13",
+        "en": "We have been waiting for our food for forty minutes.",
+        "ko": "음식을 40분째 기다리고 있어요."
+      },
+      {
+        "id": "st4-14",
+        "en": "I am afraid this dish is too salty for me.",
+        "ko": "죄송하지만 이 요리는 저한테 너무 짜요."
+      },
+      {
+        "id": "st4-15",
+        "en": "Does this contain any dairy or seafood?",
+        "ko": "여기에 유제품이나 해산물이 들어 있어요?"
+      },
+      {
+        "id": "st4-16",
+        "en": "What would you suggest for someone who does not eat meat?",
+        "ko": "고기를 안 먹는 사람에게는 무엇을 추천하세요?"
+      },
+      {
+        "id": "st4-17",
+        "en": "Could you check whether the service charge is included?",
+        "ko": "봉사료가 포함됐는지 확인해 주시겠어요?"
+      },
+      {
+        "id": "st4-18",
+        "en": "Everything was wonderful, thank you so much.",
+        "ko": "전부 훌륭했어요, 정말 감사합니다."
+      }
+    ]
+  },
+  {
+    "situation": "directions",
+    "items": [
+      {
+        "id": "st4-19",
+        "en": "What is the quickest way to get there from here?",
+        "ko": "여기서 거기까지 가장 빠른 길이 뭐예요?"
+      },
+      {
+        "id": "st4-20",
+        "en": "Would it be faster to take a taxi or the subway?",
+        "ko": "택시와 지하철 중 어느 쪽이 더 빠를까요?"
+      },
+      {
+        "id": "st4-21",
+        "en": "I must have taken the wrong bus.",
+        "ko": "버스를 잘못 탄 것 같아요."
+      },
+      {
+        "id": "st4-22",
+        "en": "Could you let me know when we reach my stop?",
+        "ko": "제가 내릴 정류장에 도착하면 알려 주시겠어요?"
+      },
+      {
+        "id": "st4-23",
+        "en": "Is this area safe to walk around at night?",
+        "ko": "이 지역은 밤에 걸어 다녀도 안전해요?"
+      },
+      {
+        "id": "st4-24",
+        "en": "How much would a taxi to the airport cost?",
+        "ko": "공항까지 택시비가 얼마나 나올까요?"
+      }
+    ]
+  },
+  {
+    "situation": "shopping",
+    "items": [
+      {
+        "id": "st4-25",
+        "en": "I bought this yesterday, but it does not work properly.",
+        "ko": "이것을 어제 샀는데 제대로 작동하지 않아요."
+      },
+      {
+        "id": "st4-26",
+        "en": "I would like a refund rather than an exchange.",
+        "ko": "교환보다는 환불을 받고 싶어요."
+      },
+      {
+        "id": "st4-27",
+        "en": "Is there any chance you could give me a discount?",
+        "ko": "혹시 할인을 해 주실 수 있을까요?"
+      },
+      {
+        "id": "st4-28",
+        "en": "Can I pay in installments with this card?",
+        "ko": "이 카드로 할부 결제를 할 수 있어요?"
+      },
+      {
+        "id": "st4-29",
+        "en": "Could you ship this to my address in Korea?",
+        "ko": "이것을 한국에 있는 제 주소로 보내 주시겠어요?"
+      },
+      {
+        "id": "st4-30",
+        "en": "I will think about it and come back later.",
+        "ko": "생각해 보고 나중에 다시 올게요."
+      }
+    ]
+  }
+]
