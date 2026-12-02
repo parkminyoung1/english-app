@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { SpeakButton } from '@/components/common/SpeakButton';
+import { useSound } from '@/hooks/useSound';
 import { useSpeech } from '@/hooks/useSpeech';
 import type { ChoiceQuestion } from '@/lib/quiz';
+import { SOUND } from '@/lib/sound';
 
 interface ChoiceQuizProps {
   question: ChoiceQuestion;
@@ -14,6 +16,7 @@ interface ChoiceQuizProps {
 export function ChoiceQuiz({ question, listening, onDone }: ChoiceQuizProps) {
   const { target, choices } = question;
   const { speak } = useSpeech();
+  const play = useSound();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const answered = selectedId !== null;
   const correct = selectedId === target.id;
@@ -22,6 +25,11 @@ export function ChoiceQuiz({ question, listening, onDone }: ChoiceQuizProps) {
     if (listening) speak(target.en);
     // 문제가 처음 나올 때 한 번만 자동 재생한다 (speak는 일부러 의존성에서 뺐다)
   }, [listening, target.en]);
+
+  const handleSelect = (id: string) => {
+    setSelectedId(id);
+    play(id === target.id ? SOUND.CORRECT : SOUND.WRONG);
+  };
 
   const choiceClass = (id: string) => {
     if (!answered) return 'btn choice';
@@ -49,7 +57,7 @@ export function ChoiceQuiz({ question, listening, onDone }: ChoiceQuizProps) {
             type="button"
             className={choiceClass(choice.id)}
             disabled={answered}
-            onClick={() => setSelectedId(choice.id)}
+            onClick={() => handleSelect(choice.id)}
           >
             {answered && choice.id === target.id && <span aria-hidden="true">✔ </span>}
             {answered && choice.id === selectedId && !correct && <span aria-hidden="true">✘ </span>}

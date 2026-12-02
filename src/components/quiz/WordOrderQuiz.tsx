@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { SpeakButton } from '@/components/common/SpeakButton';
+import { useSound } from '@/hooks/useSound';
 import { isOrderCorrect } from '@/lib/quiz';
 import type { OrderQuestion } from '@/lib/quiz';
+import { SOUND } from '@/lib/sound';
 
 interface WordOrderQuizProps {
   question: OrderQuestion;
@@ -14,10 +16,16 @@ export function WordOrderQuiz({ question, onDone }: WordOrderQuizProps) {
   // 같은 단어가 두 번 나올 수 있어 조각의 위치(번호)로 고른 순서를 기억한다
   const [picked, setPicked] = useState<number[]>([]);
   const [checked, setChecked] = useState(false);
+  const play = useSound();
 
   const pickedWords = picked.map((tokenIndex) => tokens[tokenIndex]);
   const correct = isOrderCorrect(pickedWords, answer);
   const remaining = tokens.map((_, tokenIndex) => tokenIndex).filter((i) => !picked.includes(i));
+
+  const handleCheck = () => {
+    setChecked(true);
+    play(correct ? SOUND.CORRECT : SOUND.WRONG);
+  };
 
   return (
     <div className="panel">
@@ -68,7 +76,7 @@ export function WordOrderQuiz({ question, onDone }: WordOrderQuizProps) {
           type="button"
           className="btn btn-primary btn-block"
           disabled={remaining.length > 0}
-          onClick={() => setChecked(true)}
+          onClick={handleCheck}
         >
           확인
         </button>

@@ -111,6 +111,19 @@ export function SettingsPage() {
         )}
       </section>
 
+      <section className="panel" aria-labelledby="sound-setting">
+        <h2 id="sound-setting">효과음</h2>
+        <label htmlFor="sound-enabled" className="check-label">
+          <input
+            id="sound-enabled"
+            type="checkbox"
+            checked={settings.soundEnabled}
+            onChange={(event) => void updateSettings({ soundEnabled: event.target.checked })}
+          />
+          정답·오답·완료 소리 켜기
+        </label>
+      </section>
+
       <section className="panel" aria-labelledby="backup-setting">
         <h2 id="backup-setting">백업</h2>
         <p className="muted">진도는 이 기기의 브라우저에만 저장돼요. 가끔 파일로 내려받아 두세요.</p>

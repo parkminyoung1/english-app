@@ -3,12 +3,14 @@ import { ProgressBar } from '@/components/common/ProgressBar';
 import { LoginNotice } from '@/components/home/LoginNotice';
 import { StudyCalendar } from '@/components/home/StudyCalendar';
 import { useLevel } from '@/hooks/useLevel';
+import { useMissions } from '@/hooks/useMissions';
 import { useStats } from '@/hooks/useStats';
 
 export function HomePage() {
   const { dueCount, todayCount, dailyGoal, streak, bestStreak, learnedCount, totalCount } =
     useStats();
   const { unlockedLevel, maxLevel, mastered, required } = useLevel();
+  const { missions, completedCount } = useMissions();
   const goalReached = todayCount >= dailyGoal;
 
   return (
@@ -44,6 +46,18 @@ export function HomePage() {
           <p className="hint">최고 {bestStreak}일</p>
         </section>
       </div>
+
+      <section className="panel" aria-labelledby="mission-title">
+        <h2 id="mission-title">상황 미션</h2>
+        <p className="muted">
+          공항, 호텔, 회의 같은 상황을 하나씩 끝내고 도장을 모아요. (도장 {completedCount} /{' '}
+          {missions.length})
+        </p>
+        <ProgressBar value={completedCount} max={missions.length} label="모은 도장" />
+        <Link to="/missions" className="btn btn-block">
+          <span aria-hidden="true">🗺️</span> 미션 하러 가기
+        </Link>
+      </section>
 
       <section className="panel" aria-labelledby="calendar-title">
         <h2 id="calendar-title">학습 달력</h2>

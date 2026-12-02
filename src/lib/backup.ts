@@ -49,7 +49,12 @@ function isSettings(value: unknown): value is Settings {
     value.speechRate >= RATE_RANGE.min &&
     value.speechRate <= RATE_RANGE.max &&
     // 레벨 기능이 생기기 전에 만든 백업에는 이 값이 없다
-    (value.unlockAllLevels === undefined || typeof value.unlockAllLevels === 'boolean')
+    (value.unlockAllLevels === undefined || typeof value.unlockAllLevels === 'boolean') &&
+    // 효과음·미션 기능이 생기기 전에 만든 백업에는 아래 값이 없다
+    (value.soundEnabled === undefined || typeof value.soundEnabled === 'boolean') &&
+    (value.completedMissions === undefined ||
+      (Array.isArray(value.completedMissions) &&
+        value.completedMissions.every((id) => typeof id === 'string')))
   );
 }
 

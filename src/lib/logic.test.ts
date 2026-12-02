@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_CARDS } from '@/data';
+import { DEFAULT_SETTINGS } from '@/types';
 import type { Card, CardProgress } from '@/types';
 import { isMeaningMatch, suggestGrade } from './answer';
 import { parseBackup, serializeBackup } from './backup';
 import { DAY_STATE, addDays, bestStreak, buildCalendar, calcStreak } from './date';
 import { getLevelStatus } from './level';
+import { buildMissionQuestions, buildMissions } from './mission';
 import { buildChoiceQuestion, buildOrderQuestion, isOrderCorrect } from './quiz';
 import { GRADE, review } from './sm2';
 import { mergeSnapshots, replaceWithRemote } from './sync';
@@ -217,7 +219,7 @@ describe('백업', () => {
   const snapshot = {
     progress: [review('wt-01', undefined, GRADE.GOOD, TODAY)],
     daily: [{ date: TODAY, count: 4 }],
-    settings: { dailyGoal: 10, speechRate: 0.8, unlockAllLevels: true },
+    settings: { ...DEFAULT_SETTINGS, unlockAllLevels: true },
   };
 
   it('레벨 기능 이전에 만든 백업도 읽는다', () => {
@@ -240,7 +242,7 @@ describe('백업', () => {
 });
 
 describe('동기화', () => {
-  const settings = { dailyGoal: 10, speechRate: 0.8, unlockAllLevels: false };
+  const settings = { ...DEFAULT_SETTINGS };
   const card = (cardId: string, lastReviewed: string, repetitions = 1): CardProgress => ({
     cardId,
     repetitions,
@@ -357,5 +359,46 @@ describe('모르는 카드', () => {
     const failed = review(first.id, undefined, GRADE.AGAIN, TODAY);
     const passed = review(first.id, failed, GRADE.HARD, TODAY);
     expect(listUnknown([first], { [first.id]: passed })).toEqual([]);
+  });
+});
+
+describe('상황 미션', () => {
+  const levelOne = ALL_CARDS.filter((card) => card.level === 1);
+
+  it('레벨마다 상황별로 하나씩 만든다', () => {
+    expect(buildMissions(levelOne)).toHaveLength(10);
+    expect(buildMissions(ALL_CARDS)).toHaveLength(20);
+    expect(new Set(buildMissions(ALL_CARDS).map((mission) => mission.id)).size).toBe(20);
+  });
+
+  it('미션에는 그 상황의 문장과, 문장에 실제로 나오는 단어가 들어간다', () => {
+    for (const mission of buildMissions(ALL_CARDS)) {
+      expect(mission.sentences).toHaveLength(6);
+      expect(mission.sentences.every((card) => card.situation === mission.situation)).toBe(true);
+      expect(mission.words.length).toBeLessThanOrEqual(5);
+      for (const word of mission.words) {
+        const text = mission.sentences.map((card) => card.en.toLowerCase()).join(' ');
+        expect(text).toContain(word.en.toLowerCase());
+        expect(word.level).toBeLessThanOrEqual(mission.level);
+      }
+    }
+  });
+
+  it('퀴즈는 단어마다 뜻 고르기, 문장마다 순서 맞추기를 낸다', () => {
+    const [mission] = buildMissions(levelOne);
+    const pool = levelOne.filter((card) => card.kind === 'word');
+    const questions = buildMissionQuestions(mission, pool);
+
+    expect(questions).toHaveLength(mission.words.length + mission.sentences.length);
+    expect(questions.filter((item) => item.kind === 'order')).toHaveLength(6);
+  });
+
+  it('옛 백업에 효과음·미션 값이 없어도 기본값으로 읽는다', () => {
+    const old = JSON.parse(serializeBackup({ progress: [], daily: [], settings: DEFAULT_SETTINGS }));
+    delete old.settings.soundEnabled;
+    delete old.settings.completedMissions;
+    const { settings } = parseBackup(JSON.stringify(old));
+    expect(settings.soundEnabled).toBe(true);
+    expect(settings.completedMissions).toEqual([]);
   });
 });

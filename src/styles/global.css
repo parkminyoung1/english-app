@@ -639,3 +639,147 @@ input[type='text'] {
   font-size: 1.15rem;
   font-weight: 700;
 }
+
+/* 연속 정답 */
+.combo {
+  margin: 4px 0 8px;
+  font-weight: 800;
+  color: var(--hard);
+  text-align: center;
+  animation: pop 0.35s ease-out;
+}
+
+/* 정답·오답 문구가 톡 튀어나온다 */
+.feedback > p:first-child,
+.card-back > [role='status'] {
+  animation: pop 0.3s ease-out;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 색종이 */
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti-fall 2.4s ease-in forwards;
+}
+
+.confetti-color-0 {
+  background: #2f6fed;
+}
+
+.confetti-color-1 {
+  background: #f1c66a;
+}
+
+.confetti-color-2 {
+  background: #7ddba2;
+}
+
+.confetti-color-3 {
+  background: #ff9a92;
+}
+
+.confetti-color-4 {
+  background: #b58cff;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(540deg);
+    opacity: 0.8;
+  }
+}
+
+/* 움직임을 줄이도록 설정한 사용자에게는 애니메이션을 보여주지 않는다 */
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+
+  .combo,
+  .feedback > p:first-child,
+  .card-back > [role='status'] {
+    animation: none;
+  }
+}
+
+/* 상황 미션 */
+.mission-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mission-card {
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding: 14px 8px;
+  text-align: center;
+}
+
+.mission-card small {
+  color: var(--muted);
+}
+
+.stamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 4px;
+  font-size: 1.8rem;
+  border: 2px dashed var(--line);
+  border-radius: 50%;
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.stamp-done {
+  border: 3px solid var(--good);
+  background: var(--good-bg);
+  filter: none;
+  opacity: 1;
+}
+
+.stamp-large {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 12px;
+  font-size: 3rem;
+  animation: pop 0.45s ease-out;
+}

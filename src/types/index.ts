@@ -62,10 +62,16 @@ export interface Settings {
   speechRate: number;
   /** 조건을 채우지 않아도 모든 레벨을 열어 둔다 */
   unlockAllLevels: boolean;
+  /** 정답·오답·완료 효과음 */
+  soundEnabled: boolean;
+  /** 도장을 받은 상황 미션 id */
+  completedMissions: string[];
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   dailyGoal: 10,
   speechRate: 0.8,
   unlockAllLevels: false,
+  soundEnabled: true,
+  completedMissions: [],
 };

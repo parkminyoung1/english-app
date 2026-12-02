@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppData } from '@/context/AppDataContext';
-import { suggestGrade } from '@/lib/answer';
+import { useSound } from '@/hooks/useSound';
+import { isMeaningMatch, suggestGrade } from '@/lib/answer';
 import { toDateString } from '@/lib/date';
 import { GRADE } from '@/lib/sm2';
+import { SOUND } from '@/lib/sound';
 import type { Grade } from '@/lib/sm2';
 import { buildStudyQueue } from '@/lib/study';
 import type { Card } from '@/types';
@@ -22,6 +24,7 @@ export function StudySession({ cards }: StudySessionProps) {
   const [total] = useState(queue.length);
   const [flipped, setFlipped] = useState(false);
   const [answer, setAnswer] = useState('');
+  const play = useSound();
   const [saving, setSaving] = useState(false);
   const [goalJustReached, setGoalJustReached] = useState(false);
 
@@ -39,6 +42,14 @@ export function StudySession({ cards }: StudySessionProps) {
     setQueue(grade === GRADE.AGAIN ? [...rest, current] : rest);
     setFlipped(false);
     setAnswer('');
+  };
+
+  const handleFlip = () => {
+    setFlipped(true);
+    // 답을 써 봤을 때만 맞았는지 소리로 알려 준다
+    if (answer.trim() !== '') {
+      play(isMeaningMatch(answer, queue[0].ko) ? SOUND.CORRECT : SOUND.WRONG);
+    }
   };
 
   const handleMore = () => {
@@ -82,7 +93,7 @@ export function StudySession({ cards }: StudySessionProps) {
         flipped={flipped}
         answer={answer}
         onAnswerChange={setAnswer}
-        onFlip={() => setFlipped(true)}
+        onFlip={handleFlip}
       />
       {flipped && (
         <GradeButtons

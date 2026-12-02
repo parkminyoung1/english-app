@@ -1,8 +1,12 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { Confetti } from '@/components/common/Confetti';
 import { useAppData } from '@/context/AppDataContext';
 import { ALL_CARDS } from '@/data';
+import { useSound } from '@/hooks/useSound';
 import { useStats } from '@/hooks/useStats';
 import { toDateString } from '@/lib/date';
+import { SOUND } from '@/lib/sound';
 
 interface GoalCompleteProps {
   onContinue: () => void;
@@ -13,6 +17,12 @@ export function GoalComplete({ onContinue }: GoalCompleteProps) {
   const { progress } = useAppData();
   const { todayCount, dailyGoal, streak } = useStats();
   const today = toDateString();
+  const play = useSound();
+
+  useEffect(() => {
+    play(SOUND.COMPLETE);
+    // 화면이 처음 나올 때 한 번만 울린다 (play는 일부러 의존성에서 뺐다)
+  }, []);
 
   // 오늘 답했고 복습일이 내일 이후인 카드 = 오늘 통과(헷갈려요·알아요)한 카드
   const learnedToday = ALL_CARDS.filter((card) => {
@@ -22,6 +32,7 @@ export function GoalComplete({ onContinue }: GoalCompleteProps) {
 
   return (
     <section className="panel center goal-complete" aria-labelledby="goal-complete-title">
+      <Confetti />
       <p className="big-emoji" aria-hidden="true">
         🎉
       </p>
