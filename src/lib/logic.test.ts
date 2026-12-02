@@ -1,0 +1,184 @@
+import { describe, expect, it } from 'vitest';
+import { ALL_CARDS } from '@/data';
+import type { Card, CardProgress } from '@/types';
+import { parseBackup, serializeBackup } from './backup';
+import { addDays, calcStreak } from './date';
+import { getLevelStatus } from './level';
+import { buildChoiceQuestion, buildOrderQuestion, isOrderCorrect } from './quiz';
+import { GRADE, review } from './sm2';
+import { buildStudyQueue } from './study';
+
+const TODAY = '2026-12-02';
+
+describe('콘텐츠', () => {
+  const count = (level: number, kind: Card['kind'], category: Card['category']) =>
+    ALL_CARDS.filter(
+      (card) => card.level === level && card.kind === kind && card.category === category,
+    ).length;
+
+  it.each([1, 2])('레벨 %i에 단어 50개씩, 문장 30개씩 들어 있다', (level) => {
+    expect(count(level, 'word', 'travel')).toBe(50);
+    expect(count(level, 'word', 'business')).toBe(50);
+    expect(count(level, 'sentence', 'travel')).toBe(30);
+    expect(count(level, 'sentence', 'business')).toBe(30);
+  });
+
+  it('상황마다 문장이 6개씩 있다', () => {
+    const perSituation = new Map<string, number>();
+    for (const card of ALL_CARDS.filter((item) => item.kind === 'sentence')) {
+      const key = `${card.level}-${card.situation}`;
+      perSituation.set(key, (perSituation.get(key) ?? 0) + 1);
+    }
+    expect(perSituation.size).toBe(20);
+    expect([...perSituation.values()].every((value) => value === 6)).toBe(true);
+  });
+
+  it('카드 id가 겹치지 않는다', () => {
+    expect(new Set(ALL_CARDS.map((card) => card.id)).size).toBe(ALL_CARDS.length);
+  });
+});
+
+describe('날짜', () => {
+  it('월·연도를 넘겨서 더한다', () => {
+    expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
+    expect(addDays('2026-03-01', -1)).toBe('2026-02-28');
+  });
+
+  it('연속 학습일을 센다', () => {
+    const daily = { '2026-12-02': 3, '2026-12-01': 10, '2026-11-30': 1, '2026-11-28': 5 };
+    expect(calcStreak(daily, TODAY)).toBe(3);
+  });
+
+  it('오늘 아직 안 했으면 어제까지의 연속일을 유지한다', () => {
+    expect(calcStreak({ '2026-12-01': 2, '2026-11-30': 2 }, TODAY)).toBe(2);
+    expect(calcStreak({ '2026-11-30': 2 }, TODAY)).toBe(0);
+  });
+});
+
+describe('SM-2', () => {
+  it('앎을 이어서 누르면 1일 → 6일 → 간격×용이도로 늘어난다', () => {
+    const first = review('a', undefined, GRADE.GOOD, TODAY);
+    expect(first).toMatchObject({ cardId: 'a', repetitions: 1, intervalDays: 1, dueDate: '2026-12-03' });
+    const second = review('a', first, GRADE.GOOD, TODAY);
+    expect(second.intervalDays).toBe(6);
+    const third = review('a', second, GRADE.GOOD, TODAY);
+    expect(third.intervalDays).toBe(Math.round(6 * third.easeFactor));
+    expect(third.intervalDays).toBeGreaterThan(6);
+  });
+
+  it('애매는 앎보다 간격이 짧고 용이도가 내려간다', () => {
+    const first = review('a', undefined, GRADE.GOOD, TODAY);
+    const hard = review('a', first, GRADE.HARD, TODAY);
+    const good = review('a', first, GRADE.GOOD, TODAY);
+    expect(hard.intervalDays).toBeLessThan(good.intervalDays);
+    expect(hard.easeFactor).toBeLessThan(first.easeFactor);
+  });
+
+  it('모름은 처음으로 돌아가고 오늘 다시 나온다', () => {
+    const learned = review('a', review('a', undefined, GRADE.GOOD, TODAY), GRADE.GOOD, TODAY);
+    const again = review('a', learned, GRADE.AGAIN, TODAY);
+    expect(again).toMatchObject({ repetitions: 0, intervalDays: 0, dueDate: TODAY });
+  });
+
+  it('용이도는 1.3 아래로 내려가지 않는다', () => {
+    let state: CardProgress | undefined;
+    for (let i = 0; i < 20; i += 1) state = review('a', state, GRADE.AGAIN, TODAY);
+    expect(state?.easeFactor).toBe(1.3);
+  });
+});
+
+describe('학습 순서', () => {
+  it('복습할 카드가 먼저, 새 카드는 제한 개수만큼만 나온다', () => {
+    const cards = ALL_CARDS.slice(0, 20);
+    const progress: Record<string, CardProgress> = {
+      [cards[5].id]: { ...review(cards[5].id, undefined, GRADE.GOOD, '2026-11-20') },
+      [cards[6].id]: { ...review(cards[6].id, undefined, GRADE.GOOD, TODAY) },
+    };
+    const queue = buildStudyQueue(cards, progress, TODAY, 3);
+    expect(queue.map((card) => card.id)).toEqual([cards[5].id, cards[0].id, cards[1].id, cards[2].id]);
+  });
+});
+
+describe('레벨', () => {
+  const level1 = ALL_CARDS.filter((card) => card.level === 1);
+  const masterFirst = (count: number): Record<string, CardProgress> =>
+    Object.fromEntries(
+      level1.slice(0, count).map((card) => {
+        const once = review(card.id, undefined, GRADE.GOOD, TODAY);
+        return [card.id, review(card.id, once, GRADE.GOOD, TODAY)];
+      }),
+    );
+
+  it('처음에는 레벨 1만 열려 있다', () => {
+    const status = getLevelStatus(ALL_CARDS, {}, false);
+    expect(status).toMatchObject({ unlockedLevel: 1, maxLevel: 2, mastered: 0, required: 128 });
+    expect(status.cards).toHaveLength(160);
+  });
+
+  it('레벨 1의 80%를 익혀야 레벨 2가 열린다', () => {
+    expect(getLevelStatus(ALL_CARDS, masterFirst(127), false).unlockedLevel).toBe(1);
+    const opened = getLevelStatus(ALL_CARDS, masterFirst(128), false);
+    expect(opened.unlockedLevel).toBe(2);
+    expect(opened.cards).toHaveLength(320);
+  });
+
+  it('한 번만 맞힌 카드(간격 1일)는 익힌 것으로 치지 않는다', () => {
+    const progress = Object.fromEntries(
+      level1.map((card) => [card.id, review(card.id, undefined, GRADE.GOOD, TODAY)]),
+    );
+    expect(getLevelStatus(ALL_CARDS, progress, false).unlockedLevel).toBe(1);
+  });
+
+  it('설정에서 미리 열 수 있다', () => {
+    expect(getLevelStatus(ALL_CARDS, {}, true).unlockedLevel).toBe(2);
+  });
+});
+
+describe('퀴즈', () => {
+  const words = ALL_CARDS.filter((card) => card.kind === 'word');
+  const sentences = ALL_CARDS.filter((card) => card.kind === 'sentence');
+
+  it('4지선다는 정답을 포함하고 뜻이 겹치지 않는다', () => {
+    for (const target of words) {
+      const { choices } = buildChoiceQuestion(target, words);
+      expect(choices).toHaveLength(4);
+      expect(choices).toContain(target);
+      expect(new Set(choices.map((choice) => choice.ko)).size).toBe(4);
+    }
+  });
+
+  it('순서 맞추기는 같은 단어들을 섞되 정답 그대로 내지 않는다', () => {
+    for (const target of sentences) {
+      const { tokens, answer } = buildOrderQuestion(target);
+      expect([...tokens].sort()).toEqual([...answer].sort());
+      expect(isOrderCorrect(tokens, answer)).toBe(false);
+      expect(isOrderCorrect(answer, answer)).toBe(true);
+    }
+  });
+});
+
+describe('백업', () => {
+  const snapshot = {
+    progress: [review('wt-01', undefined, GRADE.GOOD, TODAY)],
+    daily: [{ date: TODAY, count: 4 }],
+    settings: { dailyGoal: 10, speechRate: 0.8, unlockAllLevels: true },
+  };
+
+  it('레벨 기능 이전에 만든 백업도 읽는다', () => {
+    const old = JSON.parse(serializeBackup(snapshot));
+    delete old.settings.unlockAllLevels;
+    expect(parseBackup(JSON.stringify(old)).settings.unlockAllLevels).toBe(false);
+  });
+
+  it('내보낸 파일을 그대로 다시 읽는다', () => {
+    expect(parseBackup(serializeBackup(snapshot))).toEqual(snapshot);
+  });
+
+  it('형식이 틀린 파일은 거부한다', () => {
+    expect(() => parseBackup('안녕')).toThrow();
+    expect(() => parseBackup('{"app":"other"}')).toThrow();
+    const broken = JSON.parse(serializeBackup(snapshot));
+    broken.progress[0].dueDate = 'tomorrow';
+    expect(() => parseBackup(JSON.stringify(broken))).toThrow();
+  });
+});

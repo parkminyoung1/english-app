@@ -1,0 +1,57 @@
+[
+  {
+    "situation": "airport",
+    "items": [
+      { "id": "st2-01", "en": "I would like to check in, please.", "ko": "체크인하고 싶습니다." },
+      { "id": "st2-02", "en": "How many bags can I check?", "ko": "가방을 몇 개 부칠 수 있어요?" },
+      { "id": "st2-03", "en": "Is the flight on time?", "ko": "비행기가 정시에 출발해요?" },
+      { "id": "st2-04", "en": "My flight was delayed.", "ko": "제 비행기가 지연됐어요." },
+      { "id": "st2-05", "en": "Where can I pick up my luggage?", "ko": "짐은 어디에서 찾을 수 있어요?" },
+      { "id": "st2-06", "en": "I am staying for five days.", "ko": "5일 동안 머물 거예요." }
+    ]
+  },
+  {
+    "situation": "hotel",
+    "items": [
+      { "id": "st2-07", "en": "I would like a room for two nights.", "ko": "2박 할 방을 원합니다." },
+      { "id": "st2-08", "en": "Could I have a late check-out?", "ko": "늦게 체크아웃할 수 있을까요?" },
+      { "id": "st2-09", "en": "The air conditioner is not working.", "ko": "에어컨이 작동하지 않아요." },
+      { "id": "st2-10", "en": "Could you call a taxi for me?", "ko": "택시를 불러 주시겠어요?" },
+      { "id": "st2-11", "en": "Is breakfast included?", "ko": "아침 식사가 포함돼 있어요?" },
+      { "id": "st2-12", "en": "I left my key in the room.", "ko": "방에 열쇠를 두고 나왔어요." }
+    ]
+  },
+  {
+    "situation": "restaurant",
+    "items": [
+      { "id": "st2-13", "en": "I would like to book a table for tonight.", "ko": "오늘 저녁 테이블을 예약하고 싶어요." },
+      { "id": "st2-14", "en": "What do you recommend?", "ko": "무엇을 추천하세요?" },
+      { "id": "st2-15", "en": "I am allergic to nuts.", "ko": "저는 견과류 알레르기가 있어요." },
+      { "id": "st2-16", "en": "Could I have this without onions?", "ko": "이거 양파 빼고 주실 수 있어요?" },
+      { "id": "st2-17", "en": "We would like to order now.", "ko": "지금 주문하고 싶어요." },
+      { "id": "st2-18", "en": "Could we have separate bills?", "ko": "계산서를 따로 주실 수 있어요?" }
+    ]
+  },
+  {
+    "situation": "directions",
+    "items": [
+      { "id": "st2-19", "en": "Could you tell me the way to the museum?", "ko": "박물관 가는 길을 알려 주시겠어요?" },
+      { "id": "st2-20", "en": "Which bus goes to the airport?", "ko": "어느 버스가 공항에 가요?" },
+      { "id": "st2-21", "en": "Where should I get off?", "ko": "어디에서 내려야 해요?" },
+      { "id": "st2-22", "en": "It is next to the bank.", "ko": "은행 옆에 있어요." },
+      { "id": "st2-23", "en": "I think I am lost.", "ko": "길을 잃은 것 같아요." },
+      { "id": "st2-24", "en": "Is there a pharmacy near here?", "ko": "이 근처에 약국이 있어요?" }
+    ]
+  },
+  {
+    "situation": "shopping",
+    "items": [
+      { "id": "st2-25", "en": "I am just looking, thank you.", "ko": "그냥 구경하는 중이에요, 감사합니다." },
+      { "id": "st2-26", "en": "Do you have this in another color?", "ko": "이거 다른 색도 있어요?" },
+      { "id": "st2-27", "en": "Where is the fitting room?", "ko": "탈의실이 어디예요?" },
+      { "id": "st2-28", "en": "Could I get a refund?", "ko": "환불받을 수 있을까요?" },
+      { "id": "st2-29", "en": "I would like to exchange this.", "ko": "이것을 교환하고 싶어요." },
+      { "id": "st2-30", "en": "Can I get a tax refund?", "ko": "세금 환급을 받을 수 있어요?" }
+    ]
+  }
+]

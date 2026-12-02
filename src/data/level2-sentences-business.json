@@ -1,0 +1,57 @@
+[
+  {
+    "situation": "introduction",
+    "items": [
+      { "id": "sb2-01", "en": "Let me introduce myself.", "ko": "제 소개를 하겠습니다." },
+      { "id": "sb2-02", "en": "I am in charge of sales.", "ko": "저는 영업을 담당하고 있습니다." },
+      { "id": "sb2-03", "en": "I have worked here for three years.", "ko": "저는 여기서 3년 동안 일했습니다." },
+      { "id": "sb2-04", "en": "I am responsible for this project.", "ko": "저는 이 프로젝트를 책임지고 있습니다." },
+      { "id": "sb2-05", "en": "This is my colleague, Jiho.", "ko": "이쪽은 제 동료 지호입니다." },
+      { "id": "sb2-06", "en": "It was nice talking to you.", "ko": "이야기 나눠서 즐거웠습니다." }
+    ]
+  },
+  {
+    "situation": "email",
+    "items": [
+      { "id": "sb2-07", "en": "I am writing to ask about your product.", "ko": "귀사 제품에 대해 문의드리려고 메일을 씁니다." },
+      { "id": "sb2-08", "en": "Please find the attached file.", "ko": "첨부 파일을 확인해 주세요." },
+      { "id": "sb2-09", "en": "Could you send me the invoice?", "ko": "청구서를 보내 주시겠어요?" },
+      { "id": "sb2-10", "en": "Sorry for the late reply.", "ko": "답장이 늦어 죄송합니다." },
+      { "id": "sb2-11", "en": "I will get back to you soon.", "ko": "곧 다시 연락드리겠습니다." },
+      { "id": "sb2-12", "en": "Please let me know if you have any questions.", "ko": "질문이 있으시면 알려 주세요." }
+    ]
+  },
+  {
+    "situation": "meeting",
+    "items": [
+      { "id": "sb2-13", "en": "Let's go over the agenda.", "ko": "안건을 살펴봅시다." },
+      { "id": "sb2-14", "en": "Could you explain that in more detail?", "ko": "그것을 더 자세히 설명해 주시겠어요?" },
+      { "id": "sb2-15", "en": "I have a different opinion.", "ko": "저는 다른 의견이 있습니다." },
+      { "id": "sb2-16", "en": "What do you think about this idea?", "ko": "이 아이디어를 어떻게 생각하세요?" },
+      { "id": "sb2-17", "en": "Let's move on to the next topic.", "ko": "다음 주제로 넘어갑시다." },
+      { "id": "sb2-18", "en": "I will share the minutes later.", "ko": "회의록은 나중에 공유하겠습니다." }
+    ]
+  },
+  {
+    "situation": "phone",
+    "items": [
+      { "id": "sb2-19", "en": "May I ask who is calling?", "ko": "전화 주신 분이 누구신지 여쭤봐도 될까요?" },
+      { "id": "sb2-20", "en": "Could you hold on a moment?", "ko": "잠시만 기다려 주시겠어요?" },
+      { "id": "sb2-21", "en": "He is in a meeting right now.", "ko": "그는 지금 회의 중입니다." },
+      { "id": "sb2-22", "en": "Could you ask her to call me back?", "ko": "그녀에게 저한테 다시 전화해 달라고 전해 주시겠어요?" },
+      { "id": "sb2-23", "en": "Sorry, I did not catch that.", "ko": "죄송합니다, 잘 못 들었습니다." },
+      { "id": "sb2-24", "en": "The line is not clear.", "ko": "통화 음질이 좋지 않습니다." }
+    ]
+  },
+  {
+    "situation": "scheduling",
+    "items": [
+      { "id": "sb2-25", "en": "Could we reschedule the meeting?", "ko": "회의 일정을 다시 잡을 수 있을까요?" },
+      { "id": "sb2-26", "en": "Are you available next Tuesday?", "ko": "다음 주 화요일에 시간 되세요?" },
+      { "id": "sb2-27", "en": "I am afraid I am busy then.", "ko": "죄송하지만 그때는 바쁩니다." },
+      { "id": "sb2-28", "en": "Does ten o'clock work for you?", "ko": "10시 괜찮으세요?" },
+      { "id": "sb2-29", "en": "Let's postpone it to next week.", "ko": "다음 주로 연기합시다." },
+      { "id": "sb2-30", "en": "I will send you an invitation.", "ko": "초대 메일을 보내 드리겠습니다." }
+    ]
+  }
+]
