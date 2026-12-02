@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ProgressBar } from '@/components/common/ProgressBar';
+import { StudyCalendar } from '@/components/home/StudyCalendar';
 import { useLevel } from '@/hooks/useLevel';
 import { useStats } from '@/hooks/useStats';
 
 export function HomePage() {
-  const { dueCount, todayCount, dailyGoal, streak, learnedCount, totalCount } = useStats();
+  const { dueCount, todayCount, dailyGoal, streak, bestStreak, learnedCount, totalCount } =
+    useStats();
   const { unlockedLevel, maxLevel, mastered, required } = useLevel();
   const goalReached = todayCount >= dailyGoal;
 
@@ -37,8 +39,15 @@ export function HomePage() {
             <span aria-hidden="true">🔥</span> {streak}
             <small>일</small>
           </p>
+          <p className="hint">최고 {bestStreak}일</p>
         </section>
       </div>
+
+      <section className="panel" aria-labelledby="calendar-title">
+        <h2 id="calendar-title">학습 달력</h2>
+        <StudyCalendar />
+        <p className="hint">일주일에 하루는 쉬어도 연속 학습이 이어져요.</p>
+      </section>
 
       <section className="panel" aria-labelledby="level-title">
         <h2 id="level-title">현재 레벨</h2>

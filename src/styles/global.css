@@ -469,3 +469,112 @@ input[type='number'] {
   min-height: 44px;
   padding: 6px 14px;
 }
+
+/* 화면에는 숨기고 화면 낭독기에만 읽힌다 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 학습 달력 */
+.calendar {
+  width: 100%;
+  margin: 4px 0 8px;
+  border-collapse: separate;
+  border-spacing: 4px;
+  table-layout: fixed;
+}
+
+.calendar th {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.calendar td {
+  padding: 0;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  line-height: 1.1;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+
+.day-number {
+  font-size: 0.8rem;
+}
+
+.day-mark {
+  min-height: 0.9rem;
+  font-size: 0.7rem;
+}
+
+.day-studied {
+  color: var(--hard);
+  background: var(--hard-bg);
+}
+
+.day-goal {
+  color: var(--good);
+  font-weight: 700;
+  background: var(--good-bg);
+}
+
+.day-future {
+  opacity: 0.45;
+}
+
+.day-today {
+  border: 2px solid var(--primary);
+}
+
+.calendar-legend {
+  display: flex;
+  gap: 16px;
+}
+
+/* 오늘 목표 완료 화면 */
+.goal-complete-title {
+  font-size: 1.6rem;
+  color: var(--text);
+}
+
+.today-list-title {
+  margin: 16px 0 8px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.today-list {
+  max-height: 240px;
+  margin: 0 0 8px;
+  padding: 0;
+  overflow-y: auto;
+  text-align: left;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.today-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+}
+
+.today-list li + li {
+  border-top: 1px solid var(--line);
+}

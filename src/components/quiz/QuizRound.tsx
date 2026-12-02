@@ -9,28 +9,54 @@ interface QuizRoundProps<Q> {
   onExit: () => void;
 }
 
-/** 문제 여러 개를 차례로 내고 마지막에 점수를 보여준다 */
+/** 문제 여러 개를 차례로 내고 마지막에 점수를 보여준다. 틀린 문제만 다시 풀 수 있다. */
 export function QuizRound<Q>({ questions, renderQuestion, onExit }: QuizRoundProps<Q>) {
+  // 틀린 문제만 다시 풀 때는 active가 틀린 문제 목록으로 바뀐다
+  const [active, setActive] = useState(questions);
+  const [attempt, setAttempt] = useState(0);
   const [index, setIndex] = useState(0);
-  const [score, setScore] = useState(0);
+  const [wrong, setWrong] = useState<Q[]>([]);
+  const score = active.length - wrong.length;
 
   const handleDone = (correct: boolean) => {
-    if (correct) setScore((prev) => prev + 1);
+    if (!correct) setWrong((prev) => [...prev, active[index]]);
     setIndex((prev) => prev + 1);
   };
 
-  if (index >= questions.length) {
+  const handleRetryWrong = () => {
+    setActive(wrong);
+    setWrong([]);
+    setIndex(0);
+    setAttempt((prev) => prev + 1);
+  };
+
+  if (index >= active.length) {
     return (
       <section className="panel center">
         <p className="big-emoji" aria-hidden="true">
           🏁
         </p>
         <h2>
-          {questions.length}문제 중 {score}문제 정답
+          {active.length}문제 중 {score}문제 정답
         </h2>
-        <button type="button" className="btn btn-primary btn-block" onClick={onExit}>
-          퀴즈 고르기로
-        </button>
+        {wrong.length > 0 ? (
+          <>
+            <p className="muted">틀린 문제만 한 번 더 풀어 보세요.</p>
+            <button type="button" className="btn btn-primary btn-block" onClick={handleRetryWrong}>
+              틀린 {wrong.length}문제 다시 풀기
+            </button>
+            <button type="button" className="btn btn-block" onClick={onExit}>
+              퀴즈 고르기로
+            </button>
+          </>
+        ) : (
+          <>
+            <p className="result-correct">✔ 모두 맞혔어요!</p>
+            <button type="button" className="btn btn-primary btn-block" onClick={onExit}>
+              퀴즈 고르기로
+            </button>
+          </>
+        )}
       </section>
     );
   }
@@ -38,10 +64,11 @@ export function QuizRound<Q>({ questions, renderQuestion, onExit }: QuizRoundPro
   return (
     <section>
       <p className="muted center">
-        {index + 1} / {questions.length}
+        {attempt > 0 && '다시 풀기 · '}
+        {index + 1} / {active.length}
       </p>
-      <ProgressBar value={index} max={questions.length} label="퀴즈 진행" />
-      <div key={index}>{renderQuestion(questions[index], handleDone)}</div>
+      <ProgressBar value={index} max={active.length} label="퀴즈 진행" />
+      <div key={`${attempt}-${index}`}>{renderQuestion(active[index], handleDone)}</div>
     </section>
   );
 }

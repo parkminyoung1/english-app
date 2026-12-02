@@ -7,6 +7,7 @@ import type { Grade } from '@/lib/sm2';
 import { buildStudyQueue } from '@/lib/study';
 import type { Card } from '@/types';
 import { Flashcard } from './Flashcard';
+import { GoalComplete } from './GoalComplete';
 import { GradeButtons } from './GradeButtons';
 
 interface StudySessionProps {
@@ -15,17 +16,23 @@ interface StudySessionProps {
 
 /** 한 번의 학습 묶음. 모드·분류가 바뀌면 key로 새로 만들어진다. */
 export function StudySession({ cards }: StudySessionProps) {
-  const { progress, gradeCard } = useAppData();
+  const { progress, daily, settings, gradeCard } = useAppData();
   const [queue, setQueue] = useState<Card[]>(() => buildStudyQueue(cards, progress, toDateString()));
   const [total] = useState(queue.length);
   const [flipped, setFlipped] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [goalJustReached, setGoalJustReached] = useState(false);
 
   const handleGrade = async (grade: Grade) => {
     const [current, ...rest] = queue;
+    const countBefore = daily[toDateString()] ?? 0;
     setSaving(true);
     await gradeCard(current.id, grade);
     setSaving(false);
+    // 이번 답으로 오늘 목표를 막 채웠으면 완료 화면을 보여준다 ('모름'은 학습량에 세지 않는다)
+    if (grade !== GRADE.AGAIN && countBefore + 1 === settings.dailyGoal) {
+      setGoalJustReached(true);
+    }
     // '모름'은 맨 뒤로 보내 이번 학습 안에서 다시 본다
     setQueue(grade === GRADE.AGAIN ? [...rest, current] : rest);
     setFlipped(false);
@@ -35,6 +42,10 @@ export function StudySession({ cards }: StudySessionProps) {
     setQueue(buildStudyQueue(cards, progress, toDateString()));
     setFlipped(false);
   };
+
+  if (goalJustReached) {
+    return <GoalComplete onContinue={() => setGoalJustReached(false)} />;
+  }
 
   if (queue.length === 0) {
     const hasMore = buildStudyQueue(cards, progress, toDateString()).length > 0;

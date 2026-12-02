@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ALL_CARDS } from '@/data';
 import type { Card, CardProgress } from '@/types';
 import { parseBackup, serializeBackup } from './backup';
-import { addDays, calcStreak } from './date';
+import { DAY_STATE, addDays, bestStreak, buildCalendar, calcStreak } from './date';
 import { getLevelStatus } from './level';
 import { buildChoiceQuestion, buildOrderQuestion, isOrderCorrect } from './quiz';
 import { GRADE, review } from './sm2';
@@ -45,13 +45,67 @@ describe('날짜', () => {
   });
 
   it('연속 학습일을 센다', () => {
-    const daily = { '2026-12-02': 3, '2026-12-01': 10, '2026-11-30': 1, '2026-11-28': 5 };
+    const daily = { '2026-12-02': 3, '2026-12-01': 10, '2026-11-30': 1, '2026-11-27': 5 };
     expect(calcStreak(daily, TODAY)).toBe(3);
   });
 
   it('오늘 아직 안 했으면 어제까지의 연속일을 유지한다', () => {
     expect(calcStreak({ '2026-12-01': 2, '2026-11-30': 2 }, TODAY)).toBe(2);
-    expect(calcStreak({ '2026-11-30': 2 }, TODAY)).toBe(0);
+    expect(calcStreak({}, TODAY)).toBe(0);
+  });
+
+  it('하루 빠진 날은 쉬는 날로 봐주고 연속일에는 세지 않는다', () => {
+    // 11-29 하루를 쉬었다
+    const daily = { '2026-12-02': 1, '2026-12-01': 1, '2026-11-30': 1, '2026-11-28': 1 };
+    expect(calcStreak(daily, TODAY)).toBe(4);
+    // 어제를 쉬고 오늘 아직 안 했어도 이어진다
+    expect(calcStreak({ '2026-11-30': 2 }, TODAY)).toBe(1);
+  });
+
+  it('이틀 연속 빠지거나 7일 안에 두 번 빠지면 끊긴다', () => {
+    expect(calcStreak({ '2026-12-02': 1, '2026-11-29': 1 }, TODAY)).toBe(1);
+    // 12-01과 11-29 두 번 쉬었다 → 두 번째 쉬는 날에서 끊긴다
+    const daily = { '2026-12-02': 1, '2026-11-30': 1, '2026-11-28': 1 };
+    expect(calcStreak(daily, TODAY)).toBe(2);
+  });
+
+  it('최고 연속 학습일을 구한다', () => {
+    const daily = {
+      '2026-11-10': 1,
+      '2026-11-11': 1,
+      '2026-11-12': 1,
+      '2026-11-13': 1,
+      '2026-12-02': 1,
+    };
+    expect(bestStreak(daily)).toBe(4);
+    expect(bestStreak({})).toBe(0);
+  });
+
+  it('달력은 월요일에 시작하고 이번 주가 마지막 줄이다', () => {
+    // 2026-12-02는 수요일
+    const weeks = buildCalendar({ '2026-12-01': 10, '2026-11-30': 3 }, TODAY, 10);
+    expect(weeks).toHaveLength(5);
+    const lastWeek = weeks[4];
+    expect(lastWeek.map((day) => day.date)).toEqual([
+      '2026-11-30',
+      '2026-12-01',
+      '2026-12-02',
+      '2026-12-03',
+      '2026-12-04',
+      '2026-12-05',
+      '2026-12-06',
+    ]);
+    expect(lastWeek.map((day) => day.state)).toEqual([
+      DAY_STATE.STUDIED,
+      DAY_STATE.GOAL,
+      DAY_STATE.NONE,
+      DAY_STATE.FUTURE,
+      DAY_STATE.FUTURE,
+      DAY_STATE.FUTURE,
+      DAY_STATE.FUTURE,
+    ]);
+    expect(lastWeek[2].isToday).toBe(true);
+    expect(weeks[0][0].date).toBe('2026-11-02');
   });
 });
 
