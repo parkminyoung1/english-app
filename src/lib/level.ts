@@ -1,6 +1,6 @@
 import type { Card, CardProgress } from '@/types';
 
-/** 현재 레벨 카드의 이 비율을 익히면 승급 시험을 볼 수 있다 */
+/** 승급 시험이 생기기 전에 레벨이 열리던 비율. 예전 저장 값을 이어받을 때만 쓴다. */
 export const UNLOCK_RATIO = 0.8;
 /** 승급 시험 문제 수 */
 export const EXAM_SIZE = 20;
@@ -22,9 +22,9 @@ export interface LevelStatus {
   cards: Card[];
   /** 가장 높은 열린 레벨에서 익힌 카드 수 */
   mastered: number;
-  /** 승급 시험을 보는 데 필요한 익힌 카드 수 */
-  required: number;
-  /** 다음 레벨로 가는 승급 시험을 볼 수 있는지 */
+  /** 가장 높은 열린 레벨의 카드 수 */
+  levelTotal: number;
+  /** 다음 레벨로 가는 승급 시험이 있는지. 익힌 카드 수와 상관없이 언제든 볼 수 있다. */
   examReady: boolean;
 }
 
@@ -52,16 +52,13 @@ export function getLevelStatus(
   const maxLevel = maxLevelOf(allCards);
   const unlockedLevel = unlockAll ? maxLevel : Math.min(maxLevel, Math.max(1, openedLevel));
   const current = allCards.filter((card) => card.level === unlockedLevel);
-  const mastered = countMastered(current, progress);
-  const required = requiredFor(current);
-
   return {
     unlockedLevel,
     maxLevel,
     cards: allCards.filter((card) => card.level <= unlockedLevel),
-    mastered,
-    required,
-    examReady: unlockedLevel < maxLevel && mastered >= required,
+    mastered: countMastered(current, progress),
+    levelTotal: current.length,
+    examReady: unlockedLevel < maxLevel,
   };
 }
 

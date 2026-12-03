@@ -77,8 +77,8 @@ export function SettingsPage() {
       <section className="panel" aria-labelledby="level-setting">
         <h2 id="level-setting">레벨</h2>
         <p className="muted">
-          지금 레벨 카드의 80%를 익히면(‘알아요’로 답한 카드) 승급 시험을 볼 수 있어요. 시험을
-          통과하면 다음 레벨이 열리고, 한 번 열린 레벨은 다시 닫히지 않아요. 레벨은 4까지 있어요.
+          승급 시험은 홈 화면에서 언제든 볼 수 있어요. 20문제 중 16문제 이상 맞히면 다음 레벨이
+          열리고, 한 번 열린 레벨은 다시 닫히지 않아요. 레벨은 4까지 있어요.
         </p>
         <label htmlFor="unlock-all" className="check-label">
           <input

@@ -9,7 +9,7 @@ import { useStats } from '@/hooks/useStats';
 export function HomePage() {
   const { dueCount, todayCount, dailyGoal, streak, bestStreak, learnedCount, totalCount } =
     useStats();
-  const { unlockedLevel, maxLevel, mastered, required, examReady } = useLevel();
+  const { unlockedLevel, maxLevel, mastered, levelTotal, examReady } = useLevel();
   const { missions, completedCount } = useMissions();
   const goalReached = todayCount >= dailyGoal;
 
@@ -72,24 +72,16 @@ export function HomePage() {
           <small>/ {maxLevel}</small>
         </p>
         {unlockedLevel >= maxLevel && <p className="muted">모든 레벨이 열려 있어요.</p>}
-        {unlockedLevel < maxLevel && (
+        {examReady && (
           <>
-            <ProgressBar value={mastered} max={required} label="승급 시험까지" />
-            {examReady ? (
-              <>
-                <p className="muted">
-                  ✔ 승급 시험을 볼 수 있어요. 통과하면 다음 레벨(레벨 {unlockedLevel + 1})이 열려요.
-                </p>
-                <Link to="/exam" className="btn btn-primary btn-block">
-                  <span aria-hidden="true">🎓</span> 승급 시험 보기
-                </Link>
-              </>
-            ) : (
-              <p className="muted">
-                카드 {required - mastered}장을 더 익히면 승급 시험을 볼 수 있어요. (익힌 카드{' '}
-                {mastered} / {required})
-              </p>
-            )}
+            <ProgressBar value={mastered} max={levelTotal} label="이 레벨에서 익힌 카드" />
+            <p className="muted">
+              이 레벨에서 익힌 카드 {mastered} / {levelTotal}. 승급 시험은 언제든 볼 수 있고, 통과하면
+              다음 레벨(레벨 {unlockedLevel + 1})이 열려요.
+            </p>
+            <Link to="/exam" className="btn btn-block">
+              <span aria-hidden="true">🎓</span> 승급 시험 보기
+            </Link>
           </>
         )}
       </section>

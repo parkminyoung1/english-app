@@ -183,22 +183,21 @@ describe('레벨', () => {
       unlockedLevel: 1,
       maxLevel: 4,
       mastered: 0,
-      required: 128,
-      examReady: false,
+      levelTotal: 160,
+      examReady: true,
     });
     expect(status.cards).toHaveLength(160);
   });
 
-  it('레벨 1의 80%를 익히면 승급 시험을 볼 수 있지만, 레벨은 시험을 통과해야 열린다', () => {
-    expect(getLevelStatus(ALL_CARDS, masterFirst(127), closed).examReady).toBe(false);
-    const ready = getLevelStatus(ALL_CARDS, masterFirst(128), closed);
-    expect(ready).toMatchObject({ unlockedLevel: 1, examReady: true });
-    expect(ready.cards).toHaveLength(160);
+  it('승급 시험은 익힌 카드 수와 상관없이 볼 수 있지만, 레벨은 시험을 통과해야 열린다', () => {
+    const all = getLevelStatus(ALL_CARDS, masterFirst(160), closed);
+    expect(all).toMatchObject({ unlockedLevel: 1, mastered: 160, examReady: true });
+    expect(all.cards).toHaveLength(160);
   });
 
   it('한 번 열린 레벨은 익힌 카드가 줄어도 닫히지 않는다', () => {
     const status = getLevelStatus(ALL_CARDS, {}, { openedLevel: 2, unlockAll: false });
-    expect(status).toMatchObject({ unlockedLevel: 2, mastered: 0, examReady: false });
+    expect(status).toMatchObject({ unlockedLevel: 2, mastered: 0, examReady: true });
     expect(status.cards).toHaveLength(320);
   });
 
@@ -207,7 +206,7 @@ describe('레벨', () => {
       const progress = Object.fromEntries(
         level1.map((card) => [card.id, review(card.id, undefined, grade, TODAY)]),
       );
-      expect(getLevelStatus(ALL_CARDS, progress, closed)).toMatchObject({ mastered: 0, examReady: false });
+      expect(getLevelStatus(ALL_CARDS, progress, closed)).toMatchObject({ mastered: 0 });
     }
   });
 

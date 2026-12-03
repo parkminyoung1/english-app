@@ -27,7 +27,7 @@ interface ExamResult {
 
 export function ExamPage() {
   const { progress, gradeCard, updateSettings } = useAppData();
-  const { cards, unlockedLevel, maxLevel, mastered, required, examReady } = useLevel();
+  const { cards, unlockedLevel, maxLevel, mastered, levelTotal } = useLevel();
   const play = useSound();
   const [exam, setExam] = useState<Exam | null>(null);
   const [answered, setAnswered] = useState(0);
@@ -35,9 +35,8 @@ export function ExamPage() {
   const [result, setResult] = useState<ExamResult | null>(null);
 
   const handleStart = () => {
-    const pool = cards.filter(
-      (card) => card.level === unlockedLevel && isMastered(progress[card.id]),
-    );
+    // 익힌 카드 수와 상관없이 볼 수 있으므로, 아직 안 본 카드도 문제로 나온다
+    const pool = cards.filter((card) => card.level === unlockedLevel);
     const wordPool = cards.filter((card) => card.kind === 'word');
     setAnswered(0);
     setWrong(0);
@@ -48,8 +47,10 @@ export function ExamPage() {
   const handleAnswer = (item: MissionQuestion, correct: boolean) => {
     if (exam === null) return;
     const nextWrong = correct ? wrong : wrong + 1;
-    // 틀린 카드는 익힌 카드에서 빠지고 오늘 다시 공부할 카드가 된다
-    if (!correct) void gradeCard(item.question.target.id, GRADE.AGAIN);
+    // 익힌 카드를 틀리면 익힌 카드에서 빠지고 오늘 다시 공부할 카드가 된다.
+    // 아직 공부하지 않은 카드는 틀려도 그대로 새 카드로 남는다.
+    const { id } = item.question.target;
+    if (!correct && isMastered(progress[id])) void gradeCard(id, GRADE.AGAIN);
     setWrong(nextWrong);
     setAnswered(answered + 1);
 
@@ -92,11 +93,11 @@ export function ExamPage() {
                 ✘ 아쉬워요. {examPassCount(result.total)}문제 이상 맞혀야 합격이에요.
               </p>
               <p className="muted">
-                틀린 {result.total - result.correct}장은 다시 공부할 카드가 됐어요. 학습에서 다시 익힌
-                뒤 또 도전해 보세요.
+                틀린 카드 중 익혔던 카드는 다시 공부할 카드가 됐어요. 학습을 더 한 뒤 또 도전해
+                보세요.
               </p>
               <Link to="/study" className="btn btn-primary btn-block">
-                틀린 카드 공부하러 가기
+                공부하러 가기
               </Link>
             </>
           )}
@@ -144,23 +145,19 @@ export function ExamPage() {
               레벨 {unlockedLevel} → {unlockedLevel + 1}
             </h2>
             <p className="muted">
-              레벨 {unlockedLevel}에서 익힌 카드 중 {EXAM_SIZE}문제를 무작위로 내요.{' '}
+              레벨 {unlockedLevel} 카드 {levelTotal}장 중 {EXAM_SIZE}문제를 무작위로 내요.{' '}
               {examPassCount(EXAM_SIZE)}문제 이상 맞히면 다음 레벨(레벨 {unlockedLevel + 1})이 열려요.
             </p>
             <p className="muted">
-              틀린 카드는 익힌 카드에서 빠지고 다시 공부할 카드가 돼요. 떨어져도 몇 번이든 다시 볼 수
-              있어요.
+              아직 공부하지 않은 카드도 나와요. 익힌 카드를 틀리면 익힌 카드에서 빠지고 다시 공부할
+              카드가 돼요. 떨어져도 몇 번이든 다시 볼 수 있어요.
             </p>
-            {examReady ? (
-              <button type="button" className="btn btn-primary btn-block" onClick={handleStart}>
-                시험 시작하기
-              </button>
-            ) : (
-              <p className="hint">
-                카드 {required - mastered}장을 더 익히면 시험을 볼 수 있어요. (익힌 카드 {mastered} /{' '}
-                {required})
-              </p>
-            )}
+            <p className="hint">
+              지금 이 레벨에서 익힌 카드는 {mastered} / {levelTotal}장이에요.
+            </p>
+            <button type="button" className="btn btn-primary btn-block" onClick={handleStart}>
+              시험 시작하기
+            </button>
           </>
         )}
         <Link to="/" className="btn btn-block">
