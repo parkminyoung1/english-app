@@ -962,3 +962,24 @@ input[type='text'] {
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
+
+/*
+ * 어두운 모드: 글자 뒤에 형광펜을 그으면 흰 글자를 가로지르는 취소선처럼 보인다.
+ * 그래서 글자 아래에 또렷한 노란 밑줄을 긋는다.
+ */
+@media (prefers-color-scheme: dark) {
+  .marker {
+    padding-bottom: 0.08em;
+    background: linear-gradient(var(--marker), var(--marker)) left bottom / 100% 0.1em no-repeat;
+  }
+
+  .segment[aria-pressed='true'] {
+    background: linear-gradient(var(--marker), var(--marker)) center calc(100% - 5px) / 3.4em 3px
+      no-repeat;
+  }
+
+  .nav-item.active .nav-label {
+    padding-bottom: 3px;
+    background: linear-gradient(var(--marker), var(--marker)) center bottom / 100% 2px no-repeat;
+  }
+}
