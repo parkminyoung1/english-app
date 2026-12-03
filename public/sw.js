@@ -2,6 +2,7 @@
 // 진도 데이터(IndexedDB)는 건드리지 않는다.
 const CACHE = 'english-app-v1';
 const INDEX = './';
+const FONT_FILE = /\.woff2?$/;
 const STATIC_FILES = [
   './manifest.webmanifest',
   './favicon.svg',
@@ -34,7 +35,9 @@ async function refresh() {
 
   const keep = new Set([INDEX, ...urls].map((url) => new URL(url, self.registration.scope).href));
   const stored = await cache.keys();
-  await Promise.all(stored.filter((request) => !keep.has(request.url)).map((request) => cache.delete(request)));
+  // 글꼴은 스타일 파일 안에서 불러와 위 목록에 없으므로 지우지 않는다
+  const stale = stored.filter((request) => !keep.has(request.url) && !FONT_FILE.test(request.url));
+  await Promise.all(stale.map((request) => cache.delete(request)));
 
   return response;
 }
@@ -57,5 +60,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  event.respondWith(caches.match(request).then((hit) => hit ?? fetch(request)));
+  event.respondWith(
+    caches.match(request).then(async (hit) => {
+      if (hit) return hit;
+      const response = await fetch(request);
+      // 글꼴은 처음 받을 때 저장해 두어 오프라인에서도 같은 글씨로 보이게 한다
+      if (response.ok && FONT_FILE.test(request.url)) {
+        const cache = await caches.open(CACHE);
+        await cache.put(request, response.clone());
+      }
+      return response;
+    }),
+  );
 });

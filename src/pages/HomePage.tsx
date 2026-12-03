@@ -1,3 +1,4 @@
+import { Icon } from '@/components/common/Icon';
 import { Link } from 'react-router-dom';
 import { ProgressBar } from '@/components/common/ProgressBar';
 import { LoginNotice } from '@/components/home/LoginNotice';
@@ -18,29 +19,33 @@ export function HomePage() {
       <h1>오늘의 영어</h1>
       <LoginNotice />
 
-      <section className="panel" aria-labelledby="goal-title">
+      <section className="today" aria-labelledby="goal-title">
         <h2 id="goal-title">오늘 목표</h2>
         <p className="stat-number">
           {todayCount} <small>/ {dailyGoal}개</small>
         </p>
         <ProgressBar value={todayCount} max={dailyGoal} label="오늘 목표 진행률" />
-        <p className="muted">
+        <p className="today-note">
           {goalReached ? '✔ 오늘 목표를 달성했어요!' : `${dailyGoal - todayCount}개만 더 하면 돼요.`}
         </p>
+        <Link to="/study" className="btn btn-block today-start">
+          {dueCount > 0 ? `복습 ${dueCount}개 시작하기` : '학습 시작하기'}
+        </Link>
       </section>
 
       <div className="stat-grid">
-        <section className="panel center" aria-labelledby="due-title">
+        <section className="panel" aria-labelledby="due-title">
           <h2 id="due-title">오늘 복습할 카드</h2>
           <p className="stat-number">
             {dueCount}
             <small>개</small>
           </p>
         </section>
-        <section className="panel center" aria-labelledby="streak-title">
+        <section className="panel" aria-labelledby="streak-title">
           <h2 id="streak-title">연속 학습</h2>
           <p className="stat-number">
-            <span aria-hidden="true">🔥</span> {streak}
+            <span className="flame"><Icon name="flame" size={26} filled /></span>
+            {streak}
             <small>일</small>
           </p>
           <p className="hint">최고 {bestStreak}일</p>
@@ -55,7 +60,7 @@ export function HomePage() {
         </p>
         <ProgressBar value={completedCount} max={missions.length} label="모은 도장" />
         <Link to="/missions" className="btn btn-block">
-          <span aria-hidden="true">🗺️</span> 미션 하러 가기
+          <Icon name="map" /> 미션 하러 가기
         </Link>
       </section>
 
@@ -80,7 +85,7 @@ export function HomePage() {
               다음 레벨(레벨 {unlockedLevel + 1})이 열려요.
             </p>
             <Link to="/exam" className="btn btn-block">
-              <span aria-hidden="true">🎓</span> 승급 시험 보기
+              <Icon name="cap" /> 승급 시험 보기
             </Link>
           </>
         )}
@@ -94,9 +99,6 @@ export function HomePage() {
         <ProgressBar value={learnedCount} max={totalCount} label="전체 진도" />
       </section>
 
-      <Link to="/study" className="btn btn-primary btn-block">
-        {dueCount > 0 ? `복습 ${dueCount}개 시작하기` : '학습 시작하기'}
-      </Link>
       <Link to="/quiz" className="btn btn-block">
         퀴즈 풀기
       </Link>

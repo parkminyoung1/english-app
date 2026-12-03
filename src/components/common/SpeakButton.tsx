@@ -1,3 +1,4 @@
+import { Icon } from '@/components/common/Icon';
 import { useSpeech } from '@/hooks/useSpeech';
 
 interface SpeakButtonProps {
@@ -14,7 +15,7 @@ export function SpeakButton({ text, label = '발음 듣기' }: SpeakButtonProps)
 
   return (
     <button type="button" className="btn btn-speak" onClick={() => speak(text)}>
-      <span aria-hidden="true">🔊</span> {label}
+      <Icon name="speaker" /> {label}
     </button>
   );
 }

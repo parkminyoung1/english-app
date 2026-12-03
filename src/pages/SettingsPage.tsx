@@ -1,3 +1,4 @@
+import { Icon } from '@/components/common/Icon';
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { AccountPanel } from '@/components/settings/AccountPanel';
@@ -105,7 +106,7 @@ export function SettingsPage() {
         />
         {supported ? (
           <button type="button" className="btn btn-block" onClick={() => speak(SAMPLE_SENTENCE)}>
-            <span aria-hidden="true">🔊</span> 들어 보기
+            <Icon name="speaker" /> 들어 보기
           </button>
         ) : (
           <p className="hint">이 브라우저는 발음 듣기를 지원하지 않습니다.</p>

@@ -32,7 +32,7 @@ export function Flashcard({ card, flipped, answer, onAnswerChange, onFlip }: Fla
     <article className="flashcard">
       <p className="tag">{tag}</p>
       <p className={card.kind === 'word' ? 'card-en card-en-word' : 'card-en'} lang="en">
-        {card.en}
+        <span className="marker">{card.en}</span>
       </p>
       <SpeakButton text={card.en} />
 

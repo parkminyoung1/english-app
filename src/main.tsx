@@ -4,6 +4,7 @@ import { App } from './App';
 import { AppDataProvider } from './context/AppDataContext';
 import { SyncProvider } from './context/SyncContext';
 import { registerServiceWorker } from './lib/registerServiceWorker';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import './styles/global.css';
 
 registerServiceWorker();

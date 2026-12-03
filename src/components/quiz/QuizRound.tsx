@@ -1,3 +1,4 @@
+import { Icon } from '@/components/common/Icon';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Confetti } from '@/components/common/Confetti';
@@ -104,7 +105,7 @@ export function QuizRound<Q>({
       <ProgressBar value={index} max={active.length} label="퀴즈 진행" />
       {combo >= COMBO_MIN && (
         <p key={combo} className="combo" role="status">
-          <span aria-hidden="true">🔥</span> {combo}연속 정답!
+          <Icon name="flame" /> {combo}연속 정답!
         </p>
       )}
       <div key={`${attempt}-${index}`}>{renderQuestion(active[index], handleDone)}</div>

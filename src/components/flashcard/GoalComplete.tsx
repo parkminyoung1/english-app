@@ -1,3 +1,4 @@
+import { Icon } from '@/components/common/Icon';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Confetti } from '@/components/common/Confetti';
@@ -43,7 +44,8 @@ export function GoalComplete({ onContinue }: GoalCompleteProps) {
         오늘 목표 {dailyGoal}개를 채웠어요. (오늘 {todayCount}개)
       </p>
       <p className="stat-number">
-        <span aria-hidden="true">🔥</span> {streak}
+        <span className="flame"><Icon name="flame" size={26} filled /></span>
+            {streak}
         <small>일 연속</small>
       </p>
 
