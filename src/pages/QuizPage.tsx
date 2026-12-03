@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { SegmentedControl } from '@/components/common/SegmentedControl';
+import { SelectField } from '@/components/common/SelectField';
 import { ChoiceQuiz } from '@/components/quiz/ChoiceQuiz';
 import { QuizRound } from '@/components/quiz/QuizRound';
 import { WordOrderQuiz } from '@/components/quiz/WordOrderQuiz';
@@ -13,8 +14,8 @@ import type { ChoiceQuestion, OrderQuestion, QuizType } from '@/lib/quiz';
 import { GRADE } from '@/lib/sm2';
 import type { Card } from '@/types';
 import {
-  ALL_LEVELS,
   CATEGORY_FILTER_OPTIONS,
+  defaultLevelFilter,
   levelFilterOptions,
   matchesCategory,
   matchesLevel,
@@ -48,7 +49,9 @@ export function QuizPage() {
   const { progress, gradeCard } = useAppData();
   const { cards: unlockedCards, unlockedLevel } = useLevel();
   const [category, setCategory] = useState<CategoryFilter>('all');
-  const [level, setLevel] = useState<LevelFilter>(ALL_LEVELS);
+  /** 직접 고른 레벨. 고르기 전에는 열려 있는 가장 높은 레벨을 본다. */
+  const [pickedLevel, setPickedLevel] = useState<LevelFilter | null>(null);
+  const level = pickedLevel ?? defaultLevelFilter(unlockedLevel);
   const [round, setRound] = useState<ActiveRound | null>(null);
   /** 익힌 카드 확인에서 틀려서 익힌 카드에서 빠진 카드 */
   const [dropped, setDropped] = useState<string[]>([]);
@@ -87,11 +90,12 @@ export function QuizPage() {
           onChange={setCategory}
         />
         {unlockedLevel > 1 && (
-          <SegmentedControl
+          <SelectField
+            id="level-filter"
             label="레벨"
             options={levelFilterOptions(unlockedLevel)}
             value={level}
-            onChange={setLevel}
+            onChange={setPickedLevel}
           />
         )}
 

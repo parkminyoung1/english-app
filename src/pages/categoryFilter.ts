@@ -20,9 +20,14 @@ export const ALL_LEVELS: LevelFilter = 'all';
 export function levelFilterOptions(unlockedLevel: number): { value: LevelFilter; label: string }[] {
   const levels = Array.from({ length: unlockedLevel }, (_, index) => index + 1);
   return [
-    { value: ALL_LEVELS, label: '전체' },
+    { value: ALL_LEVELS, label: '전체 레벨' },
     ...levels.map((level) => ({ value: String(level), label: `레벨 ${level}` })),
   ];
+}
+
+/** 따로 고르지 않았을 때는 열려 있는 가장 높은 레벨을 본다 */
+export function defaultLevelFilter(unlockedLevel: number): LevelFilter {
+  return String(unlockedLevel);
 }
 
 export function matchesLevel(card: Card, filter: LevelFilter): boolean {
