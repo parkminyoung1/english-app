@@ -1,6 +1,7 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { useAppData } from '@/context/AppDataContext';
+import { ExamPage } from '@/pages/ExamPage';
 import { HomePage } from '@/pages/HomePage';
 import { MissionsPage } from '@/pages/MissionsPage';
 import { QuizPage } from '@/pages/QuizPage';
@@ -27,6 +28,7 @@ export function App() {
               <Route path="/missions" element={<MissionsPage />} />
               <Route path="/unknown" element={<UnknownPage />} />
               <Route path="/quiz" element={<QuizPage />} />
+              <Route path="/exam" element={<ExamPage />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

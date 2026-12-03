@@ -7,7 +7,11 @@ import { getLevelStatus } from '@/lib/level';
 export function useLevel() {
   const { progress, settings } = useAppData();
   return useMemo(
-    () => getLevelStatus(ALL_CARDS, progress, settings.unlockAllLevels),
-    [progress, settings.unlockAllLevels],
+    () =>
+      getLevelStatus(ALL_CARDS, progress, {
+        openedLevel: settings.openedLevel,
+        unlockAll: settings.unlockAllLevels,
+      }),
+    [progress, settings.openedLevel, settings.unlockAllLevels],
   );
 }

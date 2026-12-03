@@ -1,8 +1,8 @@
-import { DEFAULT_SETTINGS } from '@/types';
 import type { DailyRecord, Settings } from '@/types';
 import type { Snapshot } from './db';
 import { normalizeProgress } from './progress';
 import type { StoredProgress } from './progress';
+import { normalizeSettings } from './settings';
 
 const APP_ID = 'english-app';
 const BACKUP_VERSION = 1;
@@ -60,7 +60,12 @@ function isSettings(value: unknown): value is Settings {
     (value.soundEnabled === undefined || typeof value.soundEnabled === 'boolean') &&
     (value.completedMissions === undefined ||
       (Array.isArray(value.completedMissions) &&
-        value.completedMissions.every((id) => typeof id === 'string')))
+        value.completedMissions.every((id) => typeof id === 'string'))) &&
+    // 승급 시험이 생기기 전에 만든 백업에는 열린 레벨이 없다
+    (value.openedLevel === undefined ||
+      (typeof value.openedLevel === 'number' &&
+        Number.isInteger(value.openedLevel) &&
+        value.openedLevel >= 1))
   );
 }
 
@@ -96,11 +101,8 @@ export function parseBackup(text: string): Snapshot {
   if (!isSettings(settings)) {
     throw new Error('설정 값이 올바르지 않습니다.');
   }
-  return {
-    progress: progress.map(normalizeProgress),
-    daily,
-    settings: { ...DEFAULT_SETTINGS, ...settings },
-  };
+  const normalized = progress.map(normalizeProgress);
+  return { progress: normalized, daily, settings: normalizeSettings(settings, normalized) };
 }
 
 /** 브라우저에서 JSON 파일로 내려받기 */

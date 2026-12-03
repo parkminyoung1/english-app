@@ -44,7 +44,8 @@ interface SyncProviderProps {
 }
 
 export function SyncProvider({ children }: SyncProviderProps) {
-  const { ready, progress, daily, exportSnapshot, importSnapshot } = useAppData();
+  const { ready, progress, daily, settings, exportSnapshot, importSnapshot } = useAppData();
+  const { openedLevel } = settings;
   const [user, setUser] = useState<SignedInUser | null>(null);
   const [authReady, setAuthReady] = useState(supabase === null);
   const [status, setStatus] = useState<SyncStatus>(SYNC_STATUS.IDLE);
@@ -91,7 +92,12 @@ export function SyncProvider({ children }: SyncProviderProps) {
       await pushRemote(supabase, userId, result.toPush);
 
       // 서버와 주고받는 사이에 사용자가 답한 카드가 있으면 그 답을 잃지 않게 한 번 더 합친다
-      const final = otherAccount ? result : mergeSnapshots(snapshotRef.current(), result.merged);
+      const final = otherAccount
+        ? result
+        : mergeSnapshots(snapshotRef.current(), {
+            ...result.merged,
+            openedLevel: result.merged.settings.openedLevel,
+          });
       if (final.localChanged) {
         applyingRef.current = true;
         await importSnapshot(final.merged);
@@ -108,7 +114,7 @@ export function SyncProvider({ children }: SyncProviderProps) {
     }
   }, [userId, importSnapshot]);
 
-  // 로그인 직후, 앱을 열었을 때, 진도가 바뀌었을 때 잠시 뒤 동기화한다
+  // 로그인 직후, 앱을 열었을 때, 진도나 열린 레벨이 바뀌었을 때 잠시 뒤 동기화한다
   useEffect(() => {
     if (!ready || userId === null) return;
     if (applyingRef.current) {
@@ -117,7 +123,7 @@ export function SyncProvider({ children }: SyncProviderProps) {
     }
     const timer = window.setTimeout(() => void syncNow(), SYNC_DELAY_MS);
     return () => window.clearTimeout(timer);
-  }, [ready, userId, progress, daily, syncNow]);
+  }, [ready, userId, progress, daily, openedLevel, syncNow]);
 
   // 인터넷이 다시 연결되면 밀린 진도를 올린다
   useEffect(() => {

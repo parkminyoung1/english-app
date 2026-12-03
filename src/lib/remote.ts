@@ -1,10 +1,12 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { DEFAULT_SETTINGS } from '@/types';
 import type { CardProgress, DailyRecord } from '@/types';
-import type { RemoteData } from './sync';
+import type { PushData, RemoteData } from './sync';
 
 const TABLE = {
   PROGRESS: 'card_progress',
   DAILY: 'daily_record',
+  STATE: 'user_state',
 } as const;
 
 /** 한 번에 읽고 쓰는 행 수 (Supabase 기본 조회 한도 1000행 이내) */
@@ -68,12 +70,24 @@ async function fetchAll<Row>(
   }
 }
 
+/** 계정에 저장된 열린 레벨. 아직 저장한 적이 없으면 1 */
+async function fetchOpenedLevel(client: SupabaseClient): Promise<number> {
+  const { data, error } = await client
+    .from(TABLE.STATE)
+    .select('opened_level')
+    .maybeSingle()
+    .overrideTypes<{ opened_level: number } | null, { merge: false }>();
+  if (error) throw error;
+  return data?.opened_level ?? DEFAULT_SETTINGS.openedLevel;
+}
+
 export async function fetchRemote(client: SupabaseClient): Promise<RemoteData> {
-  const [progressRows, dailyRows] = await Promise.all([
+  const [progressRows, dailyRows, openedLevel] = await Promise.all([
     fetchAll<ProgressRow>(client, TABLE.PROGRESS, PROGRESS_COLUMNS, 'card_id'),
     fetchAll<DailyRow>(client, TABLE.DAILY, DAILY_COLUMNS, 'study_date'),
+    fetchOpenedLevel(client),
   ]);
-  return { progress: progressRows.map(toProgress), daily: dailyRows.map(toDaily) };
+  return { progress: progressRows.map(toProgress), daily: dailyRows.map(toDaily), openedLevel };
 }
 
 function chunk<T>(items: T[]): T[][] {
@@ -88,7 +102,7 @@ function chunk<T>(items: T[]): T[][] {
 export async function pushRemote(
   client: SupabaseClient,
   userId: string,
-  data: RemoteData,
+  data: PushData,
 ): Promise<void> {
   const updatedAt = new Date().toISOString();
 
@@ -121,6 +135,16 @@ export async function pushRemote(
     const { error } = await client
       .from(TABLE.DAILY)
       .upsert(rows, { onConflict: 'user_id,study_date' });
+    if (error) throw error;
+  }
+
+  if (data.openedLevel !== null) {
+    const { error } = await client
+      .from(TABLE.STATE)
+      .upsert(
+        { user_id: userId, opened_level: data.openedLevel, updated_at: updatedAt },
+        { onConflict: 'user_id' },
+      );
     if (error) throw error;
   }
 }

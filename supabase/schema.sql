@@ -27,9 +27,17 @@ create table if not exists public.daily_record (
   primary key (user_id, study_date)
 );
 
+-- 계정별 상태 (승급 시험으로 열어 둔 가장 높은 레벨)
+create table if not exists public.user_state (
+  user_id      uuid        primary key default auth.uid() references auth.users (id) on delete cascade,
+  opened_level integer     not null default 1 check (opened_level between 1 and 100),
+  updated_at   timestamptz not null default now()
+);
+
 -- 행 단위 보안: 로그인한 본인의 행만 읽고 쓸 수 있다
 alter table public.card_progress enable row level security;
 alter table public.daily_record  enable row level security;
+alter table public.user_state    enable row level security;
 
 drop policy if exists "own card_progress" on public.card_progress;
 create policy "own card_progress" on public.card_progress
@@ -43,6 +51,13 @@ create policy "own daily_record" on public.daily_record
   using ((select auth.uid()) = user_id)
   with check ((select auth.uid()) = user_id);
 
+drop policy if exists "own user_state" on public.user_state;
+create policy "own user_state" on public.user_state
+  for all to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
 -- 로그인하지 않은 접근은 모두 막는다
 revoke all on public.card_progress from anon;
 revoke all on public.daily_record  from anon;
+revoke all on public.user_state    from anon;

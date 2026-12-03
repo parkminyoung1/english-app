@@ -5,13 +5,22 @@ import type { Snapshot } from './db';
 export interface RemoteData {
   progress: CardProgress[];
   daily: DailyRecord[];
+  /** 승급 시험으로 열어 둔 가장 높은 레벨 */
+  openedLevel: number;
+}
+
+/** 서버에 올릴 내용. 열린 레벨은 기기가 더 높을 때만 올린다 (아니면 null). */
+export interface PushData {
+  progress: CardProgress[];
+  daily: DailyRecord[];
+  openedLevel: number | null;
 }
 
 export interface MergeResult {
   /** 합친 결과 (기기에 저장할 내용) */
   merged: Snapshot;
   /** 서버보다 기기가 최신이라 서버에 올려야 하는 행 */
-  toPush: RemoteData;
+  toPush: PushData;
   /** 합친 결과가 기기 내용과 달라 기기에 다시 저장해야 하는지 */
   localChanged: boolean;
 }
@@ -34,6 +43,7 @@ function isSameProgress(a: CardProgress, b: CardProgress): boolean {
  * 기기와 서버의 진도를 합친다.
  * - 카드: 더 나중에 답한 쪽을 따른다.
  * - 날짜별 학습량: 큰 쪽을 따른다 (같은 날 두 기기에서 공부해도 더하지 않는다).
+ * - 열린 레벨: 높은 쪽을 따른다 (한 번 열린 레벨은 닫히지 않는다).
  */
 export function mergeSnapshots(local: Snapshot, remote: RemoteData): MergeResult {
   const remoteProgress = new Map(remote.progress.map((item) => [item.cardId, item]));
@@ -83,9 +93,17 @@ export function mergeSnapshots(local: Snapshot, remote: RemoteData): MergeResult
     }
   }
 
+  const mine = local.settings.openedLevel;
+  const openedLevel = Math.max(mine, remote.openedLevel);
+  if (openedLevel > mine) localChanged = true;
+
   return {
-    merged: { progress, daily, settings: local.settings },
-    toPush: { progress: pushProgress, daily: pushDaily },
+    merged: { progress, daily, settings: { ...local.settings, openedLevel } },
+    toPush: {
+      progress: pushProgress,
+      daily: pushDaily,
+      openedLevel: mine > remote.openedLevel ? mine : null,
+    },
     localChanged,
   };
 }
@@ -93,8 +111,12 @@ export function mergeSnapshots(local: Snapshot, remote: RemoteData): MergeResult
 /** 다른 계정으로 로그인했을 때: 기기 진도를 섞지 않고 서버 내용으로 바꾼다 (설정은 유지) */
 export function replaceWithRemote(local: Snapshot, remote: RemoteData): MergeResult {
   return {
-    merged: { progress: remote.progress, daily: remote.daily, settings: local.settings },
-    toPush: { progress: [], daily: [] },
+    merged: {
+      progress: remote.progress,
+      daily: remote.daily,
+      settings: { ...local.settings, openedLevel: remote.openedLevel },
+    },
+    toPush: { progress: [], daily: [], openedLevel: null },
     localChanged: true,
   };
 }

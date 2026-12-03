@@ -6,7 +6,13 @@ import { isMeaningMatch, suggestGrade } from './answer';
 import { parseBackup, serializeBackup } from './backup';
 import { buildCheckQuestions } from './checkup';
 import { DAY_STATE, addDays, bestStreak, buildCalendar, calcStreak } from './date';
-import { getLevelStatus } from './level';
+import {
+  EXAM_SIZE,
+  examPassCount,
+  getLevelStatus,
+  isExamPassed,
+  levelByMastery,
+} from './level';
 import { buildMissionQuestions, buildMissions } from './mission';
 import { normalizeProgress } from './progress';
 import { buildChoiceQuestion, buildOrderQuestion, isOrderCorrect } from './quiz';
@@ -161,32 +167,39 @@ describe('학습 순서', () => {
 
 describe('레벨', () => {
   const level1 = ALL_CARDS.filter((card) => card.level === 1);
+  const closed = { openedLevel: 1, unlockAll: false };
   const masterFirst = (count: number): Record<string, CardProgress> =>
     Object.fromEntries(
-      level1.slice(0, count).map((card) => {
-        const once = review(card.id, undefined, GRADE.GOOD, TODAY);
-        return [card.id, review(card.id, once, GRADE.GOOD, TODAY)];
-      }),
+      level1.slice(0, count).map((card) => [card.id, review(card.id, undefined, GRADE.GOOD, TODAY)]),
+    );
+  const masterLevels = (levels: number[]): CardProgress[] =>
+    ALL_CARDS.filter((card) => levels.includes(card.level)).map((card) =>
+      review(card.id, undefined, GRADE.GOOD, TODAY),
     );
 
   it('처음에는 레벨 1만 열려 있다', () => {
-    const status = getLevelStatus(ALL_CARDS, {}, false);
-    expect(status).toMatchObject({ unlockedLevel: 1, maxLevel: 4, mastered: 0, required: 128 });
+    const status = getLevelStatus(ALL_CARDS, {}, closed);
+    expect(status).toMatchObject({
+      unlockedLevel: 1,
+      maxLevel: 4,
+      mastered: 0,
+      required: 128,
+      examReady: false,
+    });
     expect(status.cards).toHaveLength(160);
   });
 
-  it('레벨 1의 80%를 익혀야 레벨 2가 열린다', () => {
-    expect(getLevelStatus(ALL_CARDS, masterFirst(127), false).unlockedLevel).toBe(1);
-    const opened = getLevelStatus(ALL_CARDS, masterFirst(128), false);
-    expect(opened.unlockedLevel).toBe(2);
-    expect(opened.cards).toHaveLength(320);
+  it('레벨 1의 80%를 익히면 승급 시험을 볼 수 있지만, 레벨은 시험을 통과해야 열린다', () => {
+    expect(getLevelStatus(ALL_CARDS, masterFirst(127), closed).examReady).toBe(false);
+    const ready = getLevelStatus(ALL_CARDS, masterFirst(128), closed);
+    expect(ready).toMatchObject({ unlockedLevel: 1, examReady: true });
+    expect(ready.cards).toHaveLength(160);
   });
 
-  it('알아요로 한 번만 답해도 익힌 카드가 된다', () => {
-    const progress = Object.fromEntries(
-      level1.map((card) => [card.id, review(card.id, undefined, GRADE.GOOD, TODAY)]),
-    );
-    expect(getLevelStatus(ALL_CARDS, progress, false).unlockedLevel).toBe(2);
+  it('한 번 열린 레벨은 익힌 카드가 줄어도 닫히지 않는다', () => {
+    const status = getLevelStatus(ALL_CARDS, {}, { openedLevel: 2, unlockAll: false });
+    expect(status).toMatchObject({ unlockedLevel: 2, mastered: 0, examReady: false });
+    expect(status.cards).toHaveLength(320);
   });
 
   it('헷갈려요나 몰라요로 답한 카드는 익힌 카드가 아니다', () => {
@@ -194,7 +207,7 @@ describe('레벨', () => {
       const progress = Object.fromEntries(
         level1.map((card) => [card.id, review(card.id, undefined, grade, TODAY)]),
       );
-      expect(getLevelStatus(ALL_CARDS, progress, false)).toMatchObject({ unlockedLevel: 1, mastered: 0 });
+      expect(getLevelStatus(ALL_CARDS, progress, closed)).toMatchObject({ mastered: 0, examReady: false });
     }
   });
 
@@ -206,24 +219,33 @@ describe('레벨', () => {
     expect(review(first.id, known, GRADE.HARD, TODAY).mastered).toBe(false);
   });
 
-  it('설정에서 미리 열 수 있다', () => {
-    const status = getLevelStatus(ALL_CARDS, {}, true);
+  it('설정에서 미리 열 수 있고, 마지막 레벨에는 승급 시험이 없다', () => {
+    const status = getLevelStatus(ALL_CARDS, {}, { openedLevel: 1, unlockAll: true });
     expect(status.unlockedLevel).toBe(4);
     expect(status.cards).toHaveLength(640);
+    const last = Object.fromEntries(masterLevels([4]).map((item) => [item.cardId, item]));
+    expect(getLevelStatus(ALL_CARDS, last, { openedLevel: 4, unlockAll: false }).examReady).toBe(false);
   });
 
-  it('레벨을 하나씩 차례로 연다', () => {
-    const masterLevels = (levels: number[]): Record<string, CardProgress> =>
-      Object.fromEntries(
-        ALL_CARDS.filter((card) => levels.includes(card.level)).map((card) => {
-          const once = review(card.id, undefined, GRADE.GOOD, TODAY);
-          return [card.id, review(card.id, once, GRADE.GOOD, TODAY)];
-        }),
-      );
-    expect(getLevelStatus(ALL_CARDS, masterLevels([1, 2]), false).unlockedLevel).toBe(3);
-    expect(getLevelStatus(ALL_CARDS, masterLevels([1, 2, 3]), false).unlockedLevel).toBe(4);
+  it('승급 시험은 20문제 중 16문제 이상 맞히면 통과한다', () => {
+    expect(examPassCount(EXAM_SIZE)).toBe(16);
+    expect(isExamPassed(16, 20)).toBe(true);
+    expect(isExamPassed(15, 20)).toBe(false);
+    expect(isExamPassed(0, 0)).toBe(false);
+  });
+
+  it('승급 시험이 생기기 전에 열려 있던 레벨은 그대로 이어받는다', () => {
+    expect(levelByMastery(ALL_CARDS, [])).toBe(1);
+    expect(levelByMastery(ALL_CARDS, masterLevels([1, 2]))).toBe(3);
+    expect(levelByMastery(ALL_CARDS, masterLevels([1, 2, 3]))).toBe(4);
     // 레벨 1을 건너뛰고 위 레벨만 익혀서는 열리지 않는다
-    expect(getLevelStatus(ALL_CARDS, masterLevels([2, 3]), false).unlockedLevel).toBe(1);
+    expect(levelByMastery(ALL_CARDS, masterLevels([2, 3]))).toBe(1);
+
+    const old = JSON.parse(
+      serializeBackup({ progress: masterLevels([1]), daily: [], settings: DEFAULT_SETTINGS }),
+    );
+    delete old.settings.openedLevel;
+    expect(parseBackup(JSON.stringify(old)).settings.openedLevel).toBe(2);
   });
 });
 
@@ -298,6 +320,7 @@ describe('동기화', () => {
     const remote = {
       progress: [card('a', '2026-12-01'), card('b', '2026-12-01'), card('d', '2026-12-01')],
       daily: [],
+      openedLevel: 1,
     };
     const result = mergeSnapshots(local, remote);
     const byId = Object.fromEntries(result.merged.progress.map((item) => [item.cardId, item]));
@@ -314,7 +337,7 @@ describe('동기화', () => {
     // 기기에서 아침에 알아요로 답했고, 다른 기기에서 저녁에 틀려서 익힌 카드에서 빠졌다
     const remoteLater = { ...card('a', TODAY, '20:00:00'), mastered: false, repetitions: 0 };
     const local = { progress: [card('a', TODAY, '08:00:00')], daily: [], settings };
-    const result = mergeSnapshots(local, { progress: [remoteLater], daily: [] });
+    const result = mergeSnapshots(local, { progress: [remoteLater], daily: [], openedLevel: 1 });
     expect(result.merged.progress[0].mastered).toBe(false);
     expect(result.toPush.progress).toHaveLength(0);
 
@@ -322,6 +345,7 @@ describe('동기화', () => {
     const pushed = mergeSnapshots({ progress: [remoteLater], daily: [], settings }, {
       progress: [card('a', TODAY, '08:00:00')],
       daily: [],
+      openedLevel: 1,
     });
     expect(pushed.toPush.progress).toHaveLength(1);
   });
@@ -329,7 +353,7 @@ describe('동기화', () => {
   it('서버가 돌려주는 시각 표기(+00:00)가 달라도 같은 시각으로 본다', () => {
     const local = { progress: [card('a', TODAY)], daily: [], settings };
     const remote = { ...card('a', TODAY), updatedAt: `${TODAY}T09:00:00+00:00` };
-    const result = mergeSnapshots(local, { progress: [remote], daily: [] });
+    const result = mergeSnapshots(local, { progress: [remote], daily: [], openedLevel: 1 });
     expect(result.localChanged).toBe(false);
     expect(result.toPush.progress).toHaveLength(0);
   });
@@ -350,6 +374,7 @@ describe('동기화', () => {
         { date: '2026-12-02', count: 8 },
         { date: '2026-11-30', count: 4 },
       ],
+      openedLevel: 1,
     };
     const result = mergeSnapshots(local, remote);
     const counts = Object.fromEntries(result.merged.daily.map((item) => [item.date, item.count]));
@@ -360,20 +385,36 @@ describe('동기화', () => {
 
   it('양쪽이 같으면 올릴 것도 바꿀 것도 없다', () => {
     const data = { progress: [card('a', TODAY)], daily: [{ date: TODAY, count: 1 }] };
-    const result = mergeSnapshots({ ...data, settings }, data);
+    const result = mergeSnapshots({ ...data, settings }, { ...data, openedLevel: 1 });
     expect(result.localChanged).toBe(false);
-    expect(result.toPush).toEqual({ progress: [], daily: [] });
+    expect(result.toPush).toEqual({ progress: [], daily: [], openedLevel: null });
+  });
+
+  it('열린 레벨은 높은 쪽을 따른다', () => {
+    const empty = { progress: [], daily: [] };
+    // 다른 기기에서 시험을 통과했으면 이 기기에도 열린다
+    const pulled = mergeSnapshots({ ...empty, settings }, { ...empty, openedLevel: 3 });
+    expect(pulled.merged.settings.openedLevel).toBe(3);
+    expect(pulled.localChanged).toBe(true);
+    expect(pulled.toPush.openedLevel).toBeNull();
+
+    // 이 기기에서 통과했으면 서버에 올린다
+    const mine = { ...settings, openedLevel: 2 };
+    const pushed = mergeSnapshots({ ...empty, settings: mine }, { ...empty, openedLevel: 1 });
+    expect(pushed.merged.settings.openedLevel).toBe(2);
+    expect(pushed.localChanged).toBe(false);
+    expect(pushed.toPush.openedLevel).toBe(2);
   });
 
   it('다른 계정이면 기기 진도를 섞지 않고 서버 내용으로 바꾼다', () => {
     const local = { progress: [card('a', TODAY)], daily: [{ date: TODAY, count: 9 }], settings };
-    const remote = { progress: [card('b', '2026-12-01')], daily: [] };
+    const remote = { progress: [card('b', '2026-12-01')], daily: [], openedLevel: 3 };
     const result = replaceWithRemote(local, remote);
 
     expect(result.merged.progress.map((item) => item.cardId)).toEqual(['b']);
     expect(result.merged.daily).toEqual([]);
-    expect(result.merged.settings).toBe(settings);
-    expect(result.toPush).toEqual({ progress: [], daily: [] });
+    expect(result.merged.settings).toEqual({ ...settings, openedLevel: 3 });
+    expect(result.toPush).toEqual({ progress: [], daily: [], openedLevel: null });
   });
 });
 

@@ -1,8 +1,8 @@
 import { openDB } from 'idb';
 import type { DBSchema, IDBPDatabase } from 'idb';
-import { DEFAULT_SETTINGS } from '@/types';
 import type { CardProgress, DailyRecord, Settings } from '@/types';
 import { normalizeProgress } from './progress';
+import { normalizeSettings } from './settings';
 
 const DB_NAME = 'english-app';
 const DB_VERSION = 1;
@@ -11,7 +11,8 @@ const SETTINGS_KEY = 'settings';
 interface AppDB extends DBSchema {
   progress: { key: string; value: CardProgress };
   daily: { key: string; value: DailyRecord };
-  settings: { key: string; value: Settings };
+  /** 예전 버전이 저장한 설정에는 나중에 생긴 값이 없을 수 있다 */
+  settings: { key: string; value: Partial<Settings> };
 }
 
 export interface Snapshot {
@@ -40,12 +41,14 @@ export async function loadSnapshot(): Promise<Snapshot> {
     db.getAll('daily'),
     db.get('settings', SETTINGS_KEY),
   ]);
-  return {
-    // 예전 버전이 저장한 진도에는 익힌 카드 표시와 답한 시각이 없다
-    progress: progress.map(normalizeProgress),
-    daily,
-    settings: { ...DEFAULT_SETTINGS, ...settings },
-  };
+  // 예전 버전이 저장한 진도에는 익힌 카드 표시와 답한 시각이 없다
+  const normalized = progress.map(normalizeProgress);
+  const filled = normalizeSettings(settings, normalized);
+  if (settings !== undefined && settings.openedLevel === undefined) {
+    // 예전 규칙으로 열려 있던 레벨을 한 번 저장해 두면, 나중에 익힌 카드가 줄어도 닫히지 않는다
+    await db.put('settings', filled, SETTINGS_KEY);
+  }
+  return { progress: normalized, daily, settings: filled };
 }
 
 /** 복습 결과 저장. countDate를 주면 그날 학습량도 같은 트랜잭션에서 1 올린다. */

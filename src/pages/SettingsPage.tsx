@@ -77,8 +77,8 @@ export function SettingsPage() {
       <section className="panel" aria-labelledby="level-setting">
         <h2 id="level-setting">레벨</h2>
         <p className="muted">
-          지금 레벨 카드의 80%를 익히면(‘알아요’로 답한 카드) 다음 레벨이 저절로 열려요. 레벨은 4까지
-          있어요.
+          지금 레벨 카드의 80%를 익히면(‘알아요’로 답한 카드) 승급 시험을 볼 수 있어요. 시험을
+          통과하면 다음 레벨이 열리고, 한 번 열린 레벨은 다시 닫히지 않아요. 레벨은 4까지 있어요.
         </p>
         <label htmlFor="unlock-all" className="check-label">
           <input
@@ -87,7 +87,7 @@ export function SettingsPage() {
             checked={settings.unlockAllLevels}
             onChange={(event) => void updateSettings({ unlockAllLevels: event.target.checked })}
           />
-          기다리지 않고 모든 레벨 열기
+          시험 없이 모든 레벨 열기
         </label>
       </section>
 

@@ -66,6 +66,8 @@ export interface Settings {
   speechRate: number;
   /** 조건을 채우지 않아도 모든 레벨을 열어 둔다 */
   unlockAllLevels: boolean;
+  /** 승급 시험을 통과해서 열어 둔 가장 높은 레벨 (1부터). 한 번 열리면 다시 닫히지 않는다. */
+  openedLevel: number;
   /** 정답·오답·완료 효과음 */
   soundEnabled: boolean;
   /** 도장을 받은 상황 미션 id */
@@ -76,6 +78,7 @@ export const DEFAULT_SETTINGS: Settings = {
   dailyGoal: 10,
   speechRate: 0.8,
   unlockAllLevels: false,
+  openedLevel: 1,
   soundEnabled: true,
   completedMissions: [],
 };
