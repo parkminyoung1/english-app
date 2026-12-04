@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { CardTip } from '@/components/common/CardTip';
 import { SpeakButton } from '@/components/common/SpeakButton';
 import { useSound } from '@/hooks/useSound';
 import { useSpeech } from '@/hooks/useSpeech';
@@ -74,6 +75,7 @@ export function ChoiceQuiz({ question, listening, onDone }: ChoiceQuizProps) {
           <p>
             <span lang="en">{target.en}</span> = {target.ko}
           </p>
+          {!correct && <CardTip tip={target.tip} />}
           <button type="button" className="btn btn-primary btn-block" onClick={() => onDone(correct)}>
             다음
           </button>

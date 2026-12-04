@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CardTip } from '@/components/common/CardTip';
 import { SpeakButton } from '@/components/common/SpeakButton';
 import { useSound } from '@/hooks/useSound';
 import { isOrderCorrect } from '@/lib/quiz';
@@ -67,6 +68,7 @@ export function WordOrderQuiz({ question, onDone }: WordOrderQuizProps) {
           </p>
           <p lang="en">{target.en}</p>
           <SpeakButton text={target.en} />
+          {!correct && <CardTip tip={target.tip} />}
           <button type="button" className="btn btn-primary btn-block" onClick={() => onDone(correct)}>
             다음
           </button>

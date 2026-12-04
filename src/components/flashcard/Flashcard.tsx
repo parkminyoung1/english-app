@@ -1,4 +1,5 @@
 import type { FormEvent } from 'react';
+import { CardTip } from '@/components/common/CardTip';
 import { SpeakButton } from '@/components/common/SpeakButton';
 import { isMeaningMatch } from '@/lib/answer';
 import { CATEGORY_LABEL, SITUATION_LABEL } from '@/types';
@@ -51,12 +52,7 @@ export function Flashcard({ card, flipped, answer, onAnswerChange, onFlip }: Fla
               <SpeakButton text={card.example} label="예문 듣기" />
             </div>
           )}
-          {card.tip && (
-            <aside className="card-tip" aria-label="원어민 팁">
-              <p className="card-tip-title">원어민 팁</p>
-              <p>{card.tip}</p>
-            </aside>
-          )}
+          <CardTip tip={card.tip} />
         </div>
       ) : (
         <form className="answer-form" onSubmit={handleSubmit}>
