@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Icon } from '@/components/common/Icon';
+import { useRecorder } from '@/hooks/useRecorder';
 import { useSpeech } from '@/hooks/useSpeech';
-import { useSpeechRecognition } from '@/hooks/useSpeechRecognition';
 import { useTalk } from '@/hooks/useTalk';
 import { TALK_ROLE } from '@/lib/talk';
-import type { TalkScenarioId } from '@/lib/talk';
+import type { TalkSaid, TalkScenarioId } from '@/lib/talk';
 import { TalkInput } from './TalkInput';
 import { TalkLog } from './TalkLog';
 import { TUTOR_MOOD, Tutor } from './Tutor';
@@ -20,11 +20,11 @@ export function TalkSession({ scenarioId, level }: TalkSessionProps) {
   const { turns, pending, error, send } = useTalk(scenarioId, level);
   const { speak, cancel, speaking } = useSpeech();
 
-  const handleSend = async (text: string) => {
-    const reply = await send(text);
+  const handleSend = async (said: TalkSaid) => {
+    const reply = await send(said);
     if (reply !== null) speak(reply);
   };
-  const recognition = useSpeechRecognition((text) => void handleSend(text));
+  const recorder = useRecorder((audio) => void handleSend({ audio }));
 
   const lastTurn = turns.findLast((turn) => turn.role === TALK_ROLE.ASSISTANT);
   const lastSaid = lastTurn?.text ?? '';
@@ -40,17 +40,17 @@ export function TalkSession({ scenarioId, level }: TalkSessionProps) {
   }, []);
 
   const handleMicToggle = () => {
-    if (recognition.listening) {
-      recognition.finish();
+    if (recorder.recording) {
+      recorder.finish();
       return;
     }
-    // Emma의 목소리를 마이크가 다시 받아 적지 않도록 먼저 멈춘다
+    // Emma의 목소리가 녹음에 섞이지 않도록 먼저 멈춘다
     cancel();
-    recognition.start();
+    void recorder.start();
   };
 
   let mood: TutorMood = TUTOR_MOOD.IDLE;
-  if (recognition.listening) mood = TUTOR_MOOD.LISTENING;
+  if (recorder.recording) mood = TUTOR_MOOD.LISTENING;
   else if (pending) mood = TUTOR_MOOD.THINKING;
   else if (speaking) mood = TUTOR_MOOD.SPEAKING;
 
@@ -79,19 +79,18 @@ export function TalkSession({ scenarioId, level }: TalkSessionProps) {
         </div>
       </section>
 
-      {(error ?? recognition.error) && (
+      {(error ?? recorder.error) && (
         <p className="banner" role="alert">
-          ⚠ {error ?? recognition.error}
+          ⚠ {error ?? recorder.error}
         </p>
       )}
 
       <TalkInput
-        micSupported={recognition.supported}
-        listening={recognition.listening}
-        interim={recognition.interim}
+        micSupported={recorder.supported}
+        listening={recorder.recording}
         busy={pending}
         onMicToggle={handleMicToggle}
-        onSend={(text) => void handleSend(text)}
+        onSend={(text) => void handleSend({ text })}
       />
 
       <TalkLog turns={turns} />

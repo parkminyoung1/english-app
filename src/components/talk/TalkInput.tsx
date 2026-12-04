@@ -2,24 +2,23 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Icon } from '@/components/common/Icon';
 import { MAX_TALK_INPUT } from '@/lib/talk';
+import { MAX_RECORD_SECONDS } from '@/lib/wav';
 
 interface TalkInputProps {
-  /** 음성 인식을 쓸 수 있는 브라우저인지 */
+  /** 녹음할 수 있는 브라우저인지 */
   micSupported: boolean;
+  /** 녹음하는 중 */
   listening: boolean;
-  /** 듣는 중에 받아 적고 있는 말 */
-  interim: string;
   /** AI의 답을 기다리는 중 */
   busy: boolean;
   onMicToggle: () => void;
   onSend: (text: string) => void;
 }
 
-/** 말하기(마이크)와 글로 쓰기. 음성 인식이 안 되는 브라우저에서는 글로 연습한다. */
+/** 말하기(마이크)와 글로 쓰기. 녹음이 안 되는 브라우저에서는 글로 연습한다. */
 export function TalkInput({
   micSupported,
   listening,
-  interim,
   busy,
   onMicToggle,
   onSend,
@@ -47,13 +46,12 @@ export function TalkInput({
         </button>
       ) : (
         <p className="hint">
-          이 브라우저는 음성 인식을 지원하지 않아요. 아래에 글로 써서 연습할 수 있어요. (크롬에서는
-          말로 할 수 있어요.)
+          이 브라우저에서는 녹음할 수 없어요. 아래에 글로 써서 연습할 수 있어요.
         </p>
       )}
       {listening && (
-        <p className="talk-interim" lang="en" aria-live="polite">
-          {interim === '' ? '…' : interim}
+        <p className="talk-interim" aria-live="polite">
+          듣고 있어요. 다 말하면 버튼을 눌러 주세요. (최대 {MAX_RECORD_SECONDS}초)
         </p>
       )}
 

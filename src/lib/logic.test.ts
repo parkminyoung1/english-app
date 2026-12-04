@@ -26,6 +26,15 @@ import { normalizeProgress } from './progress';
 import { buildChoiceQuestion, buildOrderQuestion, isOrderCorrect } from './quiz';
 import { GRADE, review } from './sm2';
 import { mergeSnapshots, replaceWithRemote } from './sync';
+import {
+  MAX_RECORD_SECONDS,
+  WAV_SAMPLE_RATE,
+  bytesToBase64,
+  downsample,
+  encodeWav,
+  mixToMono,
+  toWavBase64,
+} from './wav';
 import { buildStudyQueue, listUnknown } from './study';
 
 const TODAY = '2026-12-02';
@@ -571,6 +580,7 @@ describe('AI 회화', () => {
   it('AI 답에서 대답과 교정을 꺼낸다', () => {
     const text = '{"reply": "Nice! Where do you work?", "replyKo": "좋아요! 어디서 일하세요?", "correction": "I work at a bank.", "note": "work 뒤에 at을 써요."}';
     expect(parseTalkReply(text, 'I work bank')).toEqual({
+      heard: '',
       reply: 'Nice! Where do you work?',
       replyKo: '좋아요! 어디서 일하세요?',
       correction: 'I work at a bank.',
@@ -580,17 +590,40 @@ describe('AI 회화', () => {
 
   it('JSON 앞뒤에 다른 글이 붙어 와도 읽는다', () => {
     const text = 'Here you go: {"reply": "Hello!", "correction": "", "note": ""} Thanks.';
-    expect(parseTalkReply(text)).toEqual({ reply: 'Hello!', replyKo: '', correction: '', note: '' });
+    expect(parseTalkReply(text)).toEqual({
+      heard: '',
+      reply: 'Hello!',
+      replyKo: '',
+      correction: '',
+      note: '',
+    });
   });
 
   it('대소문자와 문장부호만 다른 교정은 교정으로 치지 않는다', () => {
     const text = '{"reply": "Great.", "correction": "I am fine, thank you.", "note": "쉼표를 넣어요."}';
     expect(parseTalkReply(text, 'i am fine thank you')).toEqual({
+      heard: '',
       reply: 'Great.',
       replyKo: '',
       correction: '',
       note: '',
     });
+  });
+
+  it('녹음으로 말하면 AI가 받아 적은 말을 꺼내고, 그 말과 같은 교정은 버린다', () => {
+    const fixed = '{"heard": "I go school yesterday", "reply": "Oh, nice.", "correction": "I went to school yesterday.", "note": "과거는 went를 써요."}';
+    expect(parseTalkReply(fixed)).toMatchObject({
+      heard: 'I go school yesterday',
+      correction: 'I went to school yesterday.',
+    });
+
+    const same = '{"heard": "i am fine thank you", "reply": "Great.", "correction": "I am fine, thank you.", "note": "x"}';
+    expect(parseTalkReply(same)).toMatchObject({ heard: 'i am fine thank you', correction: '' });
+  });
+
+  it('글로 말했으면 AI가 적어 보낸 heard는 쓰지 않는다', () => {
+    const text = '{"heard": "something else", "reply": "Hi."}';
+    expect(parseTalkReply(text, 'hello')?.heard).toBe('');
   });
 
   it('대답이 없거나 JSON이 아니면 null', () => {
@@ -620,5 +653,48 @@ describe('AI 회화', () => {
     expect(defaultTalkLevel(2)).toBe(2);
     expect(defaultTalkLevel(0)).toBe(1);
     expect(defaultTalkLevel(9)).toBe(4);
+  });
+});
+
+describe('녹음 변환', () => {
+  it('여러 채널을 한 채널로 합친다', () => {
+    const mono = mixToMono([new Float32Array([1, 0]), new Float32Array([0, 0.5])]);
+    expect(Array.from(mono)).toEqual([0.5, 0.25]);
+  });
+
+  it('샘플 수를 구간 평균으로 줄인다', () => {
+    const samples = new Float32Array([0, 1, 0.5, 0.5, -1, -1]);
+    expect(Array.from(downsample(samples, 48000, 16000))).toEqual([0.5, -0.5]);
+    expect(downsample(samples, 8000, 16000)).toBe(samples);
+  });
+
+  it('WAV 머리말과 16비트 소리를 쓴다', () => {
+    const wav = encodeWav(new Float32Array([0, 1, -1, 2]), WAV_SAMPLE_RATE);
+    const view = new DataView(wav.buffer);
+    expect(String.fromCharCode(...wav.subarray(0, 4))).toBe('RIFF');
+    expect(String.fromCharCode(...wav.subarray(8, 12))).toBe('WAVE');
+    expect(wav).toHaveLength(44 + 8);
+    expect(view.getUint32(24, true)).toBe(WAV_SAMPLE_RATE);
+    expect(view.getUint32(40, true)).toBe(8);
+    expect(view.getInt16(46, true)).toBe(32767);
+    expect(view.getInt16(48, true)).toBe(-32767);
+    // 범위를 넘는 값은 최대 크기로 자른다
+    expect(view.getInt16(50, true)).toBe(32767);
+  });
+
+  it('바이트를 base64로 바꾼다', () => {
+    expect(bytesToBase64(new Uint8Array([72, 105, 33]))).toBe('SGkh');
+  });
+
+  it('아무 소리도 없으면 보내지 않고, 길면 정해진 길이까지만 보낸다', () => {
+    expect(toWavBase64([new Float32Array(16000)], 16000)).toBeNull();
+    expect(toWavBase64([], 16000)).toBeNull();
+
+    const long = new Float32Array(WAV_SAMPLE_RATE * (MAX_RECORD_SECONDS + 5)).fill(0.5);
+    const base64 = toWavBase64([long], WAV_SAMPLE_RATE);
+    const bytes = 44 + WAV_SAMPLE_RATE * MAX_RECORD_SECONDS * 2;
+    expect(base64).toHaveLength(Math.ceil(bytes / 3) * 4);
+    // 서버 기능이 받는 길이(MAX_AUDIO_LENGTH) 안에 들어와야 한다
+    expect(base64?.length).toBeLessThanOrEqual(900_000);
   });
 });

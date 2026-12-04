@@ -51,6 +51,8 @@ export interface TalkTurn {
 }
 
 export interface TalkReply {
+  /** 녹음으로 말했을 때 AI가 받아 적은 내 말. 글로 말했거나 못 알아들었으면 빈 문자열 */
+  heard: string;
   reply: string;
   /** 대답의 한국어 뜻. 서버가 주지 않으면 빈 문자열 */
   replyKo: string;
@@ -79,6 +81,11 @@ export const TALK_ERROR_MESSAGE: Record<TalkError, string> = {
   setup: 'AI 회화 서버 설정이 아직 끝나지 않았어요.',
   ai: 'AI가 답하지 못했어요. 잠시 뒤 다시 말해 보세요.',
 };
+
+export const TALK_UNHEARD_MESSAGE = '무슨 말인지 잘 못 들었어요. 조금 더 크고 또렷하게 말해 보세요.';
+
+/** 내가 한 말: 글로 썼거나, 녹음(WAV, base64)했거나 */
+export type TalkSaid = { text: string } | { audio: string };
 
 /** 회화 난이도. 서버 기능의 LEVELS와 같아야 한다. */
 export const TALK_LEVELS = [
@@ -119,8 +126,9 @@ function sameSentence(a: string, b: string): boolean {
 /**
  * AI가 돌려준 글에서 답을 꺼낸다. JSON 앞뒤에 다른 글이 붙어 와도 읽는다.
  * 답할 말(reply)이 없으면 null.
+ * said는 글로 보낸 내 말. 녹음으로 말했으면 비워 두고 AI가 받아 적은 말(heard)을 쓴다.
  */
-export function parseTalkReply(text: string, heard = ''): TalkReply | null {
+export function parseTalkReply(text: string, said = ''): TalkReply | null {
   const start = text.indexOf('{');
   const end = text.lastIndexOf('}');
   if (start < 0 || end <= start) return null;
@@ -135,12 +143,13 @@ export function parseTalkReply(text: string, heard = ''): TalkReply | null {
 
   const reply = readString(parsed.reply);
   if (reply === '') return null;
+  const heard = said === '' ? readString(parsed.heard) : '';
   const replyKo = readString(parsed.replyKo);
   const correction = readString(parsed.correction);
-  if (correction === '' || sameSentence(correction, heard)) {
-    return { reply, replyKo, correction: '', note: '' };
+  if (correction === '' || sameSentence(correction, said === '' ? heard : said)) {
+    return { heard, reply, replyKo, correction: '', note: '' };
   }
-  return { reply, replyKo, correction, note: readString(parsed.note) };
+  return { heard, reply, replyKo, correction, note: readString(parsed.note) };
 }
 
 /** 서버에 보낼 대화. 너무 길어지면 최근 것만 보낸다. */
@@ -152,15 +161,19 @@ export function toTalkMessages(turns: TalkTurn[]): { role: TalkRole; text: strin
 
 export type TalkResult = { ok: true; reply: TalkReply } | { ok: false; error: TalkError };
 
-/** 서버 기능을 불러 AI의 답을 받는다. */
+/**
+ * 서버 기능을 불러 AI의 답을 받는다.
+ * 글로 말했으면 turns의 마지막이 내 말이고, 녹음으로 말했으면 turns는 그 앞까지이고 audio에 녹음을 준다.
+ */
 export async function requestTalk(
   client: SupabaseClient,
   scenario: TalkScenarioId,
   level: number,
   turns: TalkTurn[],
+  audio?: string,
 ): Promise<TalkResult> {
   const { data, error } = await client.functions.invoke('talk', {
-    body: { scenario, level, messages: toTalkMessages(turns) },
+    body: { scenario, level, messages: toTalkMessages(turns), audio },
   });
 
   if (error) {
@@ -173,7 +186,7 @@ export async function requestTalk(
     return { ok: false, error: TALK_ERROR.AI };
   }
 
-  const heard = turns[turns.length - 1]?.text ?? '';
-  const reply = isRecord(data) ? parseTalkReply(readString(data.text), heard) : null;
+  const said = audio === undefined ? (turns[turns.length - 1]?.text ?? '') : '';
+  const reply = isRecord(data) ? parseTalkReply(readString(data.text), said) : null;
   return reply ? { ok: true, reply } : { ok: false, error: TALK_ERROR.AI };
 }
