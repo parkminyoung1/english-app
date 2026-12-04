@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { MAX_TALK_INPUT, TALK_ROLE, TALK_SCENARIOS, parseTalkReply, toTalkMessages } from '@/lib/talk';
 import { ALL_CARDS, CARD_TIPS } from '@/data';
 import { DEFAULT_SETTINGS } from '@/types';
 import type { Card, CardProgress } from '@/types';
@@ -556,5 +557,52 @@ describe('예전 진도 보정', () => {
       settings: { dailyGoal: 10, speechRate: 0.8 },
     });
     expect(parseBackup(old).progress[0]).toMatchObject({ mastered: true });
+  });
+});
+
+describe('AI 회화', () => {
+  it('AI 답에서 대답과 교정을 꺼낸다', () => {
+    const text = '{"reply": "Nice! Where do you work?", "correction": "I work at a bank.", "note": "work 뒤에 at을 써요."}';
+    expect(parseTalkReply(text, 'I work bank')).toEqual({
+      reply: 'Nice! Where do you work?',
+      correction: 'I work at a bank.',
+      note: 'work 뒤에 at을 써요.',
+    });
+  });
+
+  it('JSON 앞뒤에 다른 글이 붙어 와도 읽는다', () => {
+    const text = 'Here you go: {"reply": "Hello!", "correction": "", "note": ""} Thanks.';
+    expect(parseTalkReply(text)).toEqual({ reply: 'Hello!', correction: '', note: '' });
+  });
+
+  it('대소문자와 문장부호만 다른 교정은 교정으로 치지 않는다', () => {
+    const text = '{"reply": "Great.", "correction": "I am fine, thank you.", "note": "쉼표를 넣어요."}';
+    expect(parseTalkReply(text, 'i am fine thank you')).toEqual({
+      reply: 'Great.',
+      correction: '',
+      note: '',
+    });
+  });
+
+  it('대답이 없거나 JSON이 아니면 null', () => {
+    expect(parseTalkReply('{"correction": "x"}')).toBeNull();
+    expect(parseTalkReply('sorry, I cannot')).toBeNull();
+    expect(parseTalkReply('{broken')).toBeNull();
+  });
+
+  it('서버에는 최근 대화만, 정해진 길이까지만 보낸다', () => {
+    const turns = Array.from({ length: 40 }, (_, index) => ({
+      role: index % 2 === 0 ? TALK_ROLE.ASSISTANT : TALK_ROLE.USER,
+      text: 'a'.repeat(1000),
+      correction: 'b',
+    }));
+    const messages = toTalkMessages(turns);
+    expect(messages).toHaveLength(24);
+    expect(messages.at(-1)).toEqual({ role: TALK_ROLE.USER, text: 'a'.repeat(MAX_TALK_INPUT) });
+  });
+
+  it('상황마다 첫 마디가 있고 id가 겹치지 않는다', () => {
+    expect(new Set(TALK_SCENARIOS.map((scenario) => scenario.id)).size).toBe(TALK_SCENARIOS.length);
+    expect(TALK_SCENARIOS.every((scenario) => scenario.opening.length > 0)).toBe(true);
   });
 });

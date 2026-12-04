@@ -80,3 +80,18 @@ src/
 
 - 진도는 이 기기의 브라우저에만 저장됩니다. 브라우저 데이터를 지우면 함께 사라지니, 설정 화면에서 가끔 백업 파일을 내려받아 두세요.
 - 발음 품질은 기기와 브라우저에 설치된 영어 음성에 따라 달라집니다.
+
+## AI 회화 (선택)
+
+홈의 **AI 회화**에서 캐릭터 Emma와 영어로 말하고, 어색한 문장을 고쳐 받을 수 있습니다. 로그인한 사용자만 쓸 수 있습니다.
+
+- 말소리 받아 적기와 읽어 주기는 브라우저 기능을 씁니다. 음성 인식은 크롬(PC·안드로이드)에서 되고, 안 되는 브라우저에서는 글로 써서 연습합니다.
+- 대답과 교정은 Google Gemini가 만듭니다. API 키는 저장소에 넣지 않고 Supabase 서버 기능(`supabase/functions/talk`)의 Secret에만 둡니다.
+
+설정 순서:
+
+1. [Google AI Studio](https://aistudio.google.com/apikey)에서 API 키를 발급합니다.
+2. Supabase 대시보드 → Edge Functions → Secrets에 `GEMINI_API_KEY`를 추가합니다.
+   - `ALLOWED_EMAILS`(선택): 쓸 수 있는 계정 이메일을 쉼표로 구분해 넣으면 그 계정만 쓸 수 있습니다.
+   - `GEMINI_MODEL`(선택): 기본값은 `gemini-3.5-flash-lite`입니다.
+3. Edge Functions에서 이름이 `talk`인 함수를 만들고 `supabase/functions/talk/index.ts` 내용을 붙여 넣어 배포합니다.

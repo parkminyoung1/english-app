@@ -7,6 +7,7 @@ import { MissionsPage } from '@/pages/MissionsPage';
 import { QuizPage } from '@/pages/QuizPage';
 import { SettingsPage } from '@/pages/SettingsPage';
 import { StudyPage } from '@/pages/StudyPage';
+import { TalkPage } from '@/pages/TalkPage';
 import { UnknownPage } from '@/pages/UnknownPage';
 
 export function App() {
@@ -29,6 +30,7 @@ export function App() {
               <Route path="/unknown" element={<UnknownPage />} />
               <Route path="/quiz" element={<QuizPage />} />
               <Route path="/exam" element={<ExamPage />} />
+              <Route path="/talk" element={<TalkPage />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

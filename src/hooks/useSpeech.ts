@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAppData } from '@/context/AppDataContext';
 
 const SPEECH_LANG = 'en-US';
+/** 끝났다는 신호를 주지 않는 브라우저가 있어, 이 시간이 지나면 말이 끝난 것으로 본다 */
+const SPEAKING_TIMEOUT_MS = 15000;
 
 const supported = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
@@ -18,6 +20,14 @@ export function useSpeech() {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>(() =>
     supported ? window.speechSynthesis.getVoices() : [],
   );
+  /** 지금 소리를 내고 있는지 (말하는 캐릭터의 입을 움직일 때 쓴다) */
+  const [speaking, setSpeaking] = useState(false);
+
+  useEffect(() => {
+    if (!speaking) return undefined;
+    const timer = window.setTimeout(() => setSpeaking(false), SPEAKING_TIMEOUT_MS);
+    return () => window.clearTimeout(timer);
+  }, [speaking]);
 
   useEffect(() => {
     if (!supported) return undefined;
@@ -38,11 +48,19 @@ export function useSpeech() {
       utterance.rate = rate;
       const voice = pickVoice(voices);
       if (voice) utterance.voice = voice;
+      utterance.onstart = () => setSpeaking(true);
+      utterance.onend = () => setSpeaking(false);
+      utterance.onerror = () => setSpeaking(false);
       window.speechSynthesis.cancel();
       window.speechSynthesis.speak(utterance);
     },
     [settings.speechRate, voices],
   );
 
-  return { speak, supported };
+  const cancel = useCallback(() => {
+    if (supported) window.speechSynthesis.cancel();
+    setSpeaking(false);
+  }, []);
+
+  return { speak, cancel, supported, speaking };
 }

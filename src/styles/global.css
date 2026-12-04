@@ -978,6 +978,241 @@ input[type='text'] {
   gap: 8px;
 }
 
+/* AI 회화 */
+.talk-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.tutor {
+  margin: 0;
+  text-align: center;
+}
+
+.tutor svg {
+  display: block;
+  margin: 0 auto;
+}
+
+.tutor-backdrop {
+  fill: var(--marker);
+}
+
+.tutor-hair {
+  fill: #2a2f4d;
+}
+
+.tutor-skin {
+  fill: #f7d6b8;
+}
+
+.tutor-top {
+  fill: #18233f;
+}
+
+.tutor-eyes {
+  fill: #18233f;
+  transform-origin: 60px 63px;
+  animation: tutor-blink 4.2s infinite;
+}
+
+.tutor-cheek {
+  fill: #f1a79b;
+  opacity: 0.55;
+}
+
+.tutor-smile {
+  fill: none;
+  stroke: #18233f;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.tutor-mouth {
+  display: none;
+  fill: #7a2e2a;
+  transform-origin: 60px 77px;
+}
+
+.tutor-speaking .tutor-smile {
+  display: none;
+}
+
+.tutor-speaking .tutor-mouth {
+  display: block;
+  animation: tutor-talk 0.32s ease-in-out infinite alternate;
+}
+
+.tutor-waves {
+  display: none;
+  fill: none;
+  stroke: #18233f;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.tutor-listening .tutor-waves {
+  display: block;
+  animation: tutor-wave 0.9s ease-in-out infinite alternate;
+}
+
+.tutor-thinking svg {
+  animation: tutor-nod 1.1s ease-in-out infinite alternate;
+}
+
+.tutor-status {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+@keyframes tutor-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes tutor-talk {
+  from {
+    transform: scaleY(0.25);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes tutor-wave {
+  from {
+    opacity: 0.25;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tutor-nod {
+  from {
+    transform: rotate(-3deg);
+  }
+
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+.talk-bubble {
+  width: 100%;
+  padding: 14px 16px;
+  text-align: center;
+  background: var(--surface);
+  border: 1.5px solid var(--text);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.talk-bubble [lang='en'] {
+  margin-bottom: 10px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.talk-input {
+  margin-bottom: 18px;
+}
+
+.talk-mic {
+  width: 100%;
+  min-height: 64px;
+  font-size: 1.1rem;
+  border-radius: 999px;
+}
+
+.talk-mic-on {
+  color: #ffffff;
+  background: var(--bad);
+  border-color: var(--bad);
+}
+
+@media (prefers-color-scheme: dark) {
+  .talk-mic-on {
+    color: #18233f;
+  }
+}
+
+.talk-interim {
+  min-height: 1.6em;
+  margin-top: 8px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.talk-form-row {
+  display: flex;
+  gap: 8px;
+}
+
+.talk-form-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.talk-log {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1.5px solid var(--text);
+}
+
+.talk-turn {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.55;
+}
+
+.talk-who {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.talk-mine {
+  padding-left: 14px;
+  border-left: 3px solid var(--marker);
+}
+
+.talk-fix {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 2px solid var(--rule-red);
+  word-break: keep-all;
+}
+
+.talk-fix-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tutor-eyes,
+  .tutor-speaking .tutor-mouth,
+  .tutor-listening .tutor-waves,
+  .tutor-thinking svg {
+    animation: none;
+  }
+}
+
 /*
  * 어두운 모드: 글자 뒤에 형광펜을 그으면 흰 글자를 가로지르는 취소선처럼 보인다.
  * 그래서 글자 아래에 또렷한 노란 밑줄을 긋는다.

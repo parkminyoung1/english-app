@@ -64,6 +64,14 @@ export function HomePage() {
         </Link>
       </section>
 
+      <section className="panel" aria-labelledby="talk-title">
+        <h2 id="talk-title">AI 회화</h2>
+        <p className="muted">Emma와 영어로 말해 보세요. 어색한 문장은 바로 고쳐 줘요.</p>
+        <Link to="/talk" className="btn btn-block">
+          <Icon name="chat" /> 대화하러 가기
+        </Link>
+      </section>
+
       <section className="panel" aria-labelledby="calendar-title">
         <h2 id="calendar-title">학습 달력</h2>
         <StudyCalendar />
