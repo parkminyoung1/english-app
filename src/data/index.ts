@@ -14,6 +14,7 @@ import level4WordsBusiness from './level4-words-business.json';
 import level4WordsTravel from './level4-words-travel.json';
 import sentencesBusiness from './sentences-business.json';
 import sentencesTravel from './sentences-travel.json';
+import tips from './tips.json';
 import wordsBusiness from './words-business.json';
 import wordsTravel from './words-travel.json';
 
@@ -51,6 +52,14 @@ function toSentenceCards(groups: SentenceGroup[], category: Category, level: num
 }
 
 /** 레벨 순서대로 들어 있다. 새 레벨은 아래에 같은 모양으로 이어 붙이면 된다. */
+/** 카드 id → 원어민 팁. 팁이 있는 카드만 들어 있다. */
+export const CARD_TIPS: Record<string, string> = tips;
+
+function withTip(card: Card): Card {
+  const tip = CARD_TIPS[card.id];
+  return tip ? { ...card, tip } : card;
+}
+
 export const ALL_CARDS: Card[] = [
   ...toWordCards(wordsTravel, 'travel', 1),
   ...toWordCards(wordsBusiness, 'business', 1),
@@ -68,4 +77,4 @@ export const ALL_CARDS: Card[] = [
   ...toWordCards(level4WordsBusiness, 'business', 4),
   ...toSentenceCards(level4SentencesTravel, 'travel', 4),
   ...toSentenceCards(level4SentencesBusiness, 'business', 4),
-];
+].map(withTip);

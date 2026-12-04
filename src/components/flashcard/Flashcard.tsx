@@ -51,6 +51,12 @@ export function Flashcard({ card, flipped, answer, onAnswerChange, onFlip }: Fla
               <SpeakButton text={card.example} label="예문 듣기" />
             </div>
           )}
+          {card.tip && (
+            <aside className="card-tip" aria-label="원어민 팁">
+              <p className="card-tip-title">원어민 팁</p>
+              <p>{card.tip}</p>
+            </aside>
+          )}
         </div>
       ) : (
         <form className="answer-form" onSubmit={handleSubmit}>

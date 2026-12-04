@@ -38,6 +38,8 @@ export interface Card {
   exampleKo?: string;
   /** 문장 카드만: 상황 */
   situation?: Situation;
+  /** 원어민이 실제로 쓰는 방식에 대한 짧은 설명 (있는 카드만) */
+  tip?: string;
 }
 
 /** 카드별 간격 반복 상태 */

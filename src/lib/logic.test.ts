@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_CARDS } from '@/data';
+import { ALL_CARDS, CARD_TIPS } from '@/data';
 import { DEFAULT_SETTINGS } from '@/types';
 import type { Card, CardProgress } from '@/types';
 import { isMeaningMatch, suggestGrade } from './answer';
@@ -43,6 +43,14 @@ describe('콘텐츠', () => {
     }
     expect(perSituation.size).toBe(40);
     expect([...perSituation.values()].every((value) => value === 6)).toBe(true);
+  });
+
+  it('원어민 팁은 모두 실제 카드에 붙어 있다', () => {
+    const ids = new Set(ALL_CARDS.map((card) => card.id));
+    const tipIds = Object.keys(CARD_TIPS);
+    expect(tipIds.length).toBeGreaterThan(0);
+    expect(tipIds.filter((id) => !ids.has(id))).toEqual([]);
+    expect(ALL_CARDS.filter((card) => card.tip).length).toBe(tipIds.length);
   });
 
   it('카드 id가 겹치지 않는다', () => {

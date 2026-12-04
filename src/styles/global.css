@@ -511,6 +511,21 @@ input[type='text'] {
   border-radius: 0 var(--radius) var(--radius) 0;
 }
 
+.card-tip {
+  margin-top: 12px;
+  padding: 10px 12px 12px;
+  text-align: left;
+  border-top: 2px solid var(--rule-red);
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.card-tip-title {
+  margin-bottom: 2px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
 .answer-form {
   width: 100%;
   margin-top: auto;
