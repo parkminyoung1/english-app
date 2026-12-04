@@ -43,7 +43,7 @@ export function TalkInput({
           disabled={busy}
           onClick={onMicToggle}
         >
-          <Icon name="mic" size={26} /> {listening ? '그만 듣기' : '눌러서 말하기'}
+          <Icon name="mic" size={26} /> {listening ? '다 말했어요' : '눌러서 말하기'}
         </button>
       ) : (
         <p className="hint">

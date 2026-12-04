@@ -41,7 +41,7 @@ export function TalkSession({ scenarioId, level }: TalkSessionProps) {
 
   const handleMicToggle = () => {
     if (recognition.listening) {
-      recognition.stop();
+      recognition.finish();
       return;
     }
     // Emma의 목소리를 마이크가 다시 받아 적지 않도록 먼저 멈춘다

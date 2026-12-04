@@ -21,6 +21,7 @@ interface Recognition {
   onerror: ((event: RecognitionErrorEvent) => void) | null;
   onend: (() => void) | null;
   start: () => void;
+  stop: () => void;
   abort: () => void;
 }
 type RecognitionConstructor = new () => Recognition;
@@ -55,11 +56,21 @@ export function useSpeechRecognition(onFinal: (text: string) => void) {
   const onFinalRef = useRef(onFinal);
   onFinalRef.current = onFinal;
 
+  /** 듣던 것을 버리고 끈다 (화면을 떠날 때). */
   const stop = useCallback(() => {
-    recognitionRef.current?.abort();
+    const recognition = recognitionRef.current;
+    if (recognition) {
+      recognition.onend = null;
+      recognition.abort();
+    }
     recognitionRef.current = null;
     setListening(false);
     setInterim('');
+  }, []);
+
+  /** 말을 다 했을 때: 지금까지 들은 말을 마무리해서 넘긴다. */
+  const finish = useCallback(() => {
+    recognitionRef.current?.stop();
   }, []);
 
   const start = useCallback(() => {
@@ -68,28 +79,27 @@ export function useSpeechRecognition(onFinal: (text: string) => void) {
     recognition.lang = RECOGNITION_LANG;
     recognition.interimResults = true;
     recognition.continuous = false;
-    let finalText = '';
+    let heard = '';
+    let failed = false;
 
     recognition.onresult = (event) => {
-      const results = Array.from(event.results);
-      finalText = results
-        .filter((result) => result.isFinal)
+      // 확정 전의 말도 모아 둔다. 버튼을 눌러 끝내면 확정 없이 끝나는 브라우저가 있다.
+      heard = Array.from(event.results)
         .map((result) => result[0].transcript)
         .join(' ')
         .trim();
-      setInterim(results.map((result) => result[0].transcript).join(' '));
+      setInterim(heard);
     };
     recognition.onerror = (event) => {
-      // 직접 멈춘 경우(aborted)는 오류로 보여 주지 않는다
-      if (event.error !== 'aborted') {
-        setError(ERROR_MESSAGE[event.error] ?? '음성을 알아듣지 못했어요. 다시 해 보세요.');
-      }
+      failed = true;
+      setError(ERROR_MESSAGE[event.error] ?? '음성을 알아듣지 못했어요. 다시 해 보세요.');
     };
     recognition.onend = () => {
       recognitionRef.current = null;
       setListening(false);
       setInterim('');
-      if (finalText !== '') onFinalRef.current(finalText);
+      if (heard !== '') onFinalRef.current(heard);
+      else if (!failed) setError(ERROR_MESSAGE['no-speech']);
     };
 
     recognitionRef.current = recognition;
@@ -107,5 +117,5 @@ export function useSpeechRecognition(onFinal: (text: string) => void) {
   // 화면을 떠나면 마이크를 끈다
   useEffect(() => stop, [stop]);
 
-  return { supported: RecognitionClass !== null, listening, interim, error, start, stop };
+  return { supported: RecognitionClass !== null, listening, interim, error, start, finish };
 }
