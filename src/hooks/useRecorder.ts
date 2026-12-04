@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { AUDIO_SESSION, setAudioSession } from '@/lib/audioSession';
 import { MAX_RECORD_SECONDS, toWavBase64 } from '@/lib/wav';
 
 const MS_PER_SECOND = 1000;
@@ -20,24 +21,6 @@ function canRecord(): boolean {
 }
 
 const SUPPORTED = canRecord();
-
-const AUDIO_SESSION = { RECORD: 'play-and-record', PLAYBACK: 'playback' } as const;
-type AudioSessionType = (typeof AUDIO_SESSION)[keyof typeof AUDIO_SESSION];
-
-/**
- * 아이폰은 마이크를 한 번 쓰면 소리 출력을 통화용(작은 소리)으로 바꿔 놓아서,
- * 녹음이 끝난 뒤 읽어 주는 목소리가 들리지 않는다. 쓸 때만 녹음용으로 바꾸고 끝나면 되돌린다.
- * 이 기능이 없는 브라우저에서는 아무 일도 하지 않는다.
- */
-function setAudioSession(type: AudioSessionType): void {
-  const session: unknown = Reflect.get(navigator, 'audioSession');
-  if (typeof session !== 'object' || session === null) return;
-  try {
-    Reflect.set(session, 'type', type);
-  } catch {
-    // 지원하지 않는 값이면 그대로 둔다
-  }
-}
 
 function startErrorMessage(cause: unknown): string {
   const name = cause instanceof DOMException ? cause.name : '';

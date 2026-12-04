@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useAppData } from '@/context/AppDataContext';
+import { AUDIO_SESSION, setAudioSession } from '@/lib/audioSession';
 
 const SPEECH_LANG = 'en-US';
 /** 끝났다는 신호를 주지 않는 브라우저가 있어, 이 시간이 지나면 말이 끝난 것으로 본다 */
@@ -53,6 +54,8 @@ export function useSpeech() {
       utterance.onstart = () => setSpeaking(true);
       utterance.onend = () => setSpeaking(false);
       utterance.onerror = () => setSpeaking(false);
+      // AI 회화에서 마이크를 쓴 뒤에도 소리가 나도록 출력을 재생용으로 되돌린다
+      setAudioSession(AUDIO_SESSION.PLAYBACK);
       window.speechSynthesis.cancel();
       window.speechSynthesis.speak(utterance);
     },

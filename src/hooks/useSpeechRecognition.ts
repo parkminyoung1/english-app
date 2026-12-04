@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { AUDIO_SESSION, setAudioSession } from '@/lib/audioSession';
 import { joinTranscripts } from '@/lib/talk';
 
 const RECOGNITION_LANG = 'en-US';
@@ -105,6 +106,7 @@ export function useSpeechRecognition(onFinal: (text: string) => void) {
     };
     recognition.onend = () => {
       window.clearTimeout(timer);
+      setAudioSession(AUDIO_SESSION.PLAYBACK);
       recognitionRef.current = null;
       setListening(false);
       setInterim('');
@@ -116,6 +118,8 @@ export function useSpeechRecognition(onFinal: (text: string) => void) {
     setError(null);
     setListening(true);
     try {
+      // 읽어 주느라 재생용으로 바꿔 둔 출력을 풀어야 마이크를 쓸 수 있다
+      setAudioSession(AUDIO_SESSION.AUTO);
       recognition.start();
       waitForSilence(SILENCE_BEFORE_SPEECH_MS);
     } catch {
