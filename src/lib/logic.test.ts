@@ -580,7 +580,6 @@ describe('AI 회화', () => {
   it('AI 답에서 대답과 교정을 꺼낸다', () => {
     const text = '{"reply": "Nice! Where do you work?", "replyKo": "좋아요! 어디서 일하세요?", "correction": "I work at a bank.", "note": "work 뒤에 at을 써요."}';
     expect(parseTalkReply(text, 'I work bank')).toEqual({
-      heard: '',
       reply: 'Nice! Where do you work?',
       replyKo: '좋아요! 어디서 일하세요?',
       correction: 'I work at a bank.',
@@ -591,7 +590,6 @@ describe('AI 회화', () => {
   it('JSON 앞뒤에 다른 글이 붙어 와도 읽는다', () => {
     const text = 'Here you go: {"reply": "Hello!", "correction": "", "note": ""} Thanks.';
     expect(parseTalkReply(text)).toEqual({
-      heard: '',
       reply: 'Hello!',
       replyKo: '',
       correction: '',
@@ -602,28 +600,11 @@ describe('AI 회화', () => {
   it('대소문자와 문장부호만 다른 교정은 교정으로 치지 않는다', () => {
     const text = '{"reply": "Great.", "correction": "I am fine, thank you.", "note": "쉼표를 넣어요."}';
     expect(parseTalkReply(text, 'i am fine thank you')).toEqual({
-      heard: '',
       reply: 'Great.',
       replyKo: '',
       correction: '',
       note: '',
     });
-  });
-
-  it('녹음으로 말하면 AI가 받아 적은 말을 꺼내고, 그 말과 같은 교정은 버린다', () => {
-    const fixed = '{"heard": "I go school yesterday", "reply": "Oh, nice.", "correction": "I went to school yesterday.", "note": "과거는 went를 써요."}';
-    expect(parseTalkReply(fixed)).toMatchObject({
-      heard: 'I go school yesterday',
-      correction: 'I went to school yesterday.',
-    });
-
-    const same = '{"heard": "i am fine thank you", "reply": "Great.", "correction": "I am fine, thank you.", "note": "x"}';
-    expect(parseTalkReply(same)).toMatchObject({ heard: 'i am fine thank you', correction: '' });
-  });
-
-  it('글로 말했으면 AI가 적어 보낸 heard는 쓰지 않는다', () => {
-    const text = '{"heard": "something else", "reply": "Hi."}';
-    expect(parseTalkReply(text, 'hello')?.heard).toBe('');
   });
 
   it('대답이 없거나 JSON이 아니면 null', () => {

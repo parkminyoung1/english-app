@@ -4,7 +4,6 @@ import {
   TALK_ERROR,
   TALK_ERROR_MESSAGE,
   TALK_ROLE,
-  TALK_UNHEARD_MESSAGE,
   findScenario,
   requestTalk,
 } from '@/lib/talk';
@@ -52,10 +51,6 @@ export function useTalk(scenarioId: TalkScenarioId, level: number) {
         }
         const { heard, reply, replyKo, correction, note } = result.reply;
         const said = audio === undefined ? typed : heard;
-        if (said === '') {
-          setError(TALK_UNHEARD_MESSAGE);
-          return null;
-        }
         setTurns([
           ...history,
           { role: TALK_ROLE.USER, text: said, correction, note },

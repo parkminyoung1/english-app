@@ -85,7 +85,7 @@ src/
 
 홈의 **AI 회화**에서 캐릭터 Emma와 영어로 말하고, 어색한 문장을 고쳐 받을 수 있습니다. 로그인한 사용자만 쓸 수 있습니다.
 
-- 내가 말한 소리는 브라우저에서 녹음(최대 20초)해 Google Gemini로 보내고, Gemini가 직접 듣고 받아 적습니다. 브라우저의 음성 인식을 쓰지 않아 아이폰에서도 됩니다. 녹음이 안 되는 브라우저에서는 글로 써서 연습합니다.
+- 내가 말한 소리는 브라우저에서 녹음(최대 20초)해 Google로 보내고, 받아 적기 전용 모델(`gemini-3.5-transcribe`)이 글로 바꿉니다. 브라우저의 음성 인식을 쓰지 않아 아이폰에서도 됩니다. 녹음이 안 되는 브라우저에서는 글로 써서 연습합니다.
 - 읽어 주기는 브라우저의 음성 합성을 씁니다.
 - 받아 적기와 대답, 교정은 Google Gemini가 만듭니다. API 키는 저장소에 넣지 않고 Supabase 서버 기능(`supabase/functions/talk`)의 Secret에만 둡니다.
 
@@ -94,5 +94,6 @@ src/
 1. [Google AI Studio](https://aistudio.google.com/apikey)에서 API 키를 발급합니다.
 2. Supabase 대시보드 → Edge Functions → Secrets에 `GEMINI_API_KEY`를 추가합니다.
    - `ALLOWED_EMAILS`(선택): 쓸 수 있는 계정 이메일을 쉼표로 구분해 넣으면 그 계정만 쓸 수 있습니다.
-   - `GEMINI_MODEL`(선택): 기본값은 `gemini-3.5-flash-lite`입니다.
+   - `GEMINI_MODEL`(선택): 대답을 만드는 모델. 기본값은 `gemini-3.5-flash-lite`입니다.
+   - `GEMINI_TRANSCRIBE_MODEL`(선택): 말소리를 받아 적는 모델. 기본값은 `gemini-3.5-transcribe`입니다.
 3. Edge Functions에서 이름이 `talk`인 함수를 만들고 `supabase/functions/talk/index.ts` 내용을 붙여 넣어 배포합니다.
