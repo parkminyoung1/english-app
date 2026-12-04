@@ -4,6 +4,8 @@ import { useAppData } from '@/context/AppDataContext';
 const SPEECH_LANG = 'en-US';
 /** 끝났다는 신호를 주지 않는 브라우저가 있어, 이 시간이 지나면 말이 끝난 것으로 본다 */
 const SPEAKING_TIMEOUT_MS = 15000;
+/** 소리를 미리 열어 둘 때 쓰는 아주 짧은 말 (빈 문자열은 무시하는 브라우저가 있다) */
+const UNLOCK_TEXT = 'a';
 
 const supported = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
@@ -62,5 +64,18 @@ export function useSpeech() {
     setSpeaking(false);
   }, []);
 
-  return { speak, cancel, supported, speaking };
+  /**
+   * 버튼을 누른 순간에 불러 둔다. 아이폰은 누른 순간에 한 번 소리를 낸 적이 있어야
+   * 나중에(AI의 답이 온 뒤) 내는 소리를 막지 않는다. 소리 크기 0이라 들리지 않는다.
+   */
+  const unlock = useCallback(() => {
+    if (!supported) return;
+    const utterance = new SpeechSynthesisUtterance(UNLOCK_TEXT);
+    utterance.lang = SPEECH_LANG;
+    utterance.volume = 0;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utterance);
+  }, []);
+
+  return { speak, cancel, unlock, supported, speaking };
 }

@@ -5,10 +5,12 @@ import { MAX_TALK_INPUT } from '@/lib/talk';
 import { MAX_RECORD_SECONDS } from '@/lib/wav';
 
 interface TalkInputProps {
-  /** 녹음할 수 있는 브라우저인지 */
+  /** 말로 할 수 있는 브라우저인지 */
   micSupported: boolean;
-  /** 녹음하는 중 */
+  /** 듣는 중 */
   listening: boolean;
+  /** 듣는 중에 받아 적고 있는 말. 받아 적는 것을 보여 줄 수 없는 방식(녹음)이면 null */
+  heard: string | null;
   /** AI의 답을 기다리는 중 */
   busy: boolean;
   onMicToggle: () => void;
@@ -19,6 +21,7 @@ interface TalkInputProps {
 export function TalkInput({
   micSupported,
   listening,
+  heard,
   busy,
   onMicToggle,
   onSend,
@@ -46,10 +49,15 @@ export function TalkInput({
         </button>
       ) : (
         <p className="hint">
-          이 브라우저에서는 녹음할 수 없어요. 아래에 글로 써서 연습할 수 있어요.
+          이 브라우저에서는 말로 할 수 없어요. 아래에 글로 써서 연습할 수 있어요.
         </p>
       )}
-      {listening && (
+      {listening && heard !== null && (
+        <p className="talk-interim" lang="en" aria-live="polite">
+          {heard === '' ? '…' : heard}
+        </p>
+      )}
+      {listening && heard === null && (
         <p className="talk-interim" aria-live="polite">
           듣고 있어요. 다 말하면 버튼을 눌러 주세요. (최대 {MAX_RECORD_SECONDS}초)
         </p>

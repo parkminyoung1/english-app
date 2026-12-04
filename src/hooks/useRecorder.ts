@@ -21,6 +21,24 @@ function canRecord(): boolean {
 
 const SUPPORTED = canRecord();
 
+const AUDIO_SESSION = { RECORD: 'play-and-record', PLAYBACK: 'playback' } as const;
+type AudioSessionType = (typeof AUDIO_SESSION)[keyof typeof AUDIO_SESSION];
+
+/**
+ * 아이폰은 마이크를 한 번 쓰면 소리 출력을 통화용(작은 소리)으로 바꿔 놓아서,
+ * 녹음이 끝난 뒤 읽어 주는 목소리가 들리지 않는다. 쓸 때만 녹음용으로 바꾸고 끝나면 되돌린다.
+ * 이 기능이 없는 브라우저에서는 아무 일도 하지 않는다.
+ */
+function setAudioSession(type: AudioSessionType): void {
+  const session: unknown = Reflect.get(navigator, 'audioSession');
+  if (typeof session !== 'object' || session === null) return;
+  try {
+    Reflect.set(session, 'type', type);
+  } catch {
+    // 지원하지 않는 값이면 그대로 둔다
+  }
+}
+
 function startErrorMessage(cause: unknown): string {
   const name = cause instanceof DOMException ? cause.name : '';
   if (name === 'NotAllowedError' || name === 'SecurityError') return RECORDER_ERROR.blocked;
@@ -67,6 +85,7 @@ export function useRecorder(onFinal: (wavBase64: string) => void) {
     window.clearTimeout(session.timer);
     // 마이크를 놓아야 아이폰에서 Emma의 목소리가 다시 크게 나온다
     session.stream.getTracks().forEach((track) => track.stop());
+    setAudioSession(AUDIO_SESSION.PLAYBACK);
     if (sessionRef.current === session) sessionRef.current = null;
     setRecording(false);
   }, []);
@@ -91,6 +110,7 @@ export function useRecorder(onFinal: (wavBase64: string) => void) {
     startingRef.current = true;
     setError(null);
     try {
+      setAudioSession(AUDIO_SESSION.RECORD);
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const recorder = new MediaRecorder(stream);
       const chunks: Blob[] = [];
@@ -119,6 +139,7 @@ export function useRecorder(onFinal: (wavBase64: string) => void) {
       recorder.start();
       setRecording(true);
     } catch (cause) {
+      setAudioSession(AUDIO_SESSION.PLAYBACK);
       setError(startErrorMessage(cause));
     } finally {
       startingRef.current = false;

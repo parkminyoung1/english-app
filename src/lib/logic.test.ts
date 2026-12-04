@@ -4,6 +4,7 @@ import {
   TALK_ROLE,
   TALK_SCENARIOS,
   defaultTalkLevel,
+  joinTranscripts,
   parseTalkReply,
   toTalkMessages,
 } from '@/lib/talk';
@@ -605,6 +606,15 @@ describe('AI 회화', () => {
       correction: '',
       note: '',
     });
+  });
+
+  it('음성 인식이 조각으로 준 말을 겹치지 않게 잇는다', () => {
+    expect(joinTranscripts(['I want', ' a coffee '])).toBe('I want a coffee');
+    // 새 조각이 앞의 말을 통째로 다시 담아 오는 브라우저
+    expect(joinTranscripts(['I', 'I want', 'I want a coffee'])).toBe('I want a coffee');
+    // 같은 조각이 두 번 오는 브라우저
+    expect(joinTranscripts(['I want', 'a coffee', 'a coffee'])).toBe('I want a coffee');
+    expect(joinTranscripts(['', '  '])).toBe('');
   });
 
   it('대답이 없거나 JSON이 아니면 null', () => {

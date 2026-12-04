@@ -66,8 +66,8 @@ export function TalkPage() {
           onChange={setPickedLevel}
         />
         <p className="hint">
-          내가 말한 목소리 녹음과 쓴 글은 답을 만들기 위해 Google의 AI로 보내져요. 이름이나 연락처
-          같은 개인 정보는 말하지 마세요.
+          내가 한 말은 답을 만들기 위해 Google의 AI로 보내져요. 이름이나 연락처 같은 개인 정보는
+          말하지 마세요.
         </p>
         <button type="button" className="btn btn-primary btn-block" onClick={() => setStarted(true)}>
           대화 시작

@@ -151,6 +151,21 @@ export function parseTalkReply(text: string, said = ''): Omit<TalkReply, 'heard'
   return { reply, replyKo, correction, note: readString(parsed.note) };
 }
 
+/**
+ * 음성 인식이 조각조각 준 말을 한 문장으로 잇는다.
+ * 브라우저에 따라 새 조각이 앞의 말을 통째로 다시 담아 오기도 해서, 그런 조각은 덧붙이지 않고 바꿔 끼운다.
+ */
+export function joinTranscripts(parts: string[]): string {
+  let joined = '';
+  for (const part of parts) {
+    const piece = part.trim();
+    if (piece === '') continue;
+    if (piece.toLowerCase().startsWith(joined.toLowerCase())) joined = piece;
+    else if (!joined.toLowerCase().endsWith(piece.toLowerCase())) joined = `${joined} ${piece}`;
+  }
+  return joined;
+}
+
 /** 서버에 보낼 대화. 너무 길어지면 최근 것만 보낸다. */
 export function toTalkMessages(turns: TalkTurn[]): { role: TalkRole; text: string }[] {
   return turns
