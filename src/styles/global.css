@@ -1128,6 +1128,21 @@ input[type='text'] {
   line-height: 1.45;
 }
 
+.talk-bubble .talk-meaning {
+  margin-bottom: 10px;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.talk-bubble-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
 .talk-input {
   margin-bottom: 18px;
 }

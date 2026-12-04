@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_TALK_INPUT, TALK_ROLE, TALK_SCENARIOS, parseTalkReply, toTalkMessages } from '@/lib/talk';
+import {
+  MAX_TALK_INPUT,
+  TALK_ROLE,
+  TALK_SCENARIOS,
+  defaultTalkLevel,
+  parseTalkReply,
+  toTalkMessages,
+} from '@/lib/talk';
 import { ALL_CARDS, CARD_TIPS } from '@/data';
 import { DEFAULT_SETTINGS } from '@/types';
 import type { Card, CardProgress } from '@/types';
@@ -562,9 +569,10 @@ describe('예전 진도 보정', () => {
 
 describe('AI 회화', () => {
   it('AI 답에서 대답과 교정을 꺼낸다', () => {
-    const text = '{"reply": "Nice! Where do you work?", "correction": "I work at a bank.", "note": "work 뒤에 at을 써요."}';
+    const text = '{"reply": "Nice! Where do you work?", "replyKo": "좋아요! 어디서 일하세요?", "correction": "I work at a bank.", "note": "work 뒤에 at을 써요."}';
     expect(parseTalkReply(text, 'I work bank')).toEqual({
       reply: 'Nice! Where do you work?',
+      replyKo: '좋아요! 어디서 일하세요?',
       correction: 'I work at a bank.',
       note: 'work 뒤에 at을 써요.',
     });
@@ -572,13 +580,14 @@ describe('AI 회화', () => {
 
   it('JSON 앞뒤에 다른 글이 붙어 와도 읽는다', () => {
     const text = 'Here you go: {"reply": "Hello!", "correction": "", "note": ""} Thanks.';
-    expect(parseTalkReply(text)).toEqual({ reply: 'Hello!', correction: '', note: '' });
+    expect(parseTalkReply(text)).toEqual({ reply: 'Hello!', replyKo: '', correction: '', note: '' });
   });
 
   it('대소문자와 문장부호만 다른 교정은 교정으로 치지 않는다', () => {
     const text = '{"reply": "Great.", "correction": "I am fine, thank you.", "note": "쉼표를 넣어요."}';
     expect(parseTalkReply(text, 'i am fine thank you')).toEqual({
       reply: 'Great.',
+      replyKo: '',
       correction: '',
       note: '',
     });
@@ -604,5 +613,12 @@ describe('AI 회화', () => {
   it('상황마다 첫 마디가 있고 id가 겹치지 않는다', () => {
     expect(new Set(TALK_SCENARIOS.map((scenario) => scenario.id)).size).toBe(TALK_SCENARIOS.length);
     expect(TALK_SCENARIOS.every((scenario) => scenario.opening.length > 0)).toBe(true);
+    expect(TALK_SCENARIOS.every((scenario) => scenario.openingKo.length > 0)).toBe(true);
+  });
+
+  it('회화 난이도는 학습 레벨을 따르되 범위를 벗어나지 않는다', () => {
+    expect(defaultTalkLevel(2)).toBe(2);
+    expect(defaultTalkLevel(0)).toBe(1);
+    expect(defaultTalkLevel(9)).toBe(4);
   });
 });

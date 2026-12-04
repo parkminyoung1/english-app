@@ -11,9 +11,10 @@ import type { TalkScenarioId, TalkTurn } from '@/lib/talk';
 
 /** AI와 주고받는 대화 한 판. 상황이 바뀌면 새로 만든다(key로 다시 마운트). */
 export function useTalk(scenarioId: TalkScenarioId, level: number) {
-  const [turns, setTurns] = useState<TalkTurn[]>(() => [
-    { role: TALK_ROLE.ASSISTANT, text: findScenario(scenarioId).opening },
-  ]);
+  const [turns, setTurns] = useState<TalkTurn[]>(() => {
+    const scenario = findScenario(scenarioId);
+    return [{ role: TALK_ROLE.ASSISTANT, text: scenario.opening, ko: scenario.openingKo }];
+  });
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // 답을 기다리는 동안에도 가장 최근 대화를 읽기 위해 ref에 담아 둔다
@@ -44,11 +45,11 @@ export function useTalk(scenarioId: TalkScenarioId, level: number) {
           setError(TALK_ERROR_MESSAGE[result.error]);
           return null;
         }
-        const { reply, correction, note } = result.reply;
+        const { reply, replyKo, correction, note } = result.reply;
         setTurns([
           ...asked.slice(0, -1),
           { role: TALK_ROLE.USER, text: said, correction, note },
-          { role: TALK_ROLE.ASSISTANT, text: reply },
+          { role: TALK_ROLE.ASSISTANT, text: reply, ko: replyKo },
         ]);
         return reply;
       } finally {

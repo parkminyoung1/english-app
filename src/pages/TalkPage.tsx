@@ -3,7 +3,7 @@ import { SelectField } from '@/components/common/SelectField';
 import { TalkSession } from '@/components/talk/TalkSession';
 import { useSync } from '@/context/SyncContext';
 import { useLevel } from '@/hooks/useLevel';
-import { TALK_SCENARIOS } from '@/lib/talk';
+import { TALK_LEVELS, TALK_SCENARIOS, defaultTalkLevel } from '@/lib/talk';
 import type { TalkScenarioId } from '@/lib/talk';
 
 const SCENARIO_OPTIONS = TALK_SCENARIOS.map((scenario) => ({
@@ -11,10 +11,15 @@ const SCENARIO_OPTIONS = TALK_SCENARIOS.map((scenario) => ({
   label: scenario.label,
 }));
 
+const LEVEL_OPTIONS = TALK_LEVELS.map((item) => ({ value: String(item.level), label: item.label }));
+
 export function TalkPage() {
   const { configured, authReady, email, signIn } = useSync();
   const { unlockedLevel } = useLevel();
   const [scenarioId, setScenarioId] = useState<TalkScenarioId>('free');
+  /** 직접 고른 난이도. 고르기 전에는 지금 학습 레벨을 따른다. */
+  const [pickedLevel, setPickedLevel] = useState<string | null>(null);
+  const level = pickedLevel ?? String(defaultTalkLevel(unlockedLevel));
   const [started, setStarted] = useState(false);
 
   if (!configured) {
@@ -43,8 +48,8 @@ export function TalkPage() {
       <>
         <h1>AI 회화</h1>
         <p className="muted">
-          Emma와 영어로 이야기해요. 내가 한 말이 어색하면 더 자연스러운 문장으로 고쳐 줘요. 지금
-          레벨(레벨 {unlockedLevel})에 맞춰 쉽게 말해요.
+          Emma와 영어로 이야기해요. 내가 한 말이 어색하면 더 자연스러운 문장으로 고쳐 주고, Emma의
+          말은 한국어 뜻을 볼 수 있어요.
         </p>
         <SelectField
           id="talk-scenario"
@@ -52,6 +57,13 @@ export function TalkPage() {
           options={SCENARIO_OPTIONS}
           value={scenarioId}
           onChange={setScenarioId}
+        />
+        <SelectField
+          id="talk-level"
+          label="난이도"
+          options={LEVEL_OPTIONS}
+          value={level}
+          onChange={setPickedLevel}
         />
         <p className="hint">
           내가 한 말은 답을 만들기 위해 Google의 AI로 보내져요. 이름이나 연락처 같은 개인 정보는
@@ -72,7 +84,7 @@ export function TalkPage() {
           그만하기
         </button>
       </div>
-      <TalkSession key={scenarioId} scenarioId={scenarioId} level={unlockedLevel} />
+      <TalkSession key={scenarioId} scenarioId={scenarioId} level={Number(level)} />
     </>
   );
 }

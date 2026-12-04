@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Icon } from '@/components/common/Icon';
 import { useSpeech } from '@/hooks/useSpeech';
 import { useSpeechRecognition } from '@/hooks/useSpeechRecognition';
@@ -26,7 +26,12 @@ export function TalkSession({ scenarioId, level }: TalkSessionProps) {
   };
   const recognition = useSpeechRecognition((text) => void handleSend(text));
 
-  const lastSaid = turns.findLast((turn) => turn.role === TALK_ROLE.ASSISTANT)?.text ?? '';
+  const lastTurn = turns.findLast((turn) => turn.role === TALK_ROLE.ASSISTANT);
+  const lastSaid = lastTurn?.text ?? '';
+  const meaning = lastTurn?.ko ?? '';
+  /** 뜻을 펼쳐 본 Emma의 말. 새 말이 나오면 다시 접힌다. */
+  const [shownMeaningOf, setShownMeaningOf] = useState<string | null>(null);
+  const meaningShown = shownMeaningOf === lastSaid;
 
   // 대화를 시작하면 Emma의 첫 마디를 들려준다 (시작 버튼을 누른 직후라 소리가 막히지 않는다)
   useEffect(() => {
@@ -55,9 +60,22 @@ export function TalkSession({ scenarioId, level }: TalkSessionProps) {
         <Tutor mood={mood} />
         <div className="talk-bubble">
           <p lang="en">{lastSaid}</p>
-          <button type="button" className="btn btn-speak" onClick={() => speak(lastSaid)}>
-            <Icon name="speaker" /> 다시 듣기
-          </button>
+          {meaningShown && <p className="talk-meaning">{meaning}</p>}
+          <div className="talk-bubble-actions">
+            <button type="button" className="btn btn-speak" onClick={() => speak(lastSaid)}>
+              <Icon name="speaker" /> 다시 듣기
+            </button>
+            {meaning !== '' && (
+              <button
+                type="button"
+                className="btn btn-speak"
+                aria-expanded={meaningShown}
+                onClick={() => setShownMeaningOf(meaningShown ? null : lastSaid)}
+              >
+                {meaningShown ? '뜻 숨기기' : '뜻 보기'}
+              </button>
+            )}
+          </div>
         </div>
       </section>
 

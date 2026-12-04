@@ -3,16 +3,36 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 /** 서버 기능(supabase/functions/talk)의 상황 id와 같아야 한다. */
 export const TALK_SCENARIOS = [
-  { id: 'free', label: '자유 대화', opening: "Hi! I'm Emma. How are you today?" },
-  { id: 'airport', label: '공항 체크인', opening: 'Good morning. May I see your passport, please?' },
-  { id: 'hotel', label: '호텔 프런트', opening: 'Welcome to our hotel. Do you have a reservation?' },
-  { id: 'restaurant', label: '식당 주문', opening: 'Hello! Are you ready to order?' },
-  { id: 'directions', label: '길 묻기', opening: 'Hi there. You look lost. Can I help you?' },
-  { id: 'shopping', label: '옷 가게', opening: 'Hi! Are you looking for something today?' },
-  { id: 'introduction', label: '직장 첫 만남', opening: "Hi, I'm Emma. I just joined the team. What do you do here?" },
-  { id: 'meeting', label: '회의', opening: "Thanks for joining. Let's talk about the schedule. How is your part going?" },
-  { id: 'phone', label: '업무 전화', opening: 'Hello, ABC Company. How can I help you?' },
-  { id: 'scheduling', label: '일정 잡기', opening: 'I would like to meet next week. When are you free?' },
+  { id: 'free', label: '자유 대화', opening: "Hi! I'm Emma. How are you today?",
+    openingKo: '안녕하세요! 저는 엠마예요. 오늘 기분이 어때요?',
+  },
+  { id: 'airport', label: '공항 체크인', opening: 'Good morning. May I see your passport, please?',
+    openingKo: '좋은 아침입니다. 여권을 보여 주시겠어요?',
+  },
+  { id: 'hotel', label: '호텔 프런트', opening: 'Welcome to our hotel. Do you have a reservation?',
+    openingKo: '저희 호텔에 오신 것을 환영합니다. 예약하셨나요?',
+  },
+  { id: 'restaurant', label: '식당 주문', opening: 'Hello! Are you ready to order?',
+    openingKo: '안녕하세요! 주문하시겠어요?',
+  },
+  { id: 'directions', label: '길 묻기', opening: 'Hi there. You look lost. Can I help you?',
+    openingKo: '안녕하세요. 길을 잃으신 것 같네요. 도와드릴까요?',
+  },
+  { id: 'shopping', label: '옷 가게', opening: 'Hi! Are you looking for something today?',
+    openingKo: '안녕하세요! 오늘 찾으시는 것이 있나요?',
+  },
+  { id: 'introduction', label: '직장 첫 만남', opening: "Hi, I'm Emma. I just joined the team. What do you do here?",
+    openingKo: '안녕하세요, 저는 엠마예요. 이번에 팀에 새로 왔어요. 여기서 어떤 일을 하세요?',
+  },
+  { id: 'meeting', label: '회의', opening: "Thanks for joining. Let's talk about the schedule. How is your part going?",
+    openingKo: '참석해 주셔서 감사합니다. 일정 이야기를 해 봅시다. 맡은 부분은 어떻게 돼 가나요?',
+  },
+  { id: 'phone', label: '업무 전화', opening: 'Hello, ABC Company. How can I help you?',
+    openingKo: '여보세요, ABC 회사입니다. 무엇을 도와드릴까요?',
+  },
+  { id: 'scheduling', label: '일정 잡기', opening: 'I would like to meet next week. When are you free?',
+    openingKo: '다음 주에 만나고 싶은데요. 언제 시간이 되세요?',
+  },
 ] as const;
 
 export type TalkScenarioId = (typeof TALK_SCENARIOS)[number]['id'];
@@ -24,12 +44,16 @@ export type TalkRole = (typeof TALK_ROLE)[keyof typeof TALK_ROLE];
 export interface TalkTurn {
   role: TalkRole;
   text: string;
+  /** Emma의 말에 붙는 한국어 뜻 */
+  ko?: string;
   correction?: string;
   note?: string;
 }
 
 export interface TalkReply {
   reply: string;
+  /** 대답의 한국어 뜻. 서버가 주지 않으면 빈 문자열 */
+  replyKo: string;
   /** 고쳐 줄 것이 없으면 빈 문자열 */
   correction: string;
   note: string;
@@ -55,6 +79,20 @@ export const TALK_ERROR_MESSAGE: Record<TalkError, string> = {
   setup: 'AI 회화 서버 설정이 아직 끝나지 않았어요.',
   ai: 'AI가 답하지 못했어요. 잠시 뒤 다시 말해 보세요.',
 };
+
+/** 회화 난이도. 서버 기능의 LEVELS와 같아야 한다. */
+export const TALK_LEVELS = [
+  { level: 1, label: '레벨 1 · 아주 쉽게' },
+  { level: 2, label: '레벨 2 · 쉽게' },
+  { level: 3, label: '레벨 3 · 보통' },
+  { level: 4, label: '레벨 4 · 어렵게' },
+] as const;
+
+/** 학습 레벨에 가장 가까운 회화 난이도 */
+export function defaultTalkLevel(unlockedLevel: number): number {
+  const levels = TALK_LEVELS.map((item) => item.level);
+  return Math.min(Math.max(unlockedLevel, levels[0]), levels[levels.length - 1]);
+}
 
 export function findScenario(id: TalkScenarioId) {
   return TALK_SCENARIOS.find((scenario) => scenario.id === id) ?? TALK_SCENARIOS[0];
@@ -97,11 +135,12 @@ export function parseTalkReply(text: string, heard = ''): TalkReply | null {
 
   const reply = readString(parsed.reply);
   if (reply === '') return null;
+  const replyKo = readString(parsed.replyKo);
   const correction = readString(parsed.correction);
   if (correction === '' || sameSentence(correction, heard)) {
-    return { reply, correction: '', note: '' };
+    return { reply, replyKo, correction: '', note: '' };
   }
-  return { reply, correction, note: readString(parsed.note) };
+  return { reply, replyKo, correction, note: readString(parsed.note) };
 }
 
 /** 서버에 보낼 대화. 너무 길어지면 최근 것만 보낸다. */
