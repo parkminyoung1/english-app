@@ -95,5 +95,6 @@ src/
 2. Supabase 대시보드 → Edge Functions → Secrets에 `GEMINI_API_KEY`를 추가합니다.
    - `ALLOWED_EMAILS`(선택): 쓸 수 있는 계정 이메일을 쉼표로 구분해 넣으면 그 계정만 쓸 수 있습니다.
    - `GEMINI_MODEL`(선택): 대답을 만드는 모델. 기본값은 `gemini-3.5-flash-lite`입니다.
+   - `GEMINI_FALLBACK_MODEL`(선택): 위 모델이 붐벼서 답하지 못할 때 대신 쓰는 모델. 기본값은 `gemini-3.1-flash-lite`입니다.
    - `GEMINI_TRANSCRIBE_MODEL`(선택): 말소리를 받아 적는 모델. 기본값은 `gemini-3.5-transcribe`입니다.
 3. Edge Functions에서 이름이 `talk`인 함수를 만들고 `supabase/functions/talk/index.ts` 내용을 붙여 넣어 배포합니다.

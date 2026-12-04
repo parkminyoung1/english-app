@@ -4,6 +4,7 @@
 // 필요한 Secret (Supabase 대시보드 → Edge Functions → Secrets)
 //   GEMINI_API_KEY  : Google AI Studio에서 발급한 키 (필수)
 //   GEMINI_MODEL    : 대답을 만드는 모델 이름 (선택, 기본 gemini-3.5-flash-lite)
+//   GEMINI_FALLBACK_MODEL : 위 모델이 붐벼서 답하지 못할 때 대신 쓰는 모델 (선택, 기본 gemini-3.1-flash-lite)
 //   GEMINI_TRANSCRIBE_MODEL : 말소리를 받아 적는 모델 이름 (선택, 기본 gemini-3.5-transcribe)
 //   ALLOWED_EMAILS  : 쓸 수 있는 계정 이메일을 쉼표로 구분 (선택, 비우면 로그인한 누구나)
 //
@@ -12,6 +13,8 @@
 const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
 const TRANSCRIBE_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+/** 무료 사용에서는 모델이 붐벼 503을 자주 낸다. 그때는 다른 모델로 바꿔 다시 시도한다. */
+const DEFAULT_FALLBACK_MODEL = 'gemini-3.1-flash-lite';
 /** 받아 적기 전용 모델. 대화 모델에게 녹음을 직접 들려주면 대답까지 15초 넘게 걸렸다. */
 const DEFAULT_TRANSCRIBE_MODEL = 'gemini-3.5-transcribe';
 /** 영어 연습이라 영어로만 받아 적는다. 자동 감지는 서툰 발음을 다른 언어로 적을 수 있다. */
@@ -26,10 +29,8 @@ const MAX_AUDIO_LENGTH = 900_000;
 const AUDIO_MIME_TYPE = 'audio/wav';
 /** 낮을수록 한국어 뜻에 엉뚱한 글자가 덜 섞인다 */
 const TEMPERATURE = 0.3;
-/** Gemini가 잠깐 답하지 못할 때 다시 시도하는 횟수 (첫 시도 포함) */
-const MAX_ATTEMPTS = 2;
-/** Gemini를 한 번 부를 때 기다리는 시간. 넘으면 끊고 다시 시도한다. */
-const REQUEST_TIMEOUT_MS = 10_000;
+/** Gemini를 한 번 부를 때 기다리는 시간. 넘으면 끊고 다음 시도로 넘어간다. */
+const REQUEST_TIMEOUT_MS = 8_000;
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -162,32 +163,53 @@ function readTranscript(result: unknown): string {
 
 type GeminiResult = { ok: true; result: unknown } | { ok: false; failure: 'limit' | 'ai' };
 
-/** Gemini를 부른다. 잠깐 답하지 못하거나 너무 오래 걸리면 한 번 더 시도한다. */
-async function callGemini(step: string, url: string, apiKey: string, body: string): Promise<GeminiResult> {
-  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+interface GeminiRequest {
+  /** 기록에 남길 모델 이름 */
+  model: string;
+  url: string;
+  body: string;
+}
+
+/**
+ * Gemini를 부른다. 잠깐 답하지 못하거나 너무 오래 걸리면 다음 요청으로 넘어간다.
+ * requests에는 시도할 순서대로 넣는다 (같은 요청을 두 번, 또는 다른 모델).
+ */
+async function callGemini(step: string, apiKey: string, requests: GeminiRequest[]): Promise<GeminiResult> {
+  let failure: 'limit' | 'ai' = 'ai';
+  for (const [index, request] of requests.entries()) {
+    const attempt = index + 1;
+    const startedAt = Date.now();
     let response: Response;
     try {
-      response = await fetch(url, {
+      response = await fetch(request.url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-        body,
+        body: request.body,
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
     } catch {
-      console.error(`[Talk] failed service=gemini, step=${step}, reason=timeout, attempt=${attempt}`);
+      console.error(
+        `[Talk] failed service=gemini, step=${step}, model=${request.model}, reason=timeout, attempt=${attempt}`,
+      );
       continue;
     }
 
-    if (response.ok) return { ok: true, result: await response.json() };
+    const elapsed = Date.now() - startedAt;
+    if (response.ok) {
+      console.log(
+        `[Talk] completed service=gemini, step=${step}, model=${request.model}, attempt=${attempt}, elapsed=${elapsed}ms`,
+      );
+      return { ok: true, result: await response.json() };
+    }
     // 응답 본문에는 대화 내용이 섞일 수 있어 상태 코드만 남긴다
     console.error(
-      `[Talk] failed service=gemini, step=${step}, status=${response.status}, attempt=${attempt}`,
+      `[Talk] failed service=gemini, step=${step}, model=${request.model}, status=${response.status}, attempt=${attempt}, elapsed=${elapsed}ms`,
     );
-    if (response.status === 429) return { ok: false, failure: 'limit' };
-    // 서버 쪽 일시 오류(5xx)만 다시 시도한다. 잘못된 요청은 다시 해도 같다.
-    if (response.status < 500) break;
+    // 사용량 초과(429)와 일시 오류(5xx)는 다음 요청으로 넘어간다. 잘못된 요청은 다시 해도 같다.
+    if (response.status === 429) failure = 'limit';
+    else if (response.status < 500) break;
   }
-  return { ok: false, failure: 'ai' };
+  return { ok: false, failure };
 }
 
 Deno.serve(async (req) => {
@@ -221,23 +243,22 @@ Deno.serve(async (req) => {
   let heard: string | undefined;
   if (audio !== undefined) {
     const transcribeModel = Deno.env.get('GEMINI_TRANSCRIBE_MODEL') || DEFAULT_TRANSCRIBE_MODEL;
-    const transcribed = await callGemini(
-      'transcribe',
-      TRANSCRIBE_ENDPOINT,
-      apiKey,
-      JSON.stringify({
+    const transcribeRequest: GeminiRequest = {
+      model: transcribeModel,
+      url: TRANSCRIBE_ENDPOINT,
+      body: JSON.stringify({
         model: `models/${transcribeModel}`,
         input: [{ type: 'audio', data: audio, mime_type: AUDIO_MIME_TYPE }],
         generation_config: { transcription_config: { language_codes: [SPEECH_LANGUAGE] } },
       }),
-    );
+    };
+    const transcribed = await callGemini('transcribe', apiKey, [transcribeRequest, transcribeRequest]);
     if (!transcribed.ok) return json({ error: transcribed.failure }, 502);
     heard = readTranscript(transcribed.result).slice(0, MAX_TEXT_LENGTH);
     if (heard === '') return json({ error: 'unheard' }, 422);
     messages.push({ role: 'user', text: heard });
   }
 
-  const model = Deno.env.get('GEMINI_MODEL') || DEFAULT_MODEL;
   // Gemini는 사용자 말로 시작해야 해서, 화면이 먼저 건 첫 인사는 앞에 가짜 시작 문장을 붙인다
   const contents = [
     ...(messages[0].role === 'assistant' ? [{ role: 'user', parts: [{ text: 'Hello.' }] }] : []),
@@ -246,20 +267,28 @@ Deno.serve(async (req) => {
       parts: [{ text: message.text }],
     })),
   ];
-
+  const replyBody = JSON.stringify({
+    systemInstruction: { parts: [{ text: systemPrompt(scenario, level) }] },
+    contents,
+    generationConfig: {
+      responseMimeType: 'application/json',
+      maxOutputTokens: MAX_OUTPUT_TOKENS,
+      temperature: TEMPERATURE,
+    },
+  });
+  // 먼저 기본 모델, 안 되면 대신 쓰는 모델
+  const replyModels = [
+    Deno.env.get('GEMINI_MODEL') || DEFAULT_MODEL,
+    Deno.env.get('GEMINI_FALLBACK_MODEL') || DEFAULT_FALLBACK_MODEL,
+  ];
   const answered = await callGemini(
     'reply',
-    `${GEMINI_ENDPOINT}/${encodeURIComponent(model)}:generateContent`,
     apiKey,
-    JSON.stringify({
-      systemInstruction: { parts: [{ text: systemPrompt(scenario, level) }] },
-      contents,
-      generationConfig: {
-        responseMimeType: 'application/json',
-        maxOutputTokens: MAX_OUTPUT_TOKENS,
-        temperature: TEMPERATURE,
-      },
-    }),
+    replyModels.map((model) => ({
+      model,
+      url: `${GEMINI_ENDPOINT}/${encodeURIComponent(model)}:generateContent`,
+      body: replyBody,
+    })),
   );
   if (!answered.ok) return json({ error: answered.failure }, 502);
 
